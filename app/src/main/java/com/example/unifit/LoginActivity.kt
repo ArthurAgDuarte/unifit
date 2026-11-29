@@ -12,8 +12,22 @@ import android.widget.EditText
 import android.content.Intent
 import android.widget.TextView
 import android.widget.Button
+import android.util.Log
+import android.util.Patterns
+import android.widget.Toast
+import com.example.unifit.data.SessaoRepository
+import com.example.unifit.util.Constantes
+import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.FirebaseTooManyRequestsException
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
+import com.google.firebase.auth.FirebaseAuthInvalidUserException
 
+// Tela de Login (RF03): entra com e-mail institucional e senha pelo Firebase Auth.
+// Quem tem papel "admin" em users/{uid} vai para o Painel Admin (RNF17)
 class LoginActivity : TelaBase() {
+
+    private val sessao = SessaoRepository()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -66,9 +80,13 @@ class LoginActivity : TelaBase() {
             }
         }
 
-        // Esqueci minha senha -> Recuperar Senha (RF03.2)
+        val campoEmail = findViewById<EditText>(R.id.emailSenha)
+
+        // Esqueci minha senha -> Recuperar Senha (RF03.2), já com o e-mail digitado
         findViewById<TextView>(R.id.esqueciSenha).setOnClickListener {
-            abrirTela(this, RecuperarSenhaActivity::class.java)
+            val intent = Intent(this, RecuperarSenhaActivity::class.java)
+            intent.putExtra(RecuperarSenhaActivity.EXTRA_EMAIL, campoEmail.text.toString().trim())
+            startActivity(intent)
         }
 
         // Criar conta -> Criar Conta (RF03.3)
@@ -76,14 +94,46 @@ class LoginActivity : TelaBase() {
             abrirTela(this, SignUpActivity::class.java)
         }
 
-        // Entrar -> Início. E-mail/matrícula começando com "admin" abre o Painel Admin
-        findViewById<Button>(R.id.entrar).setOnClickListener {
-            val usuario = findViewById<EditText>(R.id.emailSenha).text.toString().trim()
-            if (usuario.startsWith("admin", ignoreCase = true)) {
-                abrirTelaLimpandoHistorico(this, DashboardAdmActivity::class.java)
-            } else {
-                abrirTelaLimpandoHistorico(this, HomeActivity::class.java)
+        // Entrar -> Início (aluno) ou Painel Admin (papel "admin")
+        val btnEntrar = findViewById<Button>(R.id.entrar)
+        btnEntrar.setOnClickListener {
+            val email = campoEmail.text.toString().trim()
+            val senhaDigitada = senha.text.toString()
+
+            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                campoEmail.error = "Digite seu e-mail institucional"
+                return@setOnClickListener
             }
+            // Erro no próprio campo, como na versão da Celina
+            if (senhaDigitada.isEmpty()) {
+                senha.error = "Informe sua senha"
+                return@setOnClickListener
+            }
+
+            btnEntrar.isEnabled = false // evita dois logins com toque duplo
+            sessao.entrar(
+                email,
+                senhaDigitada,
+                onSuccess = { perfil ->
+                    if (isFinishing || isDestroyed) return@entrar
+                    abrirTelaInicial(this, perfil)
+                },
+                onError = { erro ->
+                    Log.w(Constantes.TAG_FIREBASE, "Falha no login", erro)
+                    if (isFinishing || isDestroyed) return@entrar
+                    btnEntrar.isEnabled = true
+                    Toast.makeText(this, mensagemDeErro(erro), Toast.LENGTH_LONG).show()
+                }
+            )
         }
+    }
+
+    // Mensagem genérica para conta/senha errada: não revela se o e-mail tem conta
+    private fun mensagemDeErro(erro: Exception): String = when (erro) {
+        is FirebaseAuthInvalidCredentialsException,
+        is FirebaseAuthInvalidUserException -> "E-mail ou senha incorretos"
+        is FirebaseNetworkException -> "Sem conexão com a internet. Tente de novo."
+        is FirebaseTooManyRequestsException -> "Muitas tentativas. Aguarde um pouco e tente de novo."
+        else -> "Não foi possível entrar. Tente de novo."
     }
 }

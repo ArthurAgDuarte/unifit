@@ -82,7 +82,7 @@
             android:layout_marginTop="17dp"
             android:orientation="vertical"
             android:padding="17dp"
-            android:background="#1954A6">
+            android:background="@drawable/bg_home_treino">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -201,16 +201,16 @@
                 android:layout_marginEnd="7dp"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:background="#FFFFFF">
+                android:background="@drawable/bg_shortcut">
 
-                <TextView
+                <ImageView
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:gravity="center"
-                    android:background="#E8EEF9"
-                    android:text="◫"
-                    android:textColor="#1954A6"
-                    android:textSize="27sp" />
+                    android:padding="11dp"
+                    android:background="@drawable/bg_icon"
+                    android:contentDescription="Mapa"
+                    app:srcCompat="@drawable/ic_mapa"
+                    app:tint="#1954A6" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -230,16 +230,16 @@
                 android:layout_marginStart="7dp"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:background="#FFFFFF">
+                android:background="@drawable/bg_shortcut">
 
-                <TextView
+                <ImageView
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:gravity="center"
-                    android:background="#E8EEF9"
-                    android:text="▦"
-                    android:textColor="#1954A6"
-                    android:textSize="27sp" />
+                    android:padding="11dp"
+                    android:background="@drawable/bg_icon"
+                    android:contentDescription="Aulas"
+                    app:srcCompat="@drawable/ic_aulas"
+                    app:tint="#1954A6" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -288,17 +288,16 @@
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:padding="12dp"
-            android:background="#FFFFFF">
+            android:background="@drawable/bg_shortcut">
 
-            <TextView
+            <ImageView
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:gravity="center"
-                android:background="#E8EEF9"
-                android:text="∿"
-                android:textColor="#1954A6"
-                android:textSize="32sp"
-                android:textStyle="bold" />
+                android:padding="11dp"
+                android:background="@drawable/bg_icon"
+                android:contentDescription="Spinning"
+                app:srcCompat="@drawable/ic_spinning"
+                app:tint="#1954A6" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -331,7 +330,7 @@
                 android:paddingEnd="8dp"
                 android:paddingTop="7dp"
                 android:paddingBottom="7dp"
-                android:background="#24BF70"
+                android:background="@drawable/bg_confirmed"
                 android:text="Confirmada"
                 android:textColor="#FFFFFF"
                 android:textSize="10sp"
@@ -357,13 +356,13 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="⌂"
-                android:textColor="#1954A6"
-                android:textSize="25sp"
-                android:textStyle="bold" />
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginBottom="2dp"
+                android:contentDescription="Início"
+                app:srcCompat="@drawable/ic_inicio"
+                app:tint="#1954A6" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -383,12 +382,13 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="∿"
-                android:textColor="#85858D"
-                android:textSize="25sp" />
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginBottom="2dp"
+                android:contentDescription="Treinos"
+                app:srcCompat="@drawable/ic_treinos"
+                app:tint="#85858D" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -407,12 +407,13 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="▦"
-                android:textColor="#85858D"
-                android:textSize="24sp" />
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginBottom="2dp"
+                android:contentDescription="Aulas"
+                app:srcCompat="@drawable/ic_aulas"
+                app:tint="#85858D" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -431,12 +432,13 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="◎"
-                android:textColor="#85858D"
-                android:textSize="24sp" />
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginBottom="2dp"
+                android:contentDescription="Mapa"
+                app:srcCompat="@drawable/ic_mapa_bottom"
+                app:tint="#85858D" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -455,12 +457,13 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="♙"
-                android:textColor="#85858D"
-                android:textSize="24sp" />
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginBottom="2dp"
+                android:contentDescription="Perfil"
+                app:srcCompat="@drawable/ic_perfil"
+                app:tint="#85858D" />
 
             <TextView
                 android:layout_width="wrap_content"

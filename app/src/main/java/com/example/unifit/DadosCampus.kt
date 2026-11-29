@@ -78,7 +78,7 @@ var nomeUsuario = "Aluno UniFit"
 var cursoUsuario = "Educação Física"
 var emailUsuario = "aluno@unifor.br"
 var telefoneUsuario = "(85) 98765-4321"
-val matriculaUsuario = "2023104587" // não editável (RF19.1.3)
+var matriculaUsuario = "2023104587" // não editável pelo aluno (RF19.1.3); vem do perfil no login
 var lembretesAtivos = true
 
 // Iniciais do nome para o avatar: primeira letra do primeiro e do último nome

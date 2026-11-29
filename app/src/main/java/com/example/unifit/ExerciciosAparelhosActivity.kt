@@ -96,6 +96,8 @@ class ExerciciosAparelhosActivity : TelaBase() {
                     val intent = Intent(this, DetalheExercicioActivity::class.java)
                     intent.putExtra("nomeExercicio", exercicio.nome)
                     intent.putExtra("musculos", "${exercicio.grupo} • ${exercicio.equipamento}")
+                    intent.putStringArrayListExtra("passos", ArrayList(exercicio.passos))
+                    intent.putExtra("apenasVisualizacao", true)
                     startActivity(intent)
                 }
                 layoutItens.addView(item)

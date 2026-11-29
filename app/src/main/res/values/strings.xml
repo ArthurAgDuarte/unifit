@@ -205,12 +205,12 @@
     <!-- ===== Vindo de: Tela Recuperar Senha ===== -->
     <string name="lock_icon_desc">Ícone de cadeado</string>
     <string name="forgot_password_title">Esqueceu sua senha?</string>
-    <string name="forgot_password_subtitle">Sem problemas! Informe o e-mail institucional cadastrado e enviaremos um código de 6 dígitos para você criar uma nova senha.</string>
+    <string name="forgot_password_subtitle">Sem problemas! Informe o e-mail institucional cadastrado e enviaremos um link para você criar uma nova senha.</string>
     <string name="email_label">E-mail institucional</string>
     <string name="email_hint">nome@universidade.edu.br</string>
-    <string name="send_code_button">Enviar código</string>
+    <string name="send_code_button">Enviar link</string>
     <string name="info_icon_desc">Ícone de informação</string>
-    <string name="info_expiration_text">O código expira em 10 minutos. Verifique também sua caixa de spam.</string>
+    <string name="info_expiration_text">O link expira em 1 hora. Verifique também sua caixa de spam.</string>
 
     <!-- ===== Vindo de: UniFit - Gustavo ===== -->
     <string name="sign_up_title">Criar conta</string>
@@ -292,8 +292,8 @@
     </plurals>
     <string name="sem_exercicios">Esta ficha ainda não tem exercícios.</string>
     <string name="iniciar_treino">Iniciar treino</string>
-    <string name="treino_em_andamento">Treino em andamento</string>
-    <string name="treino_iniciado">Treino iniciado. Bom treino!</string>
+    <string name="continuar_treino">Continuar treino</string>
+    <string name="treino_concluido_hoje">Treino de hoje concluído</string>
     <string name="foto_exercicio">Foto do exercício</string>
     <string name="ver_video_exercicio">Ver vídeo do exercício</string>
     <string name="concluido">Concluído</string>

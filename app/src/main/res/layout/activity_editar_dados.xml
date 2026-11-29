@@ -30,7 +30,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
-        android:text="Editar dados"
+        android:text="Editar Dados Pessoais"
         android:textColor="@color/texto_principal"
         android:textSize="18sp"
         android:textStyle="bold"
@@ -144,7 +144,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="E-mail" />
+                android:text="E-mail institucional" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilEmail"
@@ -206,6 +206,8 @@
                 android:layout_marginTop="8dp"
                 android:enabled="false"
                 app:boxBackgroundColor="@color/cinza_botao"
+                app:helperText="A matrícula não pode ser alterada."
+                app:helperTextEnabled="true"
                 app:startIconDrawable="@drawable/ic_lock">
 
                 <com.google.android.material.textfield.TextInputEditText

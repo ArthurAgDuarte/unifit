@@ -1,8 +1,8 @@
 package com.example.unifit
 
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -10,12 +10,11 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.unifit.data.FirebaseHelper
-import com.example.unifit.util.Constantes
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.materialswitch.MaterialSwitch
 
-// Tela "Detalhe do Usuário" do administrador (RF22.5, RF22.7)
+// Tela "Detalhe do Usuário" do administrador (RF22.5, RF22.7).
+// Os dados ficam só na memória (listaUsuarios), como as outras telas do administrador.
 class DetalheUsuarioActivity : TelaBase() {
     lateinit var btnVoltar: View
     lateinit var txtIniciais: TextView
@@ -63,11 +62,6 @@ class DetalheUsuarioActivity : TelaBase() {
         btnDesativar = findViewById(R.id.btnDesativar)
 
         indiceUsuario = intent.getIntExtra("indiceUsuario", -1)
-        if (indiceUsuario >= 0 && indiceUsuario < listaUsuarios.size) {
-            usuario = listaUsuarios[indiceUsuario]
-        }
-
-        carregarDados()
 
         btnVoltar.setOnClickListener { finish() }
         switchStatus.setOnCheckedChangeListener { _, isChecked ->
@@ -75,7 +69,6 @@ class DetalheUsuarioActivity : TelaBase() {
                 if (it.ativo != isChecked) {
                     it.ativo = isChecked
                     atualizarStatusUI(isChecked)
-                    salvarStatusNoFirestore(it.nome, isChecked)
                     val msg = if (isChecked) "Acesso do usuário reativado" else "Acesso do usuário suspenso"
                     Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
                 }
@@ -86,26 +79,34 @@ class DetalheUsuarioActivity : TelaBase() {
             usuario?.let {
                 it.ativo = !it.ativo
                 atualizarStatusUI(it.ativo)
-                salvarStatusNoFirestore(it.nome, it.ativo)
                 val msg = if (it.ativo) "Acesso do usuário reativado" else "Acesso do usuário suspenso"
                 Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
             }
         }
 
         btnEditar.setOnClickListener {
-            // RF22.5: Editar dados do usuário
-            abrirTela(this, EditarDadosActivity::class.java)
+            // RF22.5: Editar dados do usuário (mesmo formulário do cadastro, já preenchido)
+            if (usuario == null) {
+                Toast.makeText(this, "Usuário não encontrado", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            val intent = Intent(this, NovoUsuarioActivity::class.java)
+            intent.putExtra("indiceUsuario", indiceUsuario)
+            startActivity(intent)
         }
 
-        btnVerTodasReservas.setOnClickListener {
-            // RF22.7: Histórico de reservas do aluno
-            abrirTela(this, ReservasActivity::class.java)
-        }
+        // RF22.7 (parcial): as telas de Reservas e Progresso mostram os dados da aluna logada,
+        // não os do usuário selecionado. Até existir o histórico por usuário, a seção fica só
+        // com o resumo e sem navegação
+        btnVerTodasReservas.visibility = View.GONE
+        cardFichaAtual.isClickable = false
+    }
 
-        cardFichaAtual.setOnClickListener {
-            // RF22.7: Histórico de treinos e ficha do aluno
-            abrirTela(this, ProgressoActivity::class.java)
-        }
+    // Recarrega ao voltar da edição para mostrar os dados atualizados
+    override fun onResume() {
+        super.onResume()
+        usuario = listaUsuarios.getOrNull(indiceUsuario)
+        carregarDados()
     }
 
     fun carregarDados() {
@@ -130,10 +131,8 @@ class DetalheUsuarioActivity : TelaBase() {
             txtPapelTag.text = if (u.professor) "Professor" else "Aluno"
         }
 
-        // Mock e-mail e telefone baseados no usuário
-        val primeiroNome = u.nome.split(" ").firstOrNull()?.lowercase() ?: "usuario"
-        txtEmailUsuario.text = "$primeiroNome@universidade.edu.br"
-        txtTelefoneUsuario.text = "(85) 98765-4321"
+        txtEmailUsuario.text = u.email.ifBlank { "Não informado" }
+        txtTelefoneUsuario.text = u.telefone.ifBlank { "Não informado" }
 
         atualizarStatusUI(u.ativo)
     }
@@ -155,19 +154,5 @@ class DetalheUsuarioActivity : TelaBase() {
             btnDesativar.setTextColor(getColor(R.color.azul_unifit))
             btnDesativar.strokeColor = ColorStateList.valueOf(getColor(R.color.azul_unifit))
         }
-    }
-
-    private fun salvarStatusNoFirestore(nomeUsuario: String, ativo: Boolean) {
-        FirebaseHelper.db.collection(Constantes.COLECAO_USERS)
-            .whereEqualTo("nome", nomeUsuario)
-            .get()
-            .addOnSuccessListener { query ->
-                for (doc in query.documents) {
-                    doc.reference.update("ativo", ativo)
-                }
-            }
-            .addOnFailureListener { erro ->
-                Log.e(Constantes.TAG_FIREBASE, "Erro ao atualizar status do usuário no Firestore", erro)
-            }
     }
 }

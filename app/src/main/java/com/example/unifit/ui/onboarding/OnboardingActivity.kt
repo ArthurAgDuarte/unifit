@@ -8,7 +8,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.viewpager2.widget.ViewPager2
 import com.example.unifit.R
 import com.example.unifit.databinding.ActivityOnboardingBinding
-import com.example.unifit.ui.main.MainActivity
+import com.example.unifit.LoginActivity
 import com.example.unifit.util.PreferenciasLocais
 
 class OnboardingActivity : BaseActivity() {
@@ -79,11 +79,11 @@ class OnboardingActivity : BaseActivity() {
         }
     }
 
-    // "Começar" e "Pular": grava a flag e abre a tela principal limpando a pilha.
+    // "Começar" e "Pular": grava a flag e abre o Login limpando a pilha (RF02.2, RF02.3).
     // finishAffinity() fecha todas as telas do app (mesmo padrão de abrirTelaLimpandoHistorico).
     private fun finalizarOnboarding() {
         PreferenciasLocais.marcarOnboardingVisto(this)
-        startActivity(Intent(this, MainActivity::class.java))
+        startActivity(Intent(this, LoginActivity::class.java))
         finishAffinity()
     }
 

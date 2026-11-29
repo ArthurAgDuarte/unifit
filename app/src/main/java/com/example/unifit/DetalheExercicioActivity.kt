@@ -3,6 +3,7 @@ package com.example.unifit
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -12,11 +13,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.unifit.data.ProgressoRepository
+import com.example.unifit.util.Constantes
 import com.google.android.material.button.MaterialButton
 
 // Tela "Exercício" (RF10). Abre de dois jeitos:
-// - pela ficha (Detalhe do Treino): extras "indiceFicha" e "indiceExercicio", ou "exercicioId", "nomeExercicio"...
-// - pelo catálogo do admin (Exercícios e Aparelhos): extra "nomeExercicio"
+// - pela ficha (Detalhe do Treino): extras "exercicioId", "nomeExercicio", "series", "repeticoes", "carga"
+//   e "jaConcluido"
+// - pelo catálogo do admin (Exercícios e Aparelhos): extras "nomeExercicio", "musculos", "passos"
+//   e "apenasVisualizacao" (sem séries/carga e sem o botão de concluir)
 class DetalheExercicioActivity : TelaBase() {
     lateinit var btnVoltar: View
     lateinit var frameVideo: FrameLayout
@@ -31,8 +35,6 @@ class DetalheExercicioActivity : TelaBase() {
     lateinit var btnConcluirExercicio: MaterialButton
     lateinit var divisorRodape: View
 
-    var ficha: Ficha? = null
-    var indiceExercicio = -1
     var exercicioId: String? = null
     var nomeExercicio = ""
 
@@ -59,73 +61,53 @@ class DetalheExercicioActivity : TelaBase() {
         btnConcluirExercicio = findViewById(R.id.btnConcluirExercicio)
         divisorRodape = findViewById(R.id.divisorRodape)
 
-        val indiceFicha = intent.getIntExtra("indiceFicha", -1)
-        indiceExercicio = intent.getIntExtra("indiceExercicio", -1)
         exercicioId = intent.getStringExtra("exercicioId")
+        nomeExercicio = intent.getStringExtra("nomeExercicio") ?: "Exercício"
 
-        val nomeExtra = intent.getStringExtra("nomeExercicio")
-        val seriesExtra = intent.getIntExtra("series", -1)
-        val repeticoesExtra = intent.getIntExtra("repeticoes", -1)
-        val cargaExtra = intent.getStringExtra("carga")
+        // Séries, repetições e carga só existem quando vem de uma ficha
+        val series = intent.getIntExtra("series", -1)
+        val repeticoes = intent.getIntExtra("repeticoes", -1)
+        txtSeries.text = if (series > 0) series.toString() else "—"
+        txtRepeticoes.text = if (repeticoes > 0) repeticoes.toString() else "—"
+        txtCarga.text = intent.getStringExtra("carga") ?: "—"
 
-        if (indiceFicha >= 0 && indiceExercicio >= 0 && indiceFicha < listaFichas.size) {
-            // Veio da ficha em memória
-            val f = listaFichas[indiceFicha]
-            if (indiceExercicio < f.exercicios.size) {
-                val exercicio = f.exercicios[indiceExercicio]
-                ficha = f
-                nomeExercicio = exercicio.nome
-                txtSeries.text = exercicio.series.toString()
-                txtRepeticoes.text = exercicio.repeticoes.toString()
-                txtCarga.text = exercicio.carga
-            } else {
-                nomeExercicio = nomeExtra ?: "Exercício"
-            }
-        } else if (!nomeExtra.isNullOrEmpty()) {
-            // Veio com dados extras (DetalheTreinoActivity Firestore)
-            nomeExercicio = nomeExtra
-            txtSeries.text = if (seriesExtra > 0) seriesExtra.toString() else "—"
-            txtRepeticoes.text = if (repeticoesExtra > 0) repeticoesExtra.toString() else "—"
-            txtCarga.text = cargaExtra ?: "—"
-        } else {
-            // Veio do catálogo: não tem séries/carga e não dá para concluir
-            nomeExercicio = "Exercício"
-            txtSeries.text = "—"
-            txtRepeticoes.text = "—"
-            txtCarga.text = "—"
+        // Só dá para concluir um exercício de uma ficha (RF10.3); o catálogo do admin é só consulta
+        val podeConcluir = !exercicioId.isNullOrEmpty() &&
+            !intent.getBooleanExtra("apenasVisualizacao", false)
+        if (!podeConcluir) {
             btnConcluirExercicio.visibility = View.GONE
             divisorRodape.visibility = View.GONE
-        }
-
-        // Se veio do catálogo de exercícios do admin sem opção de concluir
-        if (intent.getBooleanExtra("apenasVisualizacao", false)) {
-            btnConcluirExercicio.visibility = View.GONE
-            divisorRodape.visibility = View.GONE
+        } else if (intent.getBooleanExtra("jaConcluido", false)) {
+            // Já concluído hoje: dá para rever o exercício, mas não concluir de novo
+            btnConcluirExercicio.text = "Exercício concluído ✓"
+            btnConcluirExercicio.isEnabled = false
         }
 
         mostrarInformacoes()
-        atualizarBotaoConcluir()
 
         btnVoltar.setOnClickListener { finish() }
         frameVideo.setOnClickListener { abrirVideo() }
         btnVerEmLibras.setOnClickListener {
-            // RF10.4: Tradução das instruções pelo VLibras
-            Toast.makeText(this, "Tradução em Libras (VLibras): instruções traduzidas", Toast.LENGTH_SHORT).show()
+            // RF10.4: a integração com o VLibras ainda não foi feita
+            Toast.makeText(this, "Tradução em Libras (VLibras): em breve", Toast.LENGTH_SHORT).show()
         }
         btnConcluirExercicio.setOnClickListener { concluirExercicio() }
     }
 
     fun mostrarInformacoes() {
         val info = infoDe(nomeExercicio)
+        // Passos cadastrados no catálogo têm prioridade sobre os passos padrão
+        val passos = intent.getStringArrayListExtra("passos")?.takeIf { it.isNotEmpty() } ?: info.passos
+
         txtNomeExercicio.text = nomeExercicio
         txtMusculos.text = intent.getStringExtra("musculos") ?: info.musculos
         txtDuracaoVideo.text = info.duracaoVideo
 
         layoutPassos.removeAllViews()
-        for (i in info.passos.indices) {
+        for (i in passos.indices) {
             val itemPasso = layoutInflater.inflate(R.layout.item_passo, layoutPassos, false)
             itemPasso.findViewById<TextView>(R.id.txtNumeroPasso).text = (i + 1).toString()
-            itemPasso.findViewById<TextView>(R.id.txtPasso).text = info.passos[i]
+            itemPasso.findViewById<TextView>(R.id.txtPasso).text = passos[i]
             layoutPassos.addView(itemPasso)
         }
     }
@@ -135,35 +117,18 @@ class DetalheExercicioActivity : TelaBase() {
         abrirLink(this, "https://www.youtube.com/results?search_query=$busca")
     }
 
-    fun atualizarBotaoConcluir() {
-        val f = ficha ?: return
-        if (f.concluidos.contains(indiceExercicio)) {
-            btnConcluirExercicio.text = "Exercício concluído ✓"
-            btnConcluirExercicio.isEnabled = false
-        }
-    }
-
-    // Marca como concluído e atualiza o progresso do treino do dia (RF10.3).
-    // Ao concluir, notifica a tela anterior para remover o exercício da listagem.
+    // Marca como concluído no progresso de hoje (RF10.3) e avisa o Detalhe do Treino,
+    // que atualiza a lista e o botão "Continuar treino" sem precisar ler de novo
     fun concluirExercicio() {
-        val f = ficha
-        if (f != null && indiceExercicio >= 0 && indiceExercicio < f.exercicios.size) {
-            f.concluidos.add(indiceExercicio)
-            // Remove da lista em memória para o exercício sumir na tela anterior
-            f.exercicios.removeAt(indiceExercicio)
-        }
+        val id = exercicioId ?: return
 
-        val idId = exercicioId
-        if (!idId.isNullOrEmpty()) {
-            ProgressoRepository().concluirExercicio(idId, onSuccess = {}, onError = {})
-        }
+        ProgressoRepository().concluirExercicio(
+            id,
+            onSuccess = {},
+            onError = { erro -> Log.e(Constantes.TAG_FIREBASE, "Erro ao concluir o exercício $id", erro) }
+        )
 
-        val resultIntent = Intent().apply {
-            putExtra("exercicioConcluidoId", idId ?: "")
-            putExtra("indiceExercicio", indiceExercicio)
-        }
-        setResult(RESULT_OK, resultIntent)
-
+        setResult(RESULT_OK, Intent().putExtra("exercicioConcluidoId", id))
         Toast.makeText(this, "Exercício concluído com sucesso!", Toast.LENGTH_SHORT).show()
         finish()
     }

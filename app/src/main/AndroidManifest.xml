@@ -32,9 +32,6 @@
             android:exported="false" />
         <!-- ===== Telas antigas ===== -->
         <activity
-            android:name=".ExecucaoTreinoActivity"
-            android:exported="false" />
-        <activity
             android:name=".AulasActivity"
             android:exported="false" />
         <activity

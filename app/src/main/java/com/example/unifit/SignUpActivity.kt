@@ -8,6 +8,7 @@ import android.text.Spanned
 import android.text.TextPaint
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
+import android.util.Log
 import android.util.Patterns
 import android.view.View
 import android.widget.EditText
@@ -16,8 +17,10 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.widget.doAfterTextChanged
 import com.example.unifit.data.FirebaseHelper
+import com.example.unifit.data.SessaoRepository
 import com.example.unifit.databinding.ActivitySignUpBinding
 import com.example.unifit.util.Constantes
+import com.example.unifit.util.Validacoes
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputLayout
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
@@ -64,13 +67,11 @@ class SignUpActivity : TelaBase() {
             )
         )
 
-        // RF04.6: Redirecionar para a tela de Login
+        // RF04.6: Redirecionar para a tela de Login.
+        // O cadastro só abre a partir do Login, então basta fechar (abrir outro Login duplicaria a tela)
         binding.txtLogin.setLinkedText(
             fullText = "Já tem conta? Entrar",
-            links = mapOf("Entrar" to {
-                abrirTela(this, LoginActivity::class.java)
-                finish()
-            })
+            links = mapOf("Entrar" to { finish() })
         )
     }
 
@@ -99,11 +100,11 @@ class SignUpActivity : TelaBase() {
 
         tilName.error = if (name.isEmpty()) "Informe seu nome completo" else null
 
-        // RF04.1: Validar e-mail institucional (.edu.br ou universidade)
+        // RF04.1: Validar e-mail institucional (.edu.br ou unifor.br)
         tilEmail.error = when {
             email.isEmpty() -> "Informe seu e-mail institucional"
             !Patterns.EMAIL_ADDRESS.matcher(email).matches() -> "E-mail inválido"
-            !email.endsWith(".edu.br") && !email.contains("unifor.br") -> "Use seu e-mail institucional (.edu.br)"
+            !Validacoes.emailInstitucional(email) -> "Use seu e-mail institucional (.edu.br ou unifor.br)"
             else -> null
         }
 
@@ -146,14 +147,15 @@ class SignUpActivity : TelaBase() {
                         "criadoEm" to FieldValue.serverTimestamp()
                     )
 
+                    // Perfil em users/{uid}, sem o campo "papel" (as regras não aceitam o usuário se dar papel)
                     if (uid != null) {
                         FirebaseHelper.db.collection(Constantes.COLECAO_USERS)
                             .document(uid)
                             .set(dadosUsuario)
+                            .addOnFailureListener { erro ->
+                                Log.e(Constantes.TAG_FIREBASE, "Erro ao salvar o perfil do novo usuário", erro)
+                            }
                     }
-
-                    nomeUsuario = name
-                    emailUsuario = email
 
                     Toast.makeText(
                         this@SignUpActivity,
@@ -161,7 +163,11 @@ class SignUpActivity : TelaBase() {
                         Toast.LENGTH_SHORT
                     ).show()
 
-                    abrirTelaLimpandoHistorico(this@SignUpActivity, HomeActivity::class.java)
+                    // A conta nova já fica logada (RNF15) e é sempre de aluno
+                    abrirTelaInicial(
+                        this@SignUpActivity,
+                        SessaoRepository.Perfil(name, email, matricula, admin = false)
+                    )
                 }
                 .addOnFailureListener { exception ->
                     btnCreate.isEnabled = true
