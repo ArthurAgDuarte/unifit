@@ -35,6 +35,19 @@ object PreferenciasLocais {
         )
     }
 
+    // Tipos de notificação da tela Configurar Notificações (RF19.3); todos ligados por padrão
+    const val NOTIF_LEMBRETE_AULA = "notif_lembrete_aula"
+    const val NOTIF_HIDRATACAO = "notif_hidratacao"
+    const val NOTIF_CONQUISTAS = "notif_conquistas"
+    const val NOTIF_FICHA_ATUALIZADA = "notif_ficha_atualizada"
+
+    fun notificacaoAtiva(context: Context, chave: String): Boolean =
+        prefs(context).getBoolean(chave, true)
+
+    fun salvarNotificacao(context: Context, chave: String, ativa: Boolean) {
+        prefs(context).edit { putBoolean(chave, ativa) }
+    }
+
     fun salvarAcessibilidade(context: Context, preferencias: Preferencias) {
         prefs(context).edit {
             putBoolean(CHAVE_FONTE_MAIOR, preferencias.fonteMaior)

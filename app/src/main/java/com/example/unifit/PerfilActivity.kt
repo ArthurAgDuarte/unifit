@@ -1,7 +1,6 @@
 package com.example.unifit
 
 import com.example.unifit.ui.acessibilidade.AcessibilidadeActivity
-import com.example.unifit.ui.notificacoes.NotificacoesActivity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.LinearLayout
@@ -62,6 +61,7 @@ class PerfilActivity : TelaBase() {
 
         switchLembretes.isChecked = lembretesAtivos
         switchLembretes.setOnCheckedChangeListener { _, ligado ->
+            if (ligado == lembretesAtivos) return@setOnCheckedChangeListener // só sincronizou no onResume
             lembretesAtivos = ligado
             val mensagem = if (ligado) "Lembretes ativados" else "Lembretes desativados"
             Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show()
@@ -73,9 +73,9 @@ class PerfilActivity : TelaBase() {
         opcaoAcessibilidade.setOnClickListener {
             startActivity(Intent(this, AcessibilidadeActivity::class.java))
         }
-        // Notificações (item da versão da Celina)
+        // Notificações (item da versão da Celina) -> Configurar Notificações (RF19.3)
         findViewById<LinearLayout>(R.id.opcaoNotificacoes).setOnClickListener {
-            abrirTela(this, NotificacoesActivity::class.java)
+            abrirTela(this, ConfigurarNotificacoesActivity::class.java)
         }
         findViewById<LinearLayout>(R.id.opcaoIndicadores).setOnClickListener {
             abrirTela(this, IndicadoresSaudeActivity::class.java) // RF17
@@ -91,6 +91,8 @@ class PerfilActivity : TelaBase() {
         super.onResume()
         // Atualiza ao voltar do Editar dados ou de um treino concluído
         mostrarPerfil()
+        // O "Lembrete de treino" também pode ter mudado em Configurar Notificações
+        switchLembretes.isChecked = lembretesAtivos
     }
 
     fun mostrarPerfil() {

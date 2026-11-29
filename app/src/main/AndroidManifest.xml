@@ -46,6 +46,9 @@
         <activity
             android:name=".EditarDadosActivity"
             android:exported="false" />
+        <activity
+            android:name=".ConfigurarNotificacoesActivity"
+            android:exported="false" />
         <!-- Telas que faltavam (protótipo do PDF) -->
         <activity
             android:name=".DetalheExercicioActivity"
