@@ -2,6 +2,7 @@
 <LinearLayout
     android:id="@+id/main"
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -102,13 +103,14 @@
                 android:paddingStart="18dp"
                 android:paddingEnd="16dp">
 
-                <TextView
+                <ImageView
                     android:layout_width="70dp"
                     android:layout_height="70dp"
-                    android:background="@drawable/ic_spinning"
-                    android:gravity="center"
-                    android:textColor="#28578B"
-                    android:textSize="38sp" />
+                    android:padding="20dp"
+                    android:background="@drawable/bg_icon"
+                    android:contentDescription="Spinning"
+                    app:srcCompat="@drawable/ic_spinning"
+                    app:tint="#28578B" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -160,14 +162,14 @@
                 android:paddingStart="18dp"
                 android:paddingEnd="16dp">
 
-                <TextView
+                <ImageView
                     android:layout_width="70dp"
                     android:layout_height="70dp"
+                    android:padding="20dp"
                     android:background="@drawable/bg_icon"
-                    android:gravity="center"
-                    android:text="✧"
-                    android:textColor="#28578B"
-                    android:textSize="34sp" />
+                    android:contentDescription="Yoga"
+                    app:srcCompat="@drawable/ic_brilho"
+                    app:tint="#28578B" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -246,14 +248,14 @@
                 android:paddingStart="18dp"
                 android:paddingEnd="16dp">
 
-                <TextView
+                <ImageView
                     android:layout_width="70dp"
                     android:layout_height="70dp"
+                    android:padding="20dp"
                     android:background="@drawable/bg_icon_gray"
-                    android:gravity="center"
-                    android:text="⚒"
-                    android:textColor="#777D89"
-                    android:textSize="30sp" />
+                    android:contentDescription="Funcional"
+                    app:srcCompat="@drawable/ic_haltere"
+                    app:tint="#777D89" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -305,14 +307,14 @@
                 android:paddingStart="18dp"
                 android:paddingEnd="16dp">
 
-                <TextView
+                <ImageView
                     android:layout_width="70dp"
                     android:layout_height="70dp"
+                    android:padding="20dp"
                     android:background="@drawable/bg_icon_gray"
-                    android:gravity="center"
-                    android:text="♙"
-                    android:textColor="#777D89"
-                    android:textSize="34sp" />
+                    android:contentDescription="Pilates"
+                    app:srcCompat="@drawable/ic_pessoa_em_pe"
+                    app:tint="#777D89" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -364,14 +366,14 @@
                 android:paddingStart="18dp"
                 android:paddingEnd="16dp">
 
-                <TextView
+                <ImageView
                     android:layout_width="70dp"
                     android:layout_height="70dp"
+                    android:padding="20dp"
                     android:background="@drawable/bg_icon_gray"
-                    android:gravity="center"
-                    android:text="∿"
-                    android:textColor="#777D89"
-                    android:textSize="38sp" />
+                    android:contentDescription="Spinning"
+                    app:srcCompat="@drawable/ic_spinning"
+                    app:tint="#777D89" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -434,12 +436,13 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="⌂"
-                android:textColor="#858A98"
-                android:textSize="30sp" />
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_marginBottom="3dp"
+                android:contentDescription="Início"
+                app:srcCompat="@drawable/ic_inicio"
+                app:tint="#858A98" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -459,12 +462,13 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="∿"
-                android:textColor="#858A98"
-                android:textSize="30sp" />
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_marginBottom="3dp"
+                android:contentDescription="Treinos"
+                app:srcCompat="@drawable/ic_treinos"
+                app:tint="#858A98" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -484,12 +488,13 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="▦"
-                android:textColor="#285E9C"
-                android:textSize="28sp" />
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_marginBottom="3dp"
+                android:contentDescription="Aulas"
+                app:srcCompat="@drawable/ic_aulas"
+                app:tint="#285E9C" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -510,12 +515,13 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="◎"
-                android:textColor="#858A98"
-                android:textSize="28sp" />
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_marginBottom="3dp"
+                android:contentDescription="Mapa"
+                app:srcCompat="@drawable/ic_mapa_bottom"
+                app:tint="#858A98" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -535,12 +541,13 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="♙"
-                android:textColor="#858A98"
-                android:textSize="28sp" />
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_marginBottom="3dp"
+                android:contentDescription="Perfil"
+                app:srcCompat="@drawable/ic_perfil"
+                app:tint="#858A98" />
 
             <TextView
                 android:layout_width="wrap_content"
