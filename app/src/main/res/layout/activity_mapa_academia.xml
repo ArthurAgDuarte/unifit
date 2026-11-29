@@ -5,52 +5,57 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_screen"
+    android:background="@color/mapa_bg_screen"
     tools:context=".MapaAcademiaActivity">
 
-    <!-- Top Header Bar -->
+    <!-- Mapa da Academia (RF11), layout do export "Mapa acad att"; o menu inferior é o do app -->
+    <!-- Top Bar Header -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/headerBar"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/bg_screen"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="12dp"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="16dp"
         android:paddingBottom="12dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
-            android:id="@+id/ivAppLogo"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:contentDescription="@string/cd_logo"
-            android:src="@drawable/ic_logo_mapa"
+            android:id="@+id/imgLogo"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/mapa_bg_logo"
+            android:contentDescription="@string/mapa_cd_logo"
+            android:padding="8dp"
+            android:src="@drawable/mapa_ic_logo_app"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:id="@+id/tvAppTitle"
-            android:layout_width="wrap_content"
+            android:id="@+id/txtAppTitle"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
-            android:text="@string/header_app_title"
-            android:textColor="@color/text_primary_mapa"
+            android:layout_marginEnd="12dp"
+            android:text="@string/mapa_title_mapa"
+            android:textColor="@color/mapa_text_dark"
             android:textSize="20sp"
             android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@id/ivAppLogo"
-            app:layout_constraintStart_toEndOf="@id/ivAppLogo"
-            app:layout_constraintTop_toTopOf="@id/ivAppLogo" />
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnNotification"
+            app:layout_constraintStart_toEndOf="@id/imgLogo"
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <ImageButton
+        <ImageView
             android:id="@+id/btnNotification"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/cd_notification"
-            android:src="@drawable/ic_notification_mapa"
+            android:padding="6dp"
+            android:src="@drawable/mapa_ic_notification"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -63,6 +68,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
+        android:overScrollMode="never"
         app:layout_constraintBottom_toTopOf="@id/bottomNavContainer"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -71,550 +77,703 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="16dp"
-            android:paddingTop="8dp"
+            android:paddingHorizontal="20dp"
             android:paddingBottom="24dp">
 
-            <!-- Search Field with TextInputLayout -->
+            <!-- Search Field (Material Outlined Box) -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilSearch"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/hint_search_email"
-                app:boxCornerRadiusBottomEnd="16dp"
-                app:boxCornerRadiusBottomStart="16dp"
-                app:boxCornerRadiusTopEnd="16dp"
-                app:boxCornerRadiusTopStart="16dp"
-                app:endIconDrawable="@drawable/ic_filter"
+                android:layout_marginTop="8dp"
+                app:boxBackgroundColor="@color/white"
+                app:boxCornerRadiusBottomEnd="18dp"
+                app:boxCornerRadiusBottomStart="18dp"
+                app:boxCornerRadiusTopEnd="18dp"
+                app:boxCornerRadiusTopStart="18dp"
+                app:boxStrokeColor="@color/mapa_border_light"
+                app:boxStrokeWidth="1dp"
+                app:endIconDrawable="@drawable/mapa_ic_filter"
                 app:endIconMode="custom"
+                app:endIconTint="@color/mapa_text_sub"
+                app:hintEnabled="false"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:startIconDrawable="@drawable/ic_search">
+                app:startIconDrawable="@drawable/mapa_ic_search"
+                app:startIconTint="@color/mapa_text_sub">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etSearch"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:autofillHints="emailAddress"
-                    android:importantForAutofill="yes"
-                    android:inputType="textEmailAddress"
-                    android:maxLines="1" />
+                    android:hint="@string/mapa_hint_search"
+                    android:importantForAutofill="no"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:paddingVertical="14dp"
+                    android:textColor="@color/mapa_text_dark"
+                    android:textColorHint="@color/mapa_text_sub"
+                    android:textSize="15sp" />
+
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSearchSubmit"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="@color/blue_primary"
-                android:text="@string/btn_search"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                app:cornerRadius="12dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tilSearch" />
-
-            <!-- Interactive Gym Map Card -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardMap"
-                android:layout_width="0dp"
+            <!-- Gym Map Diagram Card -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cardMapContainer"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@color/card_bg"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
+                android:background="@drawable/mapa_bg_card_outlined"
+                android:padding="12dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/btnSearchSubmit"
-                app:strokeColor="@color/card_border"
-                app:strokeWidth="1dp">
+                app:layout_constraintTop_toBottomOf="@id/tilSearch">
 
-                <LinearLayout
+                <!-- Inner Bordered Map Area -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/innerMap"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                    android:background="@drawable/mapa_bg_card_inner"
+                    android:padding="8dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/map_section_title"
-                        android:textColor="@color/text_primary_mapa"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
+                    <!-- Musculação Area (Top Left) -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/boxMusculacao"
+                        android:layout_width="0dp"
+                        android:layout_height="120dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/mapa_bg_card_inner"
+                        android:padding="8dp"
+                        app:layout_constraintEnd_toStartOf="@id/layoutRightBoxes"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="@string/map_section_subtitle"
-                        android:textColor="@color/text_secondary_mapa"
-                        android:textSize="13sp" />
+                        <!-- Machine Layout Grid representation -->
+                        <GridLayout
+                            android:id="@+id/gridMachines"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:columnCount="4"
+                            android:rowCount="3"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
 
-                    <TextView
-                        android:id="@+id/tvSelectedLocationOnMap"
+                            <View android:layout_width="14dp" android:layout_height="8dp" android:layout_margin="3dp" android:background="@drawable/mapa_bg_grid_block" />
+                            <View android:layout_width="14dp" android:layout_height="8dp" android:layout_margin="3dp" android:background="@drawable/mapa_bg_grid_block" />
+                            <View android:layout_width="14dp" android:layout_height="8dp" android:layout_margin="3dp" android:background="@drawable/mapa_bg_grid_block" />
+                            <View android:layout_width="14dp" android:layout_height="8dp" android:layout_margin="3dp" android:background="@drawable/mapa_bg_grid_block" />
+
+                            <View android:layout_width="14dp" android:layout_height="8dp" android:layout_margin="3dp" android:background="@drawable/mapa_bg_grid_block" />
+                            <View android:layout_width="14dp" android:layout_height="8dp" android:layout_margin="3dp" android:background="@drawable/mapa_bg_grid_block" />
+                            <View android:layout_width="14dp" android:layout_height="8dp" android:layout_margin="3dp" android:background="@drawable/mapa_bg_grid_block" />
+                            <View android:layout_width="14dp" android:layout_height="8dp" android:layout_margin="3dp" android:background="@drawable/mapa_bg_grid_block" />
+
+                            <View android:layout_width="14dp" android:layout_height="8dp" android:layout_margin="3dp" android:background="@drawable/mapa_bg_grid_block" />
+                            <View android:layout_width="14dp" android:layout_height="8dp" android:layout_margin="3dp" android:background="@drawable/mapa_bg_grid_block" />
+                            <View android:layout_width="14dp" android:layout_height="8dp" android:layout_margin="3dp" android:background="@drawable/mapa_bg_grid_block" />
+                            <View android:layout_width="14dp" android:layout_height="8dp" android:layout_margin="3dp" android:background="@drawable/mapa_bg_grid_block" />
+
+                        </GridLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/mapa_loc_musculacao_title"
+                            android:textColor="@color/mapa_text_sub"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent" />
+
+                        <TextView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:background="@drawable/mapa_bg_badge_blue"
+                            android:gravity="center"
+                            android:text="@string/mapa_badge_1"
+                            android:textColor="@color/white"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <!-- Container for Cardio and Spinning (Top Right Stack) -->
+                    <LinearLayout
+                        android:id="@+id/layoutRightBoxes"
+                        android:layout_width="0dp"
+                        android:layout_height="120dp"
+                        android:layout_marginStart="6dp"
+                        android:baselineAligned="false"
+                        android:orientation="vertical"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/boxMusculacao"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <!-- Cardio Box -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/boxCardio"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_marginBottom="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/mapa_bg_card_inner"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="8dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/mapa_loc_cardio_title"
+                                android:textColor="@color/mapa_text_sub"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:background="@drawable/mapa_bg_badge_blue"
+                                android:gravity="center"
+                                android:text="@string/mapa_badge_2"
+                                android:textColor="@color/white"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- Spinning Box -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/boxSpinning"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_marginTop="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/mapa_bg_card_inner"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="8dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/mapa_loc_spinning_title"
+                                android:textColor="@color/mapa_text_sub"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:background="@drawable/mapa_bg_badge_blue"
+                                android:gravity="center"
+                                android:text="@string/mapa_badge_3"
+                                android:textColor="@color/white"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </LinearLayout>
+
+                    <!-- Bottom Row: Funcional, Alongamento, Recepção -->
+                    <LinearLayout
+                        android:id="@+id/layoutBottomBoxes"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:background="@drawable/bg_blue_icon_sq"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="8dp"
-                        android:text="@string/map_default_selected"
-                        android:textColor="@color/blue_primary"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:layout_height="52dp"
+                        android:layout_marginTop="8dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/boxMusculacao">
 
-                    <ImageView
-                        android:id="@+id/imgMap"
-                        android:layout_width="match_parent"
-                        android:layout_height="180dp"
-                        android:layout_marginTop="12dp"
-                        android:contentDescription="@string/cd_gym_map"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/img_gym_map_full" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
+                        <!-- Funcional Box -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/boxFuncional"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1.2"
+                            android:background="@drawable/mapa_bg_card_inner"
+                            android:paddingHorizontal="8dp">
 
-            <!-- Legend Header Row -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/mapa_loc_funcional_title"
+                                android:textColor="@color/mapa_text_sub"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/mapa_bg_badge_blue"
+                                android:gravity="center"
+                                android:text="@string/mapa_badge_4"
+                                android:textColor="@color/white"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- Alongamento Box -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/boxAlongamento"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginHorizontal="4dp"
+                            android:layout_weight="1.4"
+                            android:background="@drawable/mapa_bg_card_inner"
+                            android:paddingHorizontal="8dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/mapa_loc_alongamento_title"
+                                android:textColor="@color/mapa_text_sub"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/mapa_bg_badge_blue"
+                                android:gravity="center"
+                                android:text="@string/mapa_badge_5"
+                                android:textColor="@color/white"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                        <!-- Recepção Box -->
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/boxRecepcao"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1.3"
+                            android:background="@drawable/mapa_bg_map_reception"
+                            android:paddingHorizontal="8dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/mapa_loc_recepcao"
+                                android:textColor="@color/mapa_text_sub"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </LinearLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Legenda Header -->
             <TextView
-                android:id="@+id/tvLegendTitle"
+                android:id="@+id/txtLegendaHeader"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="@string/label_legend"
-                android:textColor="@color/text_primary_mapa"
+                android:layout_marginTop="24dp"
+                android:text="@string/mapa_label_legenda"
+                android:textColor="@color/mapa_text_dark"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cardMap" />
+                app:layout_constraintTop_toBottomOf="@id/cardMapContainer" />
 
             <TextView
-                android:id="@+id/tvLocationsCount"
+                android:id="@+id/txtLocaisCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/value_locations_count"
-                android:textColor="@color/blue_primary"
+                android:text="@string/mapa_count_locais"
+                android:textColor="@color/mapa_primary_blue"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="@id/tvLegendTitle"
+                app:layout_constraintBottom_toBottomOf="@id/txtLegendaHeader"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/tvLegendTitle" />
+                app:layout_constraintTop_toTopOf="@id/txtLegendaHeader" />
 
-            <!-- Location Card 1: Musculação -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardLoc1"
-                android:layout_width="0dp"
+            <!-- Legenda Items Card Container -->
+            <LinearLayout
+                android:id="@+id/cardLegendaList"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardBackgroundColor="@color/card_bg"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
+                android:background="@drawable/mapa_bg_card_outlined"
+                android:orientation="vertical"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvLegendTitle"
-                app:strokeColor="@color/card_border"
-                app:strokeWidth="1dp">
+                app:layout_constraintTop_toBottomOf="@id/txtLegendaHeader">
 
+                <!-- Item 1: Musculação -->
                 <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/itemMusculacao"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="16dp">
+                    android:background="?attr/selectableItemBackground"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="14dp">
 
-                    <View
-                        android:id="@+id/bgIcon1"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="@drawable/bg_blue_icon_sq"
+                    <TextView
+                        android:id="@+id/badge1"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:background="@drawable/mapa_bg_badge_blue"
+                        android:gravity="center"
+                        android:text="@string/mapa_badge_1"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_pin_location_blue"
-                        app:layout_constraintBottom_toBottomOf="@id/bgIcon1"
-                        app:layout_constraintEnd_toEndOf="@id/bgIcon1"
-                        app:layout_constraintStart_toStartOf="@id/bgIcon1"
-                        app:layout_constraintTop_toTopOf="@id/bgIcon1" />
-
                     <TextView
-                        android:id="@+id/tvLoc1Title"
+                        android:id="@+id/title1"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
-                        android:layout_marginEnd="8dp"
-                        android:text="@string/loc_1_title"
-                        android:textColor="@color/text_primary_mapa"
+                        android:layout_marginStart="14dp"
+                        android:text="@string/mapa_loc_musculacao_title"
+                        android:textColor="@color/mapa_text_dark"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        app:layout_constraintEnd_toStartOf="@id/icChevron1"
-                        app:layout_constraintStart_toEndOf="@id/bgIcon1"
-                        app:layout_constraintTop_toTopOf="@id/bgIcon1" />
+                        app:layout_constraintEnd_toStartOf="@id/chevron1"
+                        app:layout_constraintStart_toEndOf="@id/badge1"
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
-                        android:id="@+id/tvLoc1Sub"
+                        android:id="@+id/sub1"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
+                        android:layout_marginStart="14dp"
                         android:layout_marginTop="2dp"
-                        android:layout_marginEnd="8dp"
-                        android:text="@string/loc_1_sub"
-                        android:textColor="@color/text_secondary_mapa"
-                        android:textSize="14sp"
-                        app:layout_constraintEnd_toStartOf="@id/icChevron1"
-                        app:layout_constraintStart_toEndOf="@id/bgIcon1"
-                        app:layout_constraintTop_toBottomOf="@id/tvLoc1Title" />
+                        android:text="@string/mapa_loc_musculacao_sub"
+                        android:textColor="@color/mapa_text_sub"
+                        android:textSize="13sp"
+                        app:layout_constraintEnd_toStartOf="@id/chevron1"
+                        app:layout_constraintStart_toEndOf="@id/badge1"
+                        app:layout_constraintTop_toBottomOf="@id/title1" />
 
                     <ImageView
-                        android:id="@+id/icChevron1"
+                        android:id="@+id/chevron1"
                         android:layout_width="20dp"
                         android:layout_height="20dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_chevron_right"
+                        android:contentDescription="@string/mapa_cd_chevron"
+                        android:src="@drawable/mapa_ic_chevron_right"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
 
-            <!-- Location Card 2: Cardio -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardLoc2"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardBackgroundColor="@color/card_bg"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cardLoc1"
-                app:strokeColor="@color/card_border"
-                app:strokeWidth="1dp">
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/mapa_divider_color" />
 
+                <!-- Item 2: Cardio -->
                 <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/itemCardio"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="16dp">
+                    android:background="?attr/selectableItemBackground"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="14dp">
 
-                    <View
-                        android:id="@+id/bgIcon2"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="@drawable/bg_blue_icon_sq"
+                    <TextView
+                        android:id="@+id/badge2"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:background="@drawable/mapa_bg_badge_blue"
+                        android:gravity="center"
+                        android:text="@string/mapa_badge_2"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_pin_location_blue"
-                        app:layout_constraintBottom_toBottomOf="@id/bgIcon2"
-                        app:layout_constraintEnd_toEndOf="@id/bgIcon2"
-                        app:layout_constraintStart_toStartOf="@id/bgIcon2"
-                        app:layout_constraintTop_toTopOf="@id/bgIcon2" />
-
                     <TextView
-                        android:id="@+id/tvLoc2Title"
+                        android:id="@+id/title2"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
-                        android:layout_marginEnd="8dp"
-                        android:text="@string/loc_2_title"
-                        android:textColor="@color/text_primary_mapa"
+                        android:layout_marginStart="14dp"
+                        android:text="@string/mapa_loc_cardio_title"
+                        android:textColor="@color/mapa_text_dark"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        app:layout_constraintEnd_toStartOf="@id/icChevron2"
-                        app:layout_constraintStart_toEndOf="@id/bgIcon2"
-                        app:layout_constraintTop_toTopOf="@id/bgIcon2" />
+                        app:layout_constraintEnd_toStartOf="@id/chevron2"
+                        app:layout_constraintStart_toEndOf="@id/badge2"
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
-                        android:id="@+id/tvLoc2Sub"
+                        android:id="@+id/sub2"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
+                        android:layout_marginStart="14dp"
                         android:layout_marginTop="2dp"
-                        android:layout_marginEnd="8dp"
-                        android:text="@string/loc_2_sub"
-                        android:textColor="@color/text_secondary_mapa"
-                        android:textSize="14sp"
-                        app:layout_constraintEnd_toStartOf="@id/icChevron2"
-                        app:layout_constraintStart_toEndOf="@id/bgIcon2"
-                        app:layout_constraintTop_toBottomOf="@id/tvLoc2Title" />
+                        android:text="@string/mapa_loc_cardio_sub"
+                        android:textColor="@color/mapa_text_sub"
+                        android:textSize="13sp"
+                        app:layout_constraintEnd_toStartOf="@id/chevron2"
+                        app:layout_constraintStart_toEndOf="@id/badge2"
+                        app:layout_constraintTop_toBottomOf="@id/title2" />
 
                     <ImageView
-                        android:id="@+id/icChevron2"
+                        android:id="@+id/chevron2"
                         android:layout_width="20dp"
                         android:layout_height="20dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_chevron_right"
+                        android:contentDescription="@string/mapa_cd_chevron"
+                        android:src="@drawable/mapa_ic_chevron_right"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
 
-            <!-- Location Card 3: Spinning -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardLoc3"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardBackgroundColor="@color/card_bg"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cardLoc2"
-                app:strokeColor="@color/card_border"
-                app:strokeWidth="1dp">
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/mapa_divider_color" />
 
+                <!-- Item 3: Spinning -->
                 <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/itemSpinning"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="16dp">
+                    android:background="?attr/selectableItemBackground"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="14dp">
 
-                    <View
-                        android:id="@+id/bgIcon3"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="@drawable/bg_blue_icon_sq"
+                    <TextView
+                        android:id="@+id/badge3"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:background="@drawable/mapa_bg_badge_blue"
+                        android:gravity="center"
+                        android:text="@string/mapa_badge_3"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_pin_location_blue"
-                        app:layout_constraintBottom_toBottomOf="@id/bgIcon3"
-                        app:layout_constraintEnd_toEndOf="@id/bgIcon3"
-                        app:layout_constraintStart_toStartOf="@id/bgIcon3"
-                        app:layout_constraintTop_toTopOf="@id/bgIcon3" />
-
                     <TextView
-                        android:id="@+id/tvLoc3Title"
+                        android:id="@+id/title3"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
-                        android:layout_marginEnd="8dp"
-                        android:text="@string/loc_3_title"
-                        android:textColor="@color/text_primary_mapa"
+                        android:layout_marginStart="14dp"
+                        android:text="@string/mapa_loc_spinning_title"
+                        android:textColor="@color/mapa_text_dark"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        app:layout_constraintEnd_toStartOf="@id/icChevron3"
-                        app:layout_constraintStart_toEndOf="@id/bgIcon3"
-                        app:layout_constraintTop_toTopOf="@id/bgIcon3" />
+                        app:layout_constraintEnd_toStartOf="@id/chevron3"
+                        app:layout_constraintStart_toEndOf="@id/badge3"
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
-                        android:id="@+id/tvLoc3Sub"
+                        android:id="@+id/sub3"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
+                        android:layout_marginStart="14dp"
                         android:layout_marginTop="2dp"
-                        android:layout_marginEnd="8dp"
-                        android:text="@string/loc_3_sub"
-                        android:textColor="@color/text_secondary_mapa"
-                        android:textSize="14sp"
-                        app:layout_constraintEnd_toStartOf="@id/icChevron3"
-                        app:layout_constraintStart_toEndOf="@id/bgIcon3"
-                        app:layout_constraintTop_toBottomOf="@id/tvLoc3Title" />
+                        android:text="@string/mapa_loc_spinning_sub"
+                        android:textColor="@color/mapa_text_sub"
+                        android:textSize="13sp"
+                        app:layout_constraintEnd_toStartOf="@id/chevron3"
+                        app:layout_constraintStart_toEndOf="@id/badge3"
+                        app:layout_constraintTop_toBottomOf="@id/title3" />
 
                     <ImageView
-                        android:id="@+id/icChevron3"
+                        android:id="@+id/chevron3"
                         android:layout_width="20dp"
                         android:layout_height="20dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_chevron_right"
+                        android:contentDescription="@string/mapa_cd_chevron"
+                        android:src="@drawable/mapa_ic_chevron_right"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
 
-            <!-- Location Card 4: Área Funcional -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardLoc4"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardBackgroundColor="@color/card_bg"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cardLoc3"
-                app:strokeColor="@color/card_border"
-                app:strokeWidth="1dp">
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/mapa_divider_color" />
 
+                <!-- Item 4: Funcional -->
                 <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/itemFuncional"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="16dp">
+                    android:background="?attr/selectableItemBackground"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="14dp">
 
-                    <View
-                        android:id="@+id/bgIcon4"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="@drawable/bg_blue_icon_sq"
+                    <TextView
+                        android:id="@+id/badge4"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:background="@drawable/mapa_bg_badge_blue"
+                        android:gravity="center"
+                        android:text="@string/mapa_badge_4"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_pin_location_blue"
-                        app:layout_constraintBottom_toBottomOf="@id/bgIcon4"
-                        app:layout_constraintEnd_toEndOf="@id/bgIcon4"
-                        app:layout_constraintStart_toStartOf="@id/bgIcon4"
-                        app:layout_constraintTop_toTopOf="@id/bgIcon4" />
-
                     <TextView
-                        android:id="@+id/tvLoc4Title"
+                        android:id="@+id/title4"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
-                        android:layout_marginEnd="8dp"
-                        android:text="@string/loc_4_title"
-                        android:textColor="@color/text_primary_mapa"
+                        android:layout_marginStart="14dp"
+                        android:text="@string/mapa_loc_funcional_title"
+                        android:textColor="@color/mapa_text_dark"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        app:layout_constraintEnd_toStartOf="@id/icChevron4"
-                        app:layout_constraintStart_toEndOf="@id/bgIcon4"
-                        app:layout_constraintTop_toTopOf="@id/bgIcon4" />
+                        app:layout_constraintEnd_toStartOf="@id/chevron4"
+                        app:layout_constraintStart_toEndOf="@id/badge4"
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
-                        android:id="@+id/tvLoc4Sub"
+                        android:id="@+id/sub4"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
+                        android:layout_marginStart="14dp"
                         android:layout_marginTop="2dp"
-                        android:layout_marginEnd="8dp"
-                        android:text="@string/loc_4_sub"
-                        android:textColor="@color/text_secondary_mapa"
-                        android:textSize="14sp"
-                        app:layout_constraintEnd_toStartOf="@id/icChevron4"
-                        app:layout_constraintStart_toEndOf="@id/bgIcon4"
-                        app:layout_constraintTop_toBottomOf="@id/tvLoc4Title" />
+                        android:text="@string/mapa_loc_funcional_sub"
+                        android:textColor="@color/mapa_text_sub"
+                        android:textSize="13sp"
+                        app:layout_constraintEnd_toStartOf="@id/chevron4"
+                        app:layout_constraintStart_toEndOf="@id/badge4"
+                        app:layout_constraintTop_toBottomOf="@id/title4" />
 
                     <ImageView
-                        android:id="@+id/icChevron4"
+                        android:id="@+id/chevron4"
                         android:layout_width="20dp"
                         android:layout_height="20dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_chevron_right"
+                        android:contentDescription="@string/mapa_cd_chevron"
+                        android:src="@drawable/mapa_ic_chevron_right"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
 
-            <!-- Location Card 5: Vestiários -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardLoc5"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardBackgroundColor="@color/card_bg"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cardLoc4"
-                app:strokeColor="@color/card_border"
-                app:strokeWidth="1dp">
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/mapa_divider_color" />
 
+                <!-- Item 5: Alongamento -->
                 <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/itemAlongamento"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="16dp">
+                    android:background="?attr/selectableItemBackground"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="14dp">
 
-                    <View
-                        android:id="@+id/bgIcon5"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="@drawable/bg_blue_icon_sq"
+                    <TextView
+                        android:id="@+id/badge5"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:background="@drawable/mapa_bg_badge_blue"
+                        android:gravity="center"
+                        android:text="@string/mapa_badge_5"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_pin_location_blue"
-                        app:layout_constraintBottom_toBottomOf="@id/bgIcon5"
-                        app:layout_constraintEnd_toEndOf="@id/bgIcon5"
-                        app:layout_constraintStart_toStartOf="@id/bgIcon5"
-                        app:layout_constraintTop_toTopOf="@id/bgIcon5" />
-
                     <TextView
-                        android:id="@+id/tvLoc5Title"
+                        android:id="@+id/title5"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
-                        android:layout_marginEnd="8dp"
-                        android:text="@string/loc_5_title"
-                        android:textColor="@color/text_primary_mapa"
+                        android:layout_marginStart="14dp"
+                        android:text="@string/mapa_loc_alongamento_title"
+                        android:textColor="@color/mapa_text_dark"
                         android:textSize="16sp"
                         android:textStyle="bold"
-                        app:layout_constraintEnd_toStartOf="@id/icChevron5"
-                        app:layout_constraintStart_toEndOf="@id/bgIcon5"
-                        app:layout_constraintTop_toTopOf="@id/bgIcon5" />
+                        app:layout_constraintEnd_toStartOf="@id/chevron5"
+                        app:layout_constraintStart_toEndOf="@id/badge5"
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
-                        android:id="@+id/tvLoc5Sub"
+                        android:id="@+id/sub5"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="16dp"
+                        android:layout_marginStart="14dp"
                         android:layout_marginTop="2dp"
-                        android:layout_marginEnd="8dp"
-                        android:text="@string/loc_5_sub"
-                        android:textColor="@color/text_secondary_mapa"
-                        android:textSize="14sp"
-                        app:layout_constraintEnd_toStartOf="@id/icChevron5"
-                        app:layout_constraintStart_toEndOf="@id/bgIcon5"
-                        app:layout_constraintTop_toBottomOf="@id/tvLoc5Title" />
+                        android:text="@string/mapa_loc_alongamento_sub"
+                        android:textColor="@color/mapa_text_sub"
+                        android:textSize="13sp"
+                        app:layout_constraintEnd_toStartOf="@id/chevron5"
+                        app:layout_constraintStart_toEndOf="@id/badge5"
+                        app:layout_constraintTop_toBottomOf="@id/title5" />
 
                     <ImageView
-                        android:id="@+id/icChevron5"
+                        android:id="@+id/chevron5"
                         android:layout_width="20dp"
                         android:layout_height="20dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_chevron_right"
+                        android:contentDescription="@string/mapa_cd_chevron"
+                        android:src="@drawable/mapa_ic_chevron_right"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
-            </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+
     </ScrollView>
 
     <!-- Bottom Navigation Bar -->
