@@ -69,14 +69,17 @@ class DashboardAdmActivity : TelaBase() {
             } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
                 tilEmail.error = "E-mail inválido"
             } else {
-                tilEmail.error = null
-                val usuarioEncontrado = listaUsuarios.find { it.detalhe.contains(email, ignoreCase = true) || it.nome.contains(email, ignoreCase = true) }
-                val intent = Intent(this, DetalheUsuarioActivity::class.java).apply {
-                    putExtra("nome", usuarioEncontrado?.nome ?: "Usuário Consultado")
-                    putExtra("detalhe", usuarioEncontrado?.detalhe ?: email)
-                    putExtra("ativo", usuarioEncontrado?.ativo ?: true)
+                // Busca pelo e-mail cadastrado; o Detalhe carrega o usuário pela posição na lista
+                val indice = listaUsuarios.indexOfFirst { it.email.equals(email, ignoreCase = true) }
+                if (indice == -1) {
+                    tilEmail.error = "Usuário não encontrado"
+                } else {
+                    tilEmail.error = null
+                    val intent = Intent(this, DetalheUsuarioActivity::class.java).apply {
+                        putExtra("indiceUsuario", indice)
+                    }
+                    startActivity(intent)
                 }
-                startActivity(intent)
             }
         }
 
