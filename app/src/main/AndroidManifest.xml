@@ -112,7 +112,7 @@
             android:name=".RecuperarSenhaActivity"
             android:exported="false" />
         <activity
-            android:name=".VerificarCodigoActivity"
+            android:name=".LinkEnviadoActivity"
             android:exported="false" />
         <activity
             android:name=".NovaSenhaActivity"
