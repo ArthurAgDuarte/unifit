@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Gym Bot com IA (RF18.4) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -45,6 +48,9 @@
             android:exported="false" />
         <activity
             android:name=".EditarDadosActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ConfigurarNotificacoesActivity"
             android:exported="false" />
         <!-- Telas que faltavam (protótipo do PDF) -->
         <activity
@@ -107,6 +113,18 @@
         <!-- Tela Recuperar Senha -->
         <activity
             android:name=".RecuperarSenhaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".LinkEnviadoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".NovaSenhaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SenhaAlteradaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AjudaActivity"
             android:exported="false" />
         <!-- GymBot IA -->
         <activity

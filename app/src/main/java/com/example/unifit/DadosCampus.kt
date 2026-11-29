@@ -11,7 +11,8 @@ data class Aula(
     val vagas: Int,
     var inscritos: Int,
     var reservada: Boolean = false,
-    val icone: Int = R.drawable.ic_atividade
+    val icone: Int = R.drawable.ic_atividade,
+    val duracaoMin: Int = 45 // duração da aula em minutos (RF23.4)
 ) {
     fun vagasRestantes() = vagas - inscritos
     fun lotada() = vagasRestantes() <= 0

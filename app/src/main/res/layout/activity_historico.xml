@@ -8,17 +8,19 @@
     android:background="#FFFFFF"
     tools:context=".HistoricoActivity">
 
-    <!-- Logo pequeno do topo -->
+    <!-- Seta de retorno para a tela anterior (RF19.6) -->
     <ImageView
-        android:id="@+id/imgLogoTopo"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+        android:id="@+id/btnVoltar"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="16dp"
-        android:background="@drawable/bg_logo_pequeno"
-        android:contentDescription="Logo UniFit"
-        android:padding="6dp"
-        app:srcCompat="@drawable/ic_haltere"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_circulo_cinza"
+        android:contentDescription="Voltar"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        android:padding="10dp"
+        app:srcCompat="@drawable/ic_seta_voltar"
+        app:tint="@color/texto_principal"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -32,9 +34,9 @@
         android:textColor="@color/texto_principal"
         android:textSize="20sp"
         android:textStyle="bold"
-        app:layout_constraintTop_toTopOf="@id/imgLogoTopo"
-        app:layout_constraintBottom_toBottomOf="@id/imgLogoTopo"
-        app:layout_constraintStart_toEndOf="@id/imgLogoTopo" />
+        app:layout_constraintTop_toTopOf="@id/btnVoltar"
+        app:layout_constraintBottom_toBottomOf="@id/btnVoltar"
+        app:layout_constraintStart_toEndOf="@id/btnVoltar" />
 
     <!-- Sino: abre Notificações -->
     <ImageView
@@ -47,8 +49,8 @@
         android:padding="8dp"
         app:srcCompat="@drawable/ic_notificacao"
         app:tint="@color/texto_principal"
-        app:layout_constraintTop_toTopOf="@id/imgLogoTopo"
-        app:layout_constraintBottom_toBottomOf="@id/imgLogoTopo"
+        app:layout_constraintTop_toTopOf="@id/btnVoltar"
+        app:layout_constraintBottom_toBottomOf="@id/btnVoltar"
         app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Linha abaixo do topo -->
@@ -58,7 +60,7 @@
         android:layout_height="1dp"
         android:layout_marginTop="16dp"
         android:background="@color/borda_card"
-        app:layout_constraintTop_toBottomOf="@id/imgLogoTopo"
+        app:layout_constraintTop_toBottomOf="@id/btnVoltar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

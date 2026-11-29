@@ -28,6 +28,21 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- Título ao lado da seta (como no export "Acompanhamento de Progresso") -->
+        <TextView
+            android:id="@+id/tvTituloHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:accessibilityHeading="true"
+            android:text="@string/progresso_titulo"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/btnVoltar"
+            app:layout_constraintTop_toTopOf="@id/btnVoltar"
+            app:layout_constraintBottom_toBottomOf="@id/btnVoltar" />
+
         <!-- Filter Pills Bar -->
         <LinearLayout
             android:id="@+id/layoutFilters"

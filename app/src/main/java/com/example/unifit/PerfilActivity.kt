@@ -62,6 +62,7 @@ class PerfilActivity : TelaBase() {
 
         switchLembretes.isChecked = lembretesAtivos
         switchLembretes.setOnCheckedChangeListener { _, ligado ->
+            if (ligado == lembretesAtivos) return@setOnCheckedChangeListener // só sincronizou no onResume
             lembretesAtivos = ligado
             val mensagem = if (ligado) "Lembretes ativados" else "Lembretes desativados"
             Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show()
@@ -73,14 +74,25 @@ class PerfilActivity : TelaBase() {
         opcaoAcessibilidade.setOnClickListener {
             startActivity(Intent(this, AcessibilidadeActivity::class.java))
         }
-        // Notificações (item da versão da Celina)
+        // Notificações (item da versão da Celina) -> Configurar Notificações (RF19.3)
         findViewById<LinearLayout>(R.id.opcaoNotificacoes).setOnClickListener {
+            abrirTela(this, ConfigurarNotificacoesActivity::class.java)
+        }
+        // RF19.6: Meu Progresso e Histórico Fitness também como itens da lista
+        findViewById<LinearLayout>(R.id.opcaoProgresso).setOnClickListener {
+            abrirTela(this, ProgressoActivity::class.java)
+        }
+        findViewById<LinearLayout>(R.id.opcaoHistorico).setOnClickListener {
+            abrirTela(this, HistoricoActivity::class.java)
+        }
+        // Sino no cabeçalho (RF06.2)
+        findViewById<android.view.View>(R.id.btnNotificacoes).setOnClickListener {
             abrirTela(this, NotificacoesActivity::class.java)
         }
         findViewById<LinearLayout>(R.id.opcaoIndicadores).setOnClickListener {
             abrirTela(this, IndicadoresSaudeActivity::class.java) // RF17
         }
-        opcaoAjuda.setOnClickListener { abrirTela(this, GymBotActivity::class.java) } // RF19.4
+        opcaoAjuda.setOnClickListener { abrirTela(this, AjudaActivity::class.java) } // RF19.4 (a Ajuda tem o botão do Gym Bot)
         cardNumeros.setOnClickListener { abrirTela(this, ProgressoActivity::class.java) }
         opcaoSobre.setOnClickListener { mostrarSobre() }
         opcaoSair.setOnClickListener { confirmarSair() }
@@ -91,11 +103,14 @@ class PerfilActivity : TelaBase() {
         super.onResume()
         // Atualiza ao voltar do Editar dados ou de um treino concluído
         mostrarPerfil()
+        // O "Lembrete de treino" também pode ter mudado em Configurar Notificações
+        switchLembretes.isChecked = lembretesAtivos
     }
 
     fun mostrarPerfil() {
         txtNomeUsuario.text = nomeUsuario
-        txtCurso.text = cursoUsuario
+        // RF19: matrícula e curso, como no card da versão da Celina
+        txtCurso.text = "Matrícula $matriculaUsuario • $cursoUsuario"
 
         txtIniciais.text = iniciaisDe(nomeUsuario)
 

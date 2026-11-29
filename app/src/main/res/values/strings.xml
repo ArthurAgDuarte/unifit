@@ -204,6 +204,10 @@
 
     <!-- ===== Vindo de: Tela Recuperar Senha ===== -->
     <string name="lock_icon_desc">Ícone de cadeado</string>
+    <string name="recsenha_titulo_tela">Recuperar senha</string>
+    <string name="recsenha_unifor">Unifor</string>
+    <string name="recsenha_logo_desc">Logo da academia</string>
+    <string name="recsenha_voltar_desc">Voltar</string>
     <string name="forgot_password_title">Esqueceu sua senha?</string>
     <string name="forgot_password_subtitle">Sem problemas! Informe o e-mail institucional cadastrado e enviaremos um link para você criar uma nova senha.</string>
     <string name="email_label">E-mail institucional</string>
@@ -275,6 +279,7 @@
         <item quantity="other">%d exercícios</item>
     </plurals>
     <string name="meu_progresso">Meu progresso</string>
+    <string name="progresso_titulo">Meu Progresso</string>
     <string name="historico">Histórico</string>
     <string name="dica">Dica</string>
     <string name="dica_titulo">Dica de Performance</string>
@@ -372,4 +377,28 @@
         <item>Sábado</item>
         <item>Domingo</item>
     </string-array>
+
+    <!-- Mapa da Academia (export "Mapa acad att") -->
+    <string name="mapa_badge_1">1</string>
+    <string name="mapa_badge_2">2</string>
+    <string name="mapa_badge_3">3</string>
+    <string name="mapa_badge_4">4</string>
+    <string name="mapa_badge_5">5</string>
+    <string name="mapa_cd_chevron">Detalhes</string>
+    <string name="mapa_cd_logo">Ícone do aplicativo</string>
+    <string name="mapa_count_locais">5 locais</string>
+    <string name="mapa_hint_search">Buscar aparelho ou espaço</string>
+    <string name="mapa_label_legenda">Legenda</string>
+    <string name="mapa_loc_alongamento_sub">Sala C • colchonetes</string>
+    <string name="mapa_loc_alongamento_title">Alongamento</string>
+    <string name="mapa_loc_cardio_sub">Esteiras, bikes e elípticos</string>
+    <string name="mapa_loc_cardio_title">Cardio</string>
+    <string name="mapa_loc_funcional_sub">Sala B • área livre</string>
+    <string name="mapa_loc_funcional_title">Funcional</string>
+    <string name="mapa_loc_musculacao_sub">Sala A • 32 aparelhos</string>
+    <string name="mapa_loc_musculacao_title">Musculação</string>
+    <string name="mapa_loc_recepcao">Recepção</string>
+    <string name="mapa_loc_spinning_sub">Sala de Ciclismo • 20 bikes</string>
+    <string name="mapa_loc_spinning_title">Spinning</string>
+    <string name="mapa_title_mapa">Mapa da Academia</string>
 </resources>

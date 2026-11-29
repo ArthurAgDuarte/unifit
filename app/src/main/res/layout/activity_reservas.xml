@@ -84,9 +84,15 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/btnVerTodasProximas"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="2 reservas"
+                    android:background="?attr/selectableItemBackground"
+                    android:minHeight="48dp"
+                    android:gravity="center"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:text="Ver todas"
                     android:textColor="#3266A0"
                     android:textSize="15sp"
                     android:textStyle="bold" />

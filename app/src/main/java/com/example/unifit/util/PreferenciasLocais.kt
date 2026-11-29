@@ -35,6 +35,35 @@ object PreferenciasLocais {
         )
     }
 
+    // Tipos de notificação da tela Configurar Notificações (RF19.3); todos ligados por padrão
+    const val NOTIF_LEMBRETE_AULA = "notif_lembrete_aula"
+    const val NOTIF_HIDRATACAO = "notif_hidratacao"
+    const val NOTIF_CONQUISTAS = "notif_conquistas"
+    const val NOTIF_FICHA_ATUALIZADA = "notif_ficha_atualizada"
+
+    fun notificacaoAtiva(context: Context, chave: String): Boolean =
+        prefs(context).getBoolean(chave, true)
+
+    fun salvarNotificacao(context: Context, chave: String, ativa: Boolean) {
+        prefs(context).edit { putBoolean(chave, ativa) }
+    }
+
+    // Horário do lembrete de treino do dia (padrão 07:00): par (hora, minuto)
+    private const val CHAVE_HORA_TREINO = "notif_hora_treino"
+    private const val CHAVE_MINUTO_TREINO = "notif_minuto_treino"
+
+    fun horarioLembreteTreino(context: Context): Pair<Int, Int> {
+        val p = prefs(context)
+        return p.getInt(CHAVE_HORA_TREINO, 7) to p.getInt(CHAVE_MINUTO_TREINO, 0)
+    }
+
+    fun salvarHorarioLembreteTreino(context: Context, hora: Int, minuto: Int) {
+        prefs(context).edit {
+            putInt(CHAVE_HORA_TREINO, hora)
+            putInt(CHAVE_MINUTO_TREINO, minuto)
+        }
+    }
+
     fun salvarAcessibilidade(context: Context, preferencias: Preferencias) {
         prefs(context).edit {
             putBoolean(CHAVE_FONTE_MAIOR, preferencias.fonteMaior)

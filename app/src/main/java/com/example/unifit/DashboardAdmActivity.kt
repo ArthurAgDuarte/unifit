@@ -1,98 +1,123 @@
 package com.example.unifit
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
 import android.view.View
-import android.widget.Button
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.widget.doOnTextChanged
+import androidx.core.widget.doAfterTextChanged
+import com.example.unifit.ui.notificacoes.NotificacoesActivity
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.example.unifit.data.SessaoRepository
 
+// Painel Admin (Dashboard) do administrador / coordenador (RF21, pág. 41 do PDF)
 class DashboardAdmActivity : TelaBase() {
+
+    lateinit var tvGreeting: TextView
+    lateinit var tvSubtitle: TextView
+    lateinit var ivNotification: ImageView
+    lateinit var tilEmail: TextInputLayout
+    lateinit var etEmail: TextInputEditText
+    lateinit var btnSearch: MaterialButton
+    lateinit var cvQuick1: LinearLayout
+    lateinit var cvQuick2: LinearLayout
+    lateinit var cvQuick3: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_dashboard_adm)
 
-        setupWindowInsets()
-        setupIntentExtras()
-        setupFormValidation()
-        setupClickListeners()
-    }
-
-    private fun setupWindowInsets() {
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-    }
 
-    private fun setupIntentExtras() {
-        val tvGreeting = findViewById<TextView>(R.id.tvGreeting)
-        val etEmail = findViewById<TextInputEditText>(R.id.etEmail)
+        tvGreeting = findViewById(R.id.tvGreeting)
+        tvSubtitle = findViewById(R.id.tvSubtitle)
+        ivNotification = findViewById(R.id.ivNotification)
+        tilEmail = findViewById(R.id.tilEmail)
+        etEmail = findViewById(R.id.etEmail)
+        btnSearch = findViewById(R.id.btnSearch)
+        cvQuick1 = findViewById(R.id.cvQuick1)
+        cvQuick2 = findViewById(R.id.cvQuick2)
+        cvQuick3 = findViewById(R.id.cvQuick3)
 
-        intent?.let { extra ->
-            extra.getStringExtra("USER_NAME")?.let { name ->
-                if (name.isNotBlank()) {
-                    tvGreeting.text = getString(R.string.greeting_format, name)
-                }
-            }
-            extra.getStringExtra("USER_EMAIL")?.let { email ->
-                if (email.isNotBlank()) {
-                    etEmail.setText(email)
-                }
-            }
-        }
-    }
+        mostrarSaudacao()
 
-    private fun setupFormValidation() {
-        val tilEmail = findViewById<TextInputLayout>(R.id.tilEmail)
-        val etEmail = findViewById<TextInputEditText>(R.id.etEmail)
-        val btnSearch = findViewById<Button>(R.id.btnSearch)
+        // Limpa erro do campo de busca ao digitar
+        etEmail.doAfterTextChanged { tilEmail.error = null }
 
-        etEmail.doOnTextChanged { _, _, _, _ ->
-            tilEmail.error = null
+        ivNotification.setOnClickListener {
+            abrirTela(this, NotificacoesActivity::class.java)
         }
 
+        // Consultar Usuário por e-mail (RF21.4, RF22.5)
         btnSearch.setOnClickListener {
             val email = etEmail.text.toString().trim()
-
-            when {
-                email.isEmpty() -> {
-                    tilEmail.error = getString(R.string.error_empty_email)
-                }
-                !Patterns.EMAIL_ADDRESS.matcher(email).matches() -> {
-                    tilEmail.error = getString(R.string.error_invalid_email_adm)
-                }
-                else -> {
+            if (email.isEmpty()) {
+                tilEmail.error = "Digite o e-mail do usuário"
+            } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                tilEmail.error = "E-mail inválido"
+            } else {
+                // Busca pelo e-mail cadastrado; o Detalhe carrega o usuário pela posição na lista
+                val indice = listaUsuarios.indexOfFirst { it.email.equals(email, ignoreCase = true) }
+                if (indice == -1) {
+                    tilEmail.error = "Usuário não encontrado"
+                } else {
                     tilEmail.error = null
-                    showDialog(
-                        title = getString(R.string.dialog_user_found_title),
-                        message = getString(R.string.dialog_user_found_msg, email)
-                    )
+                    val intent = Intent(this, DetalheUsuarioActivity::class.java).apply {
+                        putExtra("indiceUsuario", indice)
+                    }
+                    startActivity(intent)
                 }
             }
         }
-    }
 
-    private fun setupClickListeners() {
-        findViewById<ImageView>(R.id.ivNotification).setOnClickListener {
-            showDialog(
-                title = getString(R.string.dialog_notifications_title),
-                message = getString(R.string.dialog_notifications_msg)
-            )
+        // Atalhos de acesso rápido (RF21.4)
+        cvQuick1.setOnClickListener {
+            startActivity(Intent(this, GerenciarUsuariosActivity::class.java))
+        }
+
+        cvQuick2.setOnClickListener {
+            startActivity(Intent(this, GerenciarAulasActivity::class.java))
+        }
+
+        cvQuick3.setOnClickListener {
+            startActivity(Intent(this, ExerciciosAparelhosActivity::class.java))
+        }
+
+        // Cliques informativos nos cards de estatística (RF21.1)
+        findViewById<MaterialCardView>(R.id.cvStat1).setOnClickListener {
+            startActivity(Intent(this, GerenciarUsuariosActivity::class.java))
+        }
+
+        findViewById<MaterialCardView>(R.id.cvStat2).setOnClickListener {
+            startActivity(Intent(this, GerenciarAulasActivity::class.java))
+        }
+
+        findViewById<MaterialCardView>(R.id.cvStat3).setOnClickListener {
+            startActivity(Intent(this, ExerciciosAparelhosActivity::class.java))
+        }
+
+        // Card de ocupação: detalhes de capacidade e pico (RF21.2, RF21.3), como no export "DashBoard ADM"
+        findViewById<View>(R.id.cvOccupation).setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_occupation_title)
+                .setMessage(R.string.dialog_occupation_msg)
+                .setPositiveButton(R.string.btn_close, null)
+                .show()
         }
 
         // Toque no logo/título: opção de sair (o painel não tem tela de Perfil com "Sair")
@@ -108,87 +133,13 @@ class DashboardAdmActivity : TelaBase() {
         }
         findViewById<View>(R.id.vHeaderLogoBg).setOnClickListener(logoClick)
         findViewById<TextView>(R.id.tvHeaderTitle).setOnClickListener(logoClick)
-
-        findViewById<MaterialCardView>(R.id.cvStat1).setOnClickListener {
-            showActionDialog(
-                title = getString(R.string.dialog_stat1_title),
-                message = getString(R.string.dialog_stat1_msg),
-                positiveBtnText = getString(R.string.btn_action_add_user),
-                positiveAction = {
-                    Toast.makeText(this, "Acessando formulário de novo aluno...", Toast.LENGTH_SHORT).show()
-                }
-            )
-        }
-
-        findViewById<MaterialCardView>(R.id.cvStat2).setOnClickListener {
-            showActionDialog(
-                title = getString(R.string.dialog_stat2_title),
-                message = getString(R.string.dialog_stat2_msg),
-                positiveBtnText = getString(R.string.btn_action_view_schedule),
-                positiveAction = {
-                    Toast.makeText(this, "Abrindo grade horária de aulas...", Toast.LENGTH_SHORT).show()
-                }
-            )
-        }
-
-        findViewById<MaterialCardView>(R.id.cvStat3).setOnClickListener {
-            showActionDialog(
-                title = getString(R.string.dialog_stat3_title),
-                message = getString(R.string.dialog_stat3_msg),
-                positiveBtnText = getString(R.string.btn_action_report_issue),
-                positiveAction = {
-                    Toast.makeText(this, "Abrindo chamado de manutenção...", Toast.LENGTH_SHORT).show()
-                }
-            )
-        }
-
-        findViewById<MaterialCardView>(R.id.cvOccupation).setOnClickListener {
-            showDialog(
-                title = getString(R.string.dialog_occupation_title),
-                message = getString(R.string.dialog_occupation_msg)
-            )
-        }
-
-        findViewById<MaterialCardView>(R.id.cvQuick1).setOnClickListener {
-            startActivity(android.content.Intent(this, GerenciarUsuariosActivity::class.java))
-        }
-
-        findViewById<MaterialCardView>(R.id.cvQuick2).setOnClickListener {
-            startActivity(android.content.Intent(this, GerenciarAulasActivity::class.java))
-        }
-
-        findViewById<MaterialCardView>(R.id.cvQuick3).setOnClickListener {
-            startActivity(android.content.Intent(this, ExerciciosAparelhosActivity::class.java))
-        }
     }
 
-    private fun showDialog(title: String, message: String) {
-        MaterialAlertDialogBuilder(this)
-            .setTitle(title)
-            .setMessage(message)
-            .setPositiveButton(R.string.btn_close, null)
-            .show()
-    }
-
-    private fun showActionDialog(
-        title: String,
-        message: String,
-        positiveBtnText: String,
-        positiveAction: () -> Unit,
-        negativeBtnText: String? = null,
-        negativeAction: (() -> Unit)? = null
-    ) {
-        val builder = MaterialAlertDialogBuilder(this)
-            .setTitle(title)
-            .setMessage(message)
-            .setPositiveButton(positiveBtnText) { _, _ -> positiveAction() }
-
-        if (negativeBtnText != null && negativeAction != null) {
-            builder.setNegativeButton(negativeBtnText) { _, _ -> negativeAction() }
-        } else {
-            builder.setNeutralButton(R.string.btn_close, null)
-        }
-
-        builder.show()
+    // RF21: saúda o administrador pelo nome de quem entrou e mostra a data de hoje
+    private fun mostrarSaudacao() {
+        val primeiroNome = nomeUsuario.trim().substringBefore(' ')
+            .takeIf { it.isNotBlank() && nomeUsuario != "Aluno UniFit" } ?: "Coordenador"
+        tvGreeting.text = "Olá, $primeiroNome"
+        tvSubtitle.text = "Resumo de hoje • ${dataPorExtenso(java.time.LocalDate.now())}"
     }
 }

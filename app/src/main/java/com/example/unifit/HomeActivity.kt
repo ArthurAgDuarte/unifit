@@ -7,6 +7,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.unifit.ui.detalhetreino.DetalheTreinoActivity
+import java.time.LocalDate
+import java.time.format.TextStyle
 class HomeActivity : TelaBase() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,11 +46,28 @@ class HomeActivity : TelaBase() {
                 startActivity(intent)
             }
         }
+        // Gym Bot (RF07.7)
+        findViewById<View>(R.id.fabGymBot).setOnClickListener {
+            abrirTela(this, GymBotActivity::class.java)
+        }
         configurarMenuDesenhado(this, R.id.nav_inicio)
+    }
+
+    // RF07: saúda pelo primeiro nome e mostra a data de hoje ("Quarta-feira, 16 de setembro")
+    private fun mostrarSaudacao() {
+        val primeiroNome = nomeUsuario.trim().substringBefore(' ').ifBlank { "Aluno" }
+        findViewById<android.widget.TextView>(R.id.txtSaudacao).text = "Olá, $primeiroNome 👋"
+
+        val hoje = LocalDate.now()
+        val diaDaSemana = hoje.dayOfWeek.getDisplayName(TextStyle.FULL, localeBrasil)
+            .replaceFirstChar { it.uppercase(localeBrasil) }
+        findViewById<android.widget.TextView>(R.id.txtDataHome).text =
+            "$diaDaSemana, ${dataPorExtenso(hoje)} • Bora treinar?"
     }
 
     override fun onResume() {
         super.onResume()
+        mostrarSaudacao() // também atualiza depois do Editar dados
         // Progresso do treino do dia (RF07.1 e RF07.2), atualizado pelo "Concluir exercício" (RF10.3)
         if (listaFichas.isEmpty()) return
         val ficha = listaFichas[0]

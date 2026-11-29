@@ -130,7 +130,6 @@
                 android:orientation="vertical">
 
                 <!-- Mock: aparece no preview; no app o código troca pelos dados reais -->
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -206,7 +205,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -282,7 +280,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -377,20 +374,16 @@
 
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Botão flutuante -->
-    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+    <!-- Botão flutuante + -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabNovaAula"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="20dp"
         android:contentDescription="Nova aula"
-        android:text="Nova aula"
-        android:textAllCaps="false"
-        android:textColor="#FFFFFF"
-        android:textStyle="bold"
         app:backgroundTint="@color/azul_unifit"
-        app:icon="@drawable/ic_mais"
-        app:iconTint="#FFFFFF"
+        app:srcCompat="@drawable/ic_mais"
+        app:tint="#FFFFFF"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

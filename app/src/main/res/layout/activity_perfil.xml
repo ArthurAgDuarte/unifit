@@ -36,6 +36,21 @@
         app:layout_constraintBottom_toBottomOf="@id/imgLogoTopo"
         app:layout_constraintStart_toEndOf="@id/imgLogoTopo" />
 
+    <!-- Sino: abre Notificações (RF06.2) -->
+    <ImageView
+        android:id="@+id/btnNotificacoes"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="12dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Notificações"
+        android:padding="8dp"
+        app:srcCompat="@drawable/ic_notificacao"
+        app:tint="@color/texto_principal"
+        app:layout_constraintTop_toTopOf="@id/imgLogoTopo"
+        app:layout_constraintBottom_toBottomOf="@id/imgLogoTopo"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <!-- Linha abaixo do topo -->
     <View
         android:id="@+id/divisorTopo"
@@ -408,6 +423,124 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="VLibras, fonte e contraste"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="Abrir"
+                        app:srcCompat="@drawable/ic_seta_direita"
+                        app:tint="@color/texto_secundario" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@color/borda_card" />
+
+                <LinearLayout
+                    android:id="@+id/opcaoProgresso"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:minHeight="56dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="Meu Progresso"
+                        app:srcCompat="@drawable/ic_grafico"
+                        app:tint="@color/texto_principal" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Meu Progresso"
+                            android:textColor="@color/texto_principal"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Peso, frequência e conquistas"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="Abrir"
+                        app:srcCompat="@drawable/ic_seta_direita"
+                        app:tint="@color/texto_secundario" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@color/borda_card" />
+
+                <LinearLayout
+                    android:id="@+id/opcaoHistorico"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:minHeight="56dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="Histórico Fitness"
+                        app:srcCompat="@drawable/ic_relogio"
+                        app:tint="@color/texto_principal" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Histórico Fitness"
+                            android:textColor="@color/texto_principal"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Atividades dos últimos dias"
                             android:textColor="@color/texto_secundario"
                             android:textSize="12sp" />
                     </LinearLayout>

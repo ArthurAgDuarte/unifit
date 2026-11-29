@@ -47,11 +47,15 @@
             app:tint="#171717" />
     </LinearLayout>
 
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
     <!-- 首页主体：固定显示，不滚动 -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="match_parent"
         android:orientation="vertical"
         android:paddingStart="22dp"
         android:paddingEnd="22dp"
@@ -60,6 +64,7 @@
 
         <!-- 问候语 -->
         <TextView
+            android:id="@+id/txtSaudacao"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Olá, Ana 👋"
@@ -68,6 +73,7 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/txtDataHome"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
@@ -338,6 +344,20 @@
         </LinearLayout>
 
     </LinearLayout>
+
+        <!-- Gym Bot (RF07.7): botão flutuante que abre o chat -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabGymBot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="16dp"
+            android:contentDescription="Abrir o Gym Bot"
+            app:backgroundTint="@color/azul_unifit"
+            app:srcCompat="@drawable/ic_bot"
+            app:tint="#FFFFFF" />
+
+    </FrameLayout>
 
     <!-- 底部导航栏：固定在底部 -->
     <LinearLayout
