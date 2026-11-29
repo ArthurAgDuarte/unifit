@@ -2,6 +2,7 @@ package com.example.unifit
 import com.example.unifit.ui.notificacoes.NotificacoesActivity
 
 import android.os.Bundle
+import android.util.Log
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Patterns
@@ -19,6 +20,10 @@ import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
+import org.json.JSONArray
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
 
 class GymBotActivity : TelaBase() {
 
@@ -141,10 +146,74 @@ class GymBotActivity : TelaBase() {
     private fun sendUserMessage(userMessageText: String) {
         addUserBubble(userMessageText)
 
-        val botResponseText = getBotResponse(userMessageText)
-        addBotBubble(botResponseText)
+        val apiKey = BuildConfig.GEMINI_API_KEY.trim()
+        if (apiKey.isEmpty()) {
+            // Sem chave do Gemini: respostas prontas por palavra-chave
+            addBotBubble(getBotResponse(userMessageText))
+            scrollToBottom()
+            return
+        }
 
+        // RF18.4: pergunta à IA (Gemini) numa thread; o balão mostra "Pensando..." enquanto isso
+        val botTextView = addBotBubble("Pensando... 🤖")
         scrollToBottom()
+        Thread {
+            val resposta = perguntarAoGemini(apiKey, userMessageText)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                // Sem internet ou erro da API: cai na resposta pronta
+                botTextView.text = resposta ?: getBotResponse(userMessageText)
+                scrollToBottom()
+            }
+        }.start()
+    }
+
+    // Chamada à API do Gemini (do export "GymBot IA"); devolve null se não houver resposta
+    private fun perguntarAoGemini(apiKey: String, pergunta: String): String? {
+        val instrucoes = "Você é o GymBot, assistente virtual do app UniFit, a academia da universidade. " +
+            "Responda em português do Brasil, de forma curta e amigável, exclusivamente sobre treinos, " +
+            "exercícios físicos, musculação, postura, hábitos de academia, aulas coletivas e uso do app. " +
+            "Se perguntarem sobre outro tema, recuse educadamente informando que o foco é academia e fitness."
+        val corpo = JSONObject().apply {
+            put("systemInstruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", instrucoes))))
+            put("contents", JSONArray().put(JSONObject().put("parts", JSONArray().put(JSONObject().put("text", pergunta)))))
+        }.toString()
+
+        for ((indice, modelo) in MODELOS_GEMINI.withIndex()) {
+            var conexao: HttpURLConnection? = null
+            try {
+                val url = URL("https://generativelanguage.googleapis.com/v1beta/models/$modelo:generateContent")
+                conexao = (url.openConnection() as HttpURLConnection).apply {
+                    requestMethod = "POST"
+                    setRequestProperty("Content-Type", "application/json; charset=UTF-8")
+                    setRequestProperty("x-goog-api-key", apiKey) // no cabeçalho, não na URL
+                    doOutput = true
+                    connectTimeout = 15000
+                    readTimeout = 20000
+                }
+                conexao.outputStream.use { it.write(corpo.toByteArray(Charsets.UTF_8)) }
+
+                val codigo = conexao.responseCode
+                val stream = if (codigo in 200..299) conexao.inputStream else conexao.errorStream
+                val texto = stream?.bufferedReader()?.use { it.readText() }.orEmpty()
+                if (codigo in 200..299) {
+                    val resposta = JSONObject(texto).optJSONArray("candidates")
+                        ?.optJSONObject(0)?.optJSONObject("content")
+                        ?.optJSONArray("parts")?.optJSONObject(0)?.optString("text")
+                    if (!resposta.isNullOrBlank()) return resposta.trim()
+                    Log.w(TAG_GYMBOT, "[$modelo] HTTP $codigo sem texto na resposta")
+                } else {
+                    Log.w(TAG_GYMBOT, "[$modelo] HTTP $codigo: ${texto.take(180)}")
+                    // Servidor ocupado: espera um pouco antes de tentar o próximo modelo
+                    if (codigo == 503 && indice < MODELOS_GEMINI.lastIndex) Thread.sleep(1200)
+                }
+            } catch (e: Exception) {
+                Log.w(TAG_GYMBOT, "[$modelo] falha na chamada", e)
+            } finally {
+                conexao?.disconnect()
+            }
+        }
+        return null
     }
 
     private fun getBotResponse(message: String): String {
@@ -180,7 +249,7 @@ class GymBotActivity : TelaBase() {
         dynamicMessagesContainer.addView(userTextView, params)
     }
 
-    private fun addBotBubble(message: String) {
+    private fun addBotBubble(message: String): TextView {
         val botTextView = TextView(this).apply {
             text = message
             setTextColor(ContextCompat.getColor(context, R.color.text_primary_gymbot))
@@ -200,6 +269,7 @@ class GymBotActivity : TelaBase() {
         }
 
         dynamicMessagesContainer.addView(botTextView, params)
+        return botTextView
     }
 
     private fun scrollToBottom() {
@@ -210,5 +280,11 @@ class GymBotActivity : TelaBase() {
 
     private fun dpToPx(dp: Int): Int {
         return (dp * resources.displayMetrics.density).toInt()
+    }
+
+    companion object {
+        private const val TAG_GYMBOT = "GymBot"
+        // Modelos do export "GymBot IA", em ordem de tentativa
+        private val MODELOS_GEMINI = listOf("gemini-3.8-flash", "gemini-3.5-flash-lite")
     }
 }
