@@ -92,7 +92,7 @@ class PerfilActivity : TelaBase() {
         findViewById<LinearLayout>(R.id.opcaoIndicadores).setOnClickListener {
             abrirTela(this, IndicadoresSaudeActivity::class.java) // RF17
         }
-        opcaoAjuda.setOnClickListener { abrirTela(this, GymBotActivity::class.java) } // RF19.4
+        opcaoAjuda.setOnClickListener { abrirTela(this, AjudaActivity::class.java) } // RF19.4 (a Ajuda tem o botão do Gym Bot)
         cardNumeros.setOnClickListener { abrirTela(this, ProgressoActivity::class.java) }
         opcaoSobre.setOnClickListener { mostrarSobre() }
         opcaoSair.setOnClickListener { confirmarSair() }

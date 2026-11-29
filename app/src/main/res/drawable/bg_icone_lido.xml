@@ -2,6 +2,6 @@
 <!-- Quadrado cinza do ícone (notificação lida) -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="@color/cinza_indicador" />
+    <solid android:color="#F0F2F5" />
     <corners android:radius="10dp" />
 </shape>
