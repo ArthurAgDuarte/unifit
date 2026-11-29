@@ -17,6 +17,7 @@ import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 
 // Tela "Gerenciar Aulas" do administrador (RF23, pág. 44)
 class GerenciarAulasActivity : TelaBase() {
@@ -122,14 +123,16 @@ class GerenciarAulasActivity : TelaBase() {
         val professores = listaUsuarios.filter { it.professor && it.ativo }
         etProfessor.setSimpleItems(professores.map { it.nome }.toTypedArray())
 
-        // Seleção de Data pelo calendário
+        // Seleção de Data pelo calendário; é ela que define o dia da aula
         val hoje = LocalDate.now()
+        var dataEscolhida = hoje
         etData.setText("%02d/%02d/%d".format(hoje.dayOfMonth, hoje.monthValue, hoje.year))
         etData.setOnClickListener {
             DatePickerDialog(this, { _, ano, mes, dia ->
+                dataEscolhida = LocalDate.of(ano, mes + 1, dia)
                 etData.setText("%02d/%02d/%d".format(dia, mes + 1, ano))
                 tilData.error = null
-            }, hoje.year, hoje.monthValue - 1, hoje.dayOfMonth).show()
+            }, dataEscolhida.year, dataEscolhida.monthValue - 1, dataEscolhida.dayOfMonth).show()
         }
 
         // Seleção de Horário pelo relógio
@@ -159,30 +162,36 @@ class GerenciarAulasActivity : TelaBase() {
             val horario = etHorario.text.toString().trim()
             val duracao = etDuracao.text.toString().toIntOrNull()
             val vagas = etVagas.text.toString().toIntOrNull()
+            // Dias entre hoje e a data escolhida (0 = hoje). A tela de Aulas mostra até 6 dias à frente
+            val diaOffset = ChronoUnit.DAYS.between(hoje, dataEscolhida).toInt()
 
             // Validações obrigatórias (RF23.4)
             tilNomeAula.error = if (nome.isEmpty()) "Informe o nome da aula" else null
             tilCategoria.error = if (categoriaSel.isEmpty()) "Selecione a categoria" else null
             tilLocal.error = if (localSel.isEmpty()) "Selecione a sala" else null
             tilProfessor.error = if (nomeProfessor.isEmpty()) "Selecione o professor" else null
+            tilData.error = when {
+                diaOffset < 0 -> "A data não pode ser no passado"
+                diaOffset > 6 -> "Escolha uma data nos próximos 6 dias"
+                else -> null
+            }
             tilHorario.error = if (horario.isEmpty()) "Escolha o horário" else null
             tilDuracao.error = if (duracao == null || duracao <= 0) "Inválido" else null
             tilVagas.error = if (vagas == null || vagas <= 0) "Inválido" else null
 
             if (tilNomeAula.error != null || tilCategoria.error != null ||
                 tilLocal.error != null || tilProfessor.error != null ||
-                tilHorario.error != null || tilDuracao.error != null ||
+                tilData.error != null || tilHorario.error != null || tilDuracao.error != null ||
                 tilVagas.error != null
             ) return@setOnClickListener
 
             val profObj = professores.firstOrNull { it.nome == nomeProfessor }
             val tituloProf = if (profObj?.detalhe?.startsWith("Professora") == true) "Prof.ª" else "Prof."
             val professorFormatado = if (profObj != null) "$tituloProf ${nomeProfessor.split(" ").first()}" else "Prof. $nomeProfessor"
-            val diaOffset = if (periodoSelecionado == 1) 1 else 0
 
             // Registra a nova aula e atualiza a listagem (RF23.5)
             listaAulas.add(0, Aula(nome, categoriaSel, professorFormatado, diaOffset, horario,
-                localSel, vagas!!, 0, false, iconeDaCategoria(categoriaSel)))
+                localSel, vagas!!, 0, false, iconeDaCategoria(categoriaSel), duracao!!))
 
             Toast.makeText(this, "Aula cadastrada com sucesso!", Toast.LENGTH_SHORT).show()
             painel.dismiss()
