@@ -135,6 +135,36 @@ class DashboardAdmActivity : TelaBase() {
         findViewById<TextView>(R.id.tvHeaderTitle).setOnClickListener(logoClick)
     }
 
+    // Recalcula ao voltar das telas de gestão (usuário, aula ou aparelho novo muda os números)
+    override fun onResume() {
+        super.onResume()
+        atualizarIndicadores()
+    }
+
+    // RF21.1 / RF21.4: indicadores e resumos calculados das listas do administrador.
+    // A variação "+12% mês" e a ocupação continuam de exemplo (não há histórico nem sensor).
+    private fun atualizarIndicadores() {
+        val alunosAtivos = listaUsuarios.count { !it.professor && it.ativo }
+        val aulasHoje = listaAulas.filter { it.diaOffset == 0 }
+        val lotadasHoje = aulasHoje.count { it.lotada() }
+        val aparelhosOk = listaAparelhos.count { it.disponivel }
+        val emManutencao = listaAparelhos.size - aparelhosOk
+
+        findViewById<TextView>(R.id.tvStat1Value).text = alunosAtivos.toString()
+        findViewById<TextView>(R.id.tvStat2Value).text = aulasHoje.size.toString()
+        findViewById<TextView>(R.id.tvStat2Badge).text = plural(lotadasHoje, "lotada", "lotadas")
+        findViewById<TextView>(R.id.tvStat3Value).text = "$aparelhosOk/${listaAparelhos.size}"
+        findViewById<TextView>(R.id.tvStat3Badge).text = "$emManutencao em manutenção"
+
+        findViewById<TextView>(R.id.tvQuick1Resumo).text = plural(listaUsuarios.size, "cadastrado", "cadastrados")
+        findViewById<TextView>(R.id.tvQuick2Resumo).text = plural(aulasHoje.size, "aula hoje", "aulas hoje")
+        findViewById<TextView>(R.id.tvQuick3Resumo).text =
+            "${plural(listaExerciciosCatalogo.size, "exercício", "exercícios")} • " +
+                plural(listaAparelhos.size, "aparelho", "aparelhos")
+    }
+
+    private fun plural(n: Int, singular: String, pluralTexto: String) = "$n ${if (n == 1) singular else pluralTexto}"
+
     // RF21: saúda o administrador pelo nome de quem entrou e mostra a data de hoje
     private fun mostrarSaudacao() {
         val primeiroNome = nomeUsuario.trim().substringBefore(' ')

@@ -43,6 +43,17 @@ class SignUpActivity : TelaBase() {
 
         binding.btnBack.setOnClickListener { finish() } // RF04.5: Retornar à tela anterior
         binding.btnCreate.setOnClickListener { validateAndSubmit() }
+
+        // RF04.3: "Criar conta" só fica habilitado depois de aceitar os Termos de Uso
+        atualizarBotaoCriar()
+        binding.cbTerms.setOnCheckedChangeListener { _, _ -> atualizarBotaoCriar() }
+    }
+
+    // O botão tem cor fixa (backgroundTint), então o estado desabilitado aparece pela transparência
+    private fun atualizarBotaoCriar() {
+        val aceitou = binding.cbTerms.isChecked
+        binding.btnCreate.isEnabled = aceitou
+        binding.btnCreate.alpha = if (aceitou) 1f else 0.5f
     }
 
     private fun setupErrorClearing() {

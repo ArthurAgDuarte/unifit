@@ -99,122 +99,21 @@
 
             </LinearLayout>
 
-            <!-- 预约 1：Spinning -->
+            <!-- Próximas: reservas de listaAulas (preenchido no código, RF14.1) -->
             <LinearLayout
+                android:id="@+id/layoutProximas"
                 android:layout_width="match_parent"
-                android:layout_height="114dp"
-                android:background="@drawable/bg_shortcut"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="18dp"
-                android:paddingEnd="16dp">
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
 
-                <ImageView
-                    android:layout_width="70dp"
-                    android:layout_height="70dp"
-                    android:padding="20dp"
-                    android:background="@drawable/bg_icon"
-                    android:contentDescription="Spinning"
-                    app:srcCompat="@drawable/ic_spinning"
-                    app:tint="#28578B" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="18dp"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Spinning"
-                        android:textColor="#292929"
-                        android:textSize="19sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Hoje • 18:30"
-                        android:textColor="#85858D"
-                        android:textSize="15sp" />
-
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="42dp"
-                    android:background="@drawable/bg_confirmed"
-                    android:gravity="center"
-                    android:paddingStart="15dp"
-                    android:paddingEnd="15dp"
-                    android:text="Confirmada"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-            </LinearLayout>
-
-            <!-- 预约 2：Yoga -->
-            <LinearLayout
+            <TextView
+                android:id="@+id/txtSemProximas"
                 android:layout_width="match_parent"
-                android:layout_height="114dp"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/bg_shortcut"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="18dp"
-                android:paddingEnd="16dp">
-
-                <ImageView
-                    android:layout_width="70dp"
-                    android:layout_height="70dp"
-                    android:padding="20dp"
-                    android:background="@drawable/bg_icon"
-                    android:contentDescription="Yoga"
-                    app:srcCompat="@drawable/ic_brilho"
-                    app:tint="#28578B" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="18dp"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Yoga"
-                        android:textColor="#292929"
-                        android:textSize="19sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Sex, 18/09 • 19:00"
-                        android:textColor="#85858D"
-                        android:textSize="15sp" />
-
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="42dp"
-                    android:background="@drawable/bg_confirmed"
-                    android:gravity="center"
-                    android:paddingStart="15dp"
-                    android:paddingEnd="15dp"
-                    android:text="Confirmada"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-            </LinearLayout>
+                android:layout_height="wrap_content"
+                android:text="Nenhuma aula reservada. Reserve em Aulas."
+                android:textColor="#85858D"
+                android:textSize="15sp"
+                android:visibility="gone" />
 
             <!-- 历史记录标题 -->
             <LinearLayout
@@ -235,8 +134,14 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/btnFiltrarHistorico"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:minHeight="48dp"
+                    android:gravity="center"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
                     android:text="Filtrar"
                     android:textColor="#3266A0"
                     android:textSize="16sp"
@@ -244,181 +149,21 @@
 
             </LinearLayout>
 
-            <!-- 历史记录 1：Funcional -->
+            <!-- Histórico: reservas passadas, com filtro por status (RF14.1, RF14.3) -->
             <LinearLayout
+                android:id="@+id/layoutHistorico"
                 android:layout_width="match_parent"
-                android:layout_height="114dp"
-                android:background="@drawable/bg_shortcut"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="18dp"
-                android:paddingEnd="16dp">
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
 
-                <ImageView
-                    android:layout_width="70dp"
-                    android:layout_height="70dp"
-                    android:padding="20dp"
-                    android:background="@drawable/bg_icon_gray"
-                    android:contentDescription="Funcional"
-                    app:srcCompat="@drawable/ic_haltere"
-                    app:tint="#777D89" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="18dp"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Funcional"
-                        android:textColor="#292929"
-                        android:textSize="19sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Seg, 14/09 • 20:00"
-                        android:textColor="#85858D"
-                        android:textSize="15sp" />
-
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="42dp"
-                    android:background="@drawable/bg_confirmed"
-                    android:gravity="center"
-                    android:paddingStart="15dp"
-                    android:paddingEnd="15dp"
-                    android:text="Confirmada"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-            </LinearLayout>
-
-            <!-- 历史记录 2：Pilates -->
-            <LinearLayout
+            <TextView
+                android:id="@+id/txtSemHistorico"
                 android:layout_width="match_parent"
-                android:layout_height="114dp"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/bg_shortcut"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="18dp"
-                android:paddingEnd="16dp">
-
-                <ImageView
-                    android:layout_width="70dp"
-                    android:layout_height="70dp"
-                    android:padding="20dp"
-                    android:background="@drawable/bg_icon_gray"
-                    android:contentDescription="Pilates"
-                    app:srcCompat="@drawable/ic_pessoa_em_pe"
-                    app:tint="#777D89" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="18dp"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Pilates"
-                        android:textColor="#292929"
-                        android:textSize="19sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Sex, 11/09 • 20:30"
-                        android:textColor="#85858D"
-                        android:textSize="15sp" />
-
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="42dp"
-                    android:background="@drawable/bg_cancelled"
-                    android:gravity="center"
-                    android:paddingStart="15dp"
-                    android:paddingEnd="15dp"
-                    android:text="Cancelada"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-            </LinearLayout>
-
-            <!-- 历史记录 3：Spinning -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="114dp"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/bg_shortcut"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="18dp"
-                android:paddingEnd="16dp">
-
-                <ImageView
-                    android:layout_width="70dp"
-                    android:layout_height="70dp"
-                    android:padding="20dp"
-                    android:background="@drawable/bg_icon_gray"
-                    android:contentDescription="Spinning"
-                    app:srcCompat="@drawable/ic_spinning"
-                    app:tint="#777D89" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="18dp"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Spinning"
-                        android:textColor="#292929"
-                        android:textSize="19sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Qua, 09/09 • 18:30"
-                        android:textColor="#85858D"
-                        android:textSize="15sp" />
-
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="42dp"
-                    android:background="@drawable/bg_confirmed"
-                    android:gravity="center"
-                    android:paddingStart="15dp"
-                    android:paddingEnd="15dp"
-                    android:text="Confirmada"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-            </LinearLayout>
+                android:layout_height="wrap_content"
+                android:text="Nenhuma reserva neste filtro."
+                android:textColor="#85858D"
+                android:textSize="15sp"
+                android:visibility="gone" />
 
         </LinearLayout>
 

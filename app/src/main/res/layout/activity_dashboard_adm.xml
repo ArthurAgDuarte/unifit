@@ -466,6 +466,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
+                            android:id="@+id/tvQuick1Resumo"
                             android:text="1.248 cadastrados"
                             android:textColor="@color/texto_secundario"
                             android:textSize="13sp" />
@@ -522,6 +523,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
+                            android:id="@+id/tvQuick2Resumo"
                             android:text="14 aulas hoje"
                             android:textColor="@color/texto_secundario"
                             android:textSize="13sp" />
@@ -578,6 +580,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
+                            android:id="@+id/tvQuick3Resumo"
                             android:text="320 exercícios • 48 aparelhos"
                             android:textColor="@color/texto_secundario"
                             android:textSize="13sp" />

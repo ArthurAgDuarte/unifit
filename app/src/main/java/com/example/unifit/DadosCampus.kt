@@ -43,6 +43,23 @@ val listaAulas = mutableListOf(
     Aula("Pilates", "Pilates", "Prof.ª Júlia", 4, "20:30", "Sala 2", 12, 6, false, R.drawable.ic_pessoa_em_pe)
 )
 
+// Uma reserva que já passou ou foi cancelada: o Histórico de Minhas Reservas (RF14, RF14.1)
+data class ReservaPassada(
+    val nome: String,
+    val icone: Int,
+    val data: java.time.LocalDate,
+    val horario: String,
+    val cancelada: Boolean
+)
+
+// Histórico de exemplo (só na memória), com datas relativas a hoje.
+// Cancelar uma reserva no Detalhe da Aula acrescenta a aula aqui como "Cancelada".
+val historicoReservas = mutableListOf(
+    ReservaPassada("Funcional", R.drawable.ic_haltere, java.time.LocalDate.now().minusDays(2), "20:00", false),
+    ReservaPassada("Pilates", R.drawable.ic_pessoa_em_pe, java.time.LocalDate.now().minusDays(5), "20:30", true),
+    ReservaPassada("Spinning", R.drawable.ic_atividade, java.time.LocalDate.now().minusDays(7), "18:30", false)
+)
+
 // Ícone de cada categoria (usado também nas aulas criadas pelo admin)
 fun iconeDaCategoria(categoria: String): Int {
     return when (categoria) {
