@@ -1,6 +1,7 @@
 package com.example.unifit
 
 import com.example.unifit.ui.acessibilidade.AcessibilidadeActivity
+import com.example.unifit.ui.notificacoes.NotificacoesActivity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.LinearLayout
@@ -72,6 +73,10 @@ class PerfilActivity : TelaBase() {
         opcaoAcessibilidade.setOnClickListener {
             startActivity(Intent(this, AcessibilidadeActivity::class.java))
         }
+        // Notificações (item da versão da Celina)
+        findViewById<LinearLayout>(R.id.opcaoNotificacoes).setOnClickListener {
+            abrirTela(this, NotificacoesActivity::class.java)
+        }
         findViewById<LinearLayout>(R.id.opcaoIndicadores).setOnClickListener {
             abrirTela(this, IndicadoresSaudeActivity::class.java) // RF17
         }
@@ -110,6 +115,7 @@ class PerfilActivity : TelaBase() {
     fun confirmarSair() {
         MaterialAlertDialogBuilder(this)
             .setTitle("Sair do UniFit?")
+            .setMessage("Você precisará entrar novamente para acessar o UniFit.")
             .setNegativeButton("Cancelar", null)
             .setPositiveButton("Sair") { _, _ ->
                 // Encerra a sessão e volta para o Login (RF19.5)

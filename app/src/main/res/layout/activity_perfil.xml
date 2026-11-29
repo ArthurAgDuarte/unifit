@@ -227,14 +227,30 @@
                         app:srcCompat="@drawable/ic_editar"
                         app:tint="@color/texto_principal" />
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="14dp"
                         android:layout_weight="1"
-                        android:text="Editar dados"
-                        android:textColor="@color/texto_principal"
-                        android:textSize="15sp" />
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Editar dados"
+                            android:textColor="@color/texto_principal"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Nome, e-mail, telefone e foto"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="12sp" />
+                    </LinearLayout>
 
                     <ImageView
                         android:layout_width="20dp"
@@ -293,6 +309,66 @@
                     android:layout_marginEnd="16dp"
                     android:background="@color/borda_card" />
 
+                <!-- Notificações (item da versão da Celina) -> NotificacoesActivity -->
+                <LinearLayout
+                    android:id="@+id/opcaoNotificacoes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:minHeight="56dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="Notificações"
+                        app:srcCompat="@drawable/ic_bell"
+                        app:tint="@color/texto_principal" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Notificações"
+                            android:textColor="@color/texto_principal"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Lembretes de treinos e aulas"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="Abrir"
+                        app:srcCompat="@drawable/ic_seta_direita"
+                        app:tint="@color/texto_secundario" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@color/borda_card" />
+
                 <LinearLayout
                     android:id="@+id/opcaoAcessibilidade"
                     android:layout_width="match_parent"
@@ -311,14 +387,30 @@
                         app:srcCompat="@drawable/ic_mao"
                         app:tint="@color/texto_principal" />
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="14dp"
                         android:layout_weight="1"
-                        android:text="Acessibilidade"
-                        android:textColor="@color/texto_principal"
-                        android:textSize="15sp" />
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Acessibilidade"
+                            android:textColor="@color/texto_principal"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="VLibras, fonte e contraste"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="12sp" />
+                    </LinearLayout>
 
                     <ImageView
                         android:layout_width="20dp"
@@ -354,14 +446,30 @@
                         app:srcCompat="@drawable/ic_atividade"
                         app:tint="@color/texto_principal" />
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="14dp"
                         android:layout_weight="1"
-                        android:text="Indicadores de saúde"
-                        android:textColor="@color/texto_principal"
-                        android:textSize="15sp" />
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Indicadores de saúde"
+                            android:textColor="@color/texto_principal"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Peso, calorias e hidratação"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="12sp" />
+                    </LinearLayout>
 
                     <ImageView
                         android:layout_width="20dp"
@@ -398,14 +506,30 @@
                         app:srcCompat="@drawable/ic_info"
                         app:tint="@color/texto_principal" />
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="14dp"
                         android:layout_weight="1"
-                        android:text="Ajuda"
-                        android:textColor="@color/texto_principal"
-                        android:textSize="15sp" />
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Ajuda"
+                            android:textColor="@color/texto_principal"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Central de ajuda e suporte"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="12sp" />
+                    </LinearLayout>
 
                     <ImageView
                         android:layout_width="20dp"
@@ -442,14 +566,30 @@
                         app:srcCompat="@drawable/ic_info"
                         app:tint="@color/texto_principal" />
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="14dp"
                         android:layout_weight="1"
-                        android:text="Sobre o UniFit"
-                        android:textColor="@color/texto_principal"
-                        android:textSize="15sp" />
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Sobre o UniFit"
+                            android:textColor="@color/texto_principal"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Versão 1.0"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="12sp" />
+                    </LinearLayout>
 
                     <ImageView
                         android:layout_width="20dp"
@@ -485,14 +625,30 @@
                         app:srcCompat="@drawable/ic_sair"
                         app:tint="@color/vermelho" />
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="14dp"
                         android:layout_weight="1"
-                        android:text="Sair"
-                        android:textColor="@color/vermelho"
-                        android:textSize="15sp" />
+                        android:orientation="vertical"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Sair"
+                            android:textColor="@color/vermelho"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Encerrar sessão neste aparelho"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="12sp" />
+                    </LinearLayout>
 
                 </LinearLayout>
 
