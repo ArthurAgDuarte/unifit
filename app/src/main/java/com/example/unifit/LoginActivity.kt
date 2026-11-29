@@ -104,8 +104,9 @@ class LoginActivity : TelaBase() {
                 campoEmail.error = "Digite seu e-mail institucional"
                 return@setOnClickListener
             }
+            // Erro no próprio campo, como na versão da Celina
             if (senhaDigitada.isEmpty()) {
-                Toast.makeText(this, "Digite sua senha", Toast.LENGTH_SHORT).show()
+                senha.error = "Informe sua senha"
                 return@setOnClickListener
             }
 
