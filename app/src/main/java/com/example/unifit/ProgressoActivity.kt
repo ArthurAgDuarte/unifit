@@ -190,9 +190,8 @@ class ProgressoActivity : TelaBase() {
             )
         }
 
-        tvVerTodas.setOnClickListener {
-            Toast.makeText(this, getString(R.string.toast_ver_todas), Toast.LENGTH_SHORT).show()
-        }
+        // RF15.4: "Ver todas" lista as conquistas alcançadas e as que estão em andamento
+        tvVerTodas.setOnClickListener { mostrarTodasConquistas() }
 
         cardConquista1.setOnClickListener {
             Toast.makeText(this, getString(R.string.toast_conquista_1), Toast.LENGTH_SHORT).show()
@@ -210,6 +209,25 @@ class ProgressoActivity : TelaBase() {
             hideKeyboard()
             validarESalvar()
         }
+    }
+
+    private fun mostrarTodasConquistas() {
+        val mensagem = """
+            |Conquistadas
+            |🏆 10 treinos — setembro
+            |🔥 5 dias seguidos — sequência
+            |📈 -2 kg — meta parcial
+            |
+            |Em andamento
+            |🏆 20 treinos no mês — 10 de 20
+            |🔥 10 dias seguidos — 5 de 10
+            |📈 -5 kg — faltam 3 kg
+        """.trimMargin()
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.conquistas))
+            .setMessage(mensagem)
+            .setPositiveButton("Fechar", null)
+            .show()
     }
 
     private fun selectFilter(
