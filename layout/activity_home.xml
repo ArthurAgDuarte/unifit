@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/home_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#F5F5F7">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="20dp" android:paddingEnd="20dp" android:background="#FFFFFF">
+        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_unifit_home" android:contentDescription="UniFit"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:text="UniFit" android:textColor="#171717" android:textSize="22sp" android:textStyle="bold"/>
+        <ImageView android:layout_width="40dp" android:layout_height="48dp" android:src="@drawable/ic_notification" android:contentDescription="Notificações"/>
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="false" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="22dp" android:paddingEnd="22dp" android:paddingTop="12dp" android:paddingBottom="18dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Olá, Ana 👋" android:textColor="#171717" android:textSize="27sp" android:textStyle="bold"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Quarta-feira, 16 de setembro • Bora treinar?" android:textColor="#85858D" android:textSize="12sp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="17dp" android:orientation="vertical" android:padding="17dp" android:background="@drawable/bg_home_treino">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="TREINO DO DIA" android:textColor="#DCE8FA" android:textSize="11sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="5dp" android:paddingBottom="5dp" android:background="#4779BA" android:text="Qua" android:textColor="#FFFFFF" android:textSize="12sp"/>
+                </LinearLayout>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Treino A — Peito e Tríceps" android:textColor="#FFFFFF" android:textSize="19sp" android:textStyle="bold"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="8 exercícios • ~45 min • Intermediário" android:textColor="#C9D9F0" android:textSize="12sp"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="3 de 8 concluídos" android:textColor="#FFFFFF" android:textSize="12sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="38%" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold"/>
+                </LinearLayout>
+                <ProgressBar style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="7dp" android:layout_marginTop="7dp" android:max="100" android:progress="38" android:progressTint="#FFFFFF" android:progressBackgroundTint="#6289BE"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Continuar treino   ›" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" android:id="@+id/continuarTreino"/>
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Atalhos" android:textColor="#171717" android:textSize="18sp" android:textStyle="bold"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="106dp" android:layout_marginTop="12dp" android:orientation="horizontal">
+                <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="7dp" android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_home_card">
+                    <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="11dp" android:background="@drawable/bg_home_icon" android:src="@drawable/ic_mapa" android:contentDescription="Mapa"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Mapa" android:textColor="#222222" android:textSize="14sp" android:textStyle="bold"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="7dp" android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_home_card">
+                    <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="11dp" android:background="@drawable/bg_home_icon" android:src="@drawable/ic_aulas" android:contentDescription="Aulas"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Aulas" android:textColor="#222222" android:textSize="14sp" android:textStyle="bold"/>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="19dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Próxima aula reservada" android:textColor="#171717" android:textSize="15sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ver todas" android:textColor="#1954A6" android:textSize="12sp" android:textStyle="bold" android:id="@+id/verTodasReservas" android:clickable="true" android:focusable="true"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="82dp" android:layout_marginTop="12dp" android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp" android:background="@drawable/bg_home_card">
+                <ImageView android:layout_width="48dp" android:layout_height="48dp" android:padding="11dp" android:background="@drawable/bg_home_icon" android:src="@drawable/ic_spinning" android:contentDescription="Spinning"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Spinning" android:textColor="#222222" android:textSize="15sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Hoje, 18:30 • Prof. C..." android:textColor="#85858D" android:textSize="11sp"/>
+                </LinearLayout>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="7dp" android:paddingBottom="7dp" android:background="@drawable/bg_confirmed" android:text="Confirmada" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:orientation="horizontal" android:gravity="center" android:background="#FFFFFF">
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:id="@+id/navInicio">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_inicio" android:contentDescription="Início"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Início" android:textColor="#1954A6" android:textSize="10sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:id="@+id/navTreinos">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_treinos" android:contentDescription="Treinos"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Treinos" android:textColor="#85858D" android:textSize="10sp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:id="@+id/navAulas">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_aulas" android:contentDescription="Aulas"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Aulas" android:textColor="#85858D" android:textSize="10sp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:id="@+id/navMapa">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_mapa_bottom" android:contentDescription="Mapa"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mapa" android:textColor="#85858D" android:textSize="10sp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:id="@+id/navPerfil">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_perfil" android:contentDescription="Perfil"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Perfil" android:textColor="#85858D" android:textSize="10sp"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
