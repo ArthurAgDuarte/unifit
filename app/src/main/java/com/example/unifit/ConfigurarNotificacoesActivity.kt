@@ -9,10 +9,13 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.unifit.util.PreferenciasLocais
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.materialswitch.MaterialSwitch
 
-// Tela "Configurar Notificações" (RF19.3 do PDF)
+// Tela "Configurar Notificações" (RF19.3 do PDF), aberta pelo item "Notificações" do Perfil.
+// Carrega as escolhas ao abrir e grava ao tocar em Salvar: os switches e o horário ficam no
+// aparelho (PreferenciasLocais); o "Lembrete de treino" é o mesmo switch do Perfil (lembretesAtivos).
 class ConfigurarNotificacoesActivity : TelaBase() {
 
     lateinit var btnVoltar: View
@@ -48,6 +51,8 @@ class ConfigurarNotificacoesActivity : TelaBase() {
         switchAvisoFicha = findViewById(R.id.switchAvisoFicha)
         btnSalvarNotificacoes = findViewById(R.id.btnSalvarNotificacoes)
 
+        carregarConfiguracoes()
+
         btnVoltar.setOnClickListener { finish() }
 
         btnHorarioTreino.setOnClickListener {
@@ -61,7 +66,27 @@ class ConfigurarNotificacoesActivity : TelaBase() {
         btnSalvarNotificacoes.setOnClickListener { salvarConfiguracoes() }
     }
 
+    fun carregarConfiguracoes() {
+        switchLembreteTreino.isChecked = lembretesAtivos
+        switchLembreteAula.isChecked = PreferenciasLocais.notificacaoAtiva(this, PreferenciasLocais.NOTIF_LEMBRETE_AULA)
+        switchLembreteHidratacao.isChecked = PreferenciasLocais.notificacaoAtiva(this, PreferenciasLocais.NOTIF_HIDRATACAO)
+        switchAvisoConquistas.isChecked = PreferenciasLocais.notificacaoAtiva(this, PreferenciasLocais.NOTIF_CONQUISTAS)
+        switchAvisoFicha.isChecked = PreferenciasLocais.notificacaoAtiva(this, PreferenciasLocais.NOTIF_FICHA_ATUALIZADA)
+
+        val (hora, minuto) = PreferenciasLocais.horarioLembreteTreino(this)
+        horaTreino = hora
+        minutoTreino = minuto
+        txtHorarioTreino.text = "%02d:%02d".format(hora, minuto)
+    }
+
     fun salvarConfiguracoes() {
+        lembretesAtivos = switchLembreteTreino.isChecked
+        PreferenciasLocais.salvarNotificacao(this, PreferenciasLocais.NOTIF_LEMBRETE_AULA, switchLembreteAula.isChecked)
+        PreferenciasLocais.salvarNotificacao(this, PreferenciasLocais.NOTIF_HIDRATACAO, switchLembreteHidratacao.isChecked)
+        PreferenciasLocais.salvarNotificacao(this, PreferenciasLocais.NOTIF_CONQUISTAS, switchAvisoConquistas.isChecked)
+        PreferenciasLocais.salvarNotificacao(this, PreferenciasLocais.NOTIF_FICHA_ATUALIZADA, switchAvisoFicha.isChecked)
+        PreferenciasLocais.salvarHorarioLembreteTreino(this, horaTreino, minutoTreino)
+
         Toast.makeText(this, "Configurações de notificações salvas!", Toast.LENGTH_SHORT).show()
         finish()
     }
