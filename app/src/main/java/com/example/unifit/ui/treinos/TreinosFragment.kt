@@ -10,6 +10,8 @@ import androidx.annotation.StringRes
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.unifit.HistoricoActivity
+import com.example.unifit.ProgressoActivity
 import com.example.unifit.R
 import com.example.unifit.data.FichaRepository
 import com.example.unifit.databinding.FragmentTreinosBinding
@@ -60,11 +62,16 @@ class TreinosFragment : Fragment() {
         binding.rvFichas.layoutManager = LinearLayoutManager(requireContext())
         binding.rvFichas.adapter = fichaAdapter
 
-        // Fora do escopo por enquanto
+        // Fora do escopo por enquanto (Nova Ficha depende do perfil de Professor)
         binding.btnNovaFicha.setOnClickListener { mostrarMensagem(R.string.em_breve) }
         binding.cardDica.setOnClickListener { mostrarMensagem(R.string.em_breve) }
-        binding.atalhoProgresso.setOnClickListener { mostrarMensagem(R.string.em_breve) }
-        binding.atalhoHistorico.setOnClickListener { mostrarMensagem(R.string.em_breve) }
+        // Atalhos para Meu Progresso e Histórico Fitness (RF19.6)
+        binding.atalhoProgresso.setOnClickListener {
+            startActivity(Intent(requireContext(), ProgressoActivity::class.java))
+        }
+        binding.atalhoHistorico.setOnClickListener {
+            startActivity(Intent(requireContext(), HistoricoActivity::class.java))
+        }
 
         selecionarDia(diaSelecionado)
     }
