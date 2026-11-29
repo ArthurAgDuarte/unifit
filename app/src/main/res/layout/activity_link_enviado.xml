@@ -40,19 +40,33 @@
         app:layout_constraintBottom_toBottomOf="@id/btnVoltar"
         app:layout_constraintStart_toEndOf="@id/btnVoltar" />
 
-    <!-- Logo Unifor no topo direito -->
-    <ImageView
-        android:id="@+id/imgLogoUnifor"
+    <!-- Logo da academia + "Unifor" no topo direito (igual ao cabeçalho do Recuperar Senha) -->
+    <LinearLayout
+        android:id="@+id/llUniforHeader"
         android:layout_width="wrap_content"
-        android:layout_height="24dp"
+        android:layout_height="wrap_content"
         android:layout_marginEnd="20dp"
-        android:adjustViewBounds="true"
-        android:contentDescription="Unifor"
-        android:scaleType="fitCenter"
-        app:srcCompat="@drawable/logo_unifor"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         app:layout_constraintTop_toTopOf="@id/btnVoltar"
         app:layout_constraintBottom_toBottomOf="@id/btnVoltar"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginEnd="6dp"
+            android:contentDescription="@string/recsenha_logo_desc"
+            android:src="@drawable/ic_logo_academia" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/recsenha_unifor"
+            android:textColor="?attr/corTextoSecundario"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
     <!-- Linha abaixo do topo -->
     <View
