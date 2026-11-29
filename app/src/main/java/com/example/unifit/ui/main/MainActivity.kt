@@ -9,11 +9,11 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.example.unifit.R
+import com.example.unifit.abrirAba
 import com.example.unifit.data.NotificacaoRepository
 import com.example.unifit.databinding.ActivityMainBinding
 import com.example.unifit.ui.base.BaseActivity
 import com.example.unifit.ui.notificacoes.NotificacoesActivity
-import com.example.unifit.ui.perfil.PerfilFragment
 import com.example.unifit.ui.treinos.TreinosFragment
 import com.example.unifit.util.Constantes
 import com.example.unifit.util.Mensagens
@@ -49,9 +49,16 @@ class MainActivity : BaseActivity() {
         }
         criarBadge()
 
+        // RF06: esta tela só mostra "Meus Treinos"; as outras abas abrem as telas próprias
+        // (Início, Aulas, Mapa e o Perfil da Celina), como no menu das demais telas
         binding.bottomNavigation.setOnItemSelectedListener { item ->
-            mostrarAba(item.itemId)
-            true
+            if (item.itemId == R.id.nav_treinos) {
+                mostrarAba(item.itemId)
+                true
+            } else {
+                abrirAba(this, item.itemId)
+                false // a seleção fica em Treinos: abrirAba abre a tela da aba e fecha esta
+            }
         }
         // Tocar de novo na aba atual não recria o Fragment
         binding.bottomNavigation.setOnItemReselectedListener { }
@@ -116,11 +123,7 @@ class MainActivity : BaseActivity() {
         abaAtual = itemId
         binding.txtTituloTela.setText(tituloDa(itemId))
 
-        val fragment: Fragment = when (itemId) {
-            R.id.nav_treinos -> TreinosFragment()
-            R.id.nav_perfil -> PerfilFragment()
-            else -> EmBreveFragment()
-        }
+        val fragment: Fragment = TreinosFragment()
         supportFragmentManager.beginTransaction()
             .replace(R.id.containerAbas, fragment)
             .commit()
