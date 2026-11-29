@@ -1,6 +1,7 @@
 package com.example.unifit
 
 import com.example.unifit.ui.acessibilidade.AcessibilidadeActivity
+import com.example.unifit.ui.notificacoes.NotificacoesActivity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.LinearLayout
@@ -77,6 +78,17 @@ class PerfilActivity : TelaBase() {
         findViewById<LinearLayout>(R.id.opcaoNotificacoes).setOnClickListener {
             abrirTela(this, ConfigurarNotificacoesActivity::class.java)
         }
+        // RF19.6: Meu Progresso e Histórico Fitness também como itens da lista
+        findViewById<LinearLayout>(R.id.opcaoProgresso).setOnClickListener {
+            abrirTela(this, ProgressoActivity::class.java)
+        }
+        findViewById<LinearLayout>(R.id.opcaoHistorico).setOnClickListener {
+            abrirTela(this, HistoricoActivity::class.java)
+        }
+        // Sino no cabeçalho (RF06.2)
+        findViewById<android.view.View>(R.id.btnNotificacoes).setOnClickListener {
+            abrirTela(this, NotificacoesActivity::class.java)
+        }
         findViewById<LinearLayout>(R.id.opcaoIndicadores).setOnClickListener {
             abrirTela(this, IndicadoresSaudeActivity::class.java) // RF17
         }
@@ -97,7 +109,8 @@ class PerfilActivity : TelaBase() {
 
     fun mostrarPerfil() {
         txtNomeUsuario.text = nomeUsuario
-        txtCurso.text = cursoUsuario
+        // RF19: matrícula e curso, como no card da versão da Celina
+        txtCurso.text = "Matrícula $matriculaUsuario • $cursoUsuario"
 
         txtIniciais.text = iniciaisDe(nomeUsuario)
 
