@@ -22,6 +22,10 @@ class ReservasActivity : TelaBase() {
         findViewById<android.view.View>(R.id.btnNotificacoes).setOnClickListener {
             abrirTela(this, NotificacoesActivity::class.java)
         }
+        // "Ver todas" em Próximas (RF14.2): abre Aulas Coletivas, onde ficam as aulas reservadas
+        findViewById<android.view.View>(R.id.btnVerTodasProximas).setOnClickListener {
+            abrirAba(this, R.id.nav_aulas)
+        }
         configurarMenuDesenhado(this, R.id.nav_aulas)
     }
 }
