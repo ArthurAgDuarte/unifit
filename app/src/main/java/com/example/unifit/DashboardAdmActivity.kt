@@ -54,6 +54,8 @@ class DashboardAdmActivity : TelaBase() {
         cvQuick2 = findViewById(R.id.cvQuick2)
         cvQuick3 = findViewById(R.id.cvQuick3)
 
+        mostrarSaudacao()
+
         // Limpa erro do campo de busca ao digitar
         etEmail.doAfterTextChanged { tilEmail.error = null }
 
@@ -109,6 +111,15 @@ class DashboardAdmActivity : TelaBase() {
             startActivity(Intent(this, ExerciciosAparelhosActivity::class.java))
         }
 
+        // Card de ocupação: detalhes de capacidade e pico (RF21.2, RF21.3), como no export "DashBoard ADM"
+        findViewById<View>(R.id.cvOccupation).setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.dialog_occupation_title)
+                .setMessage(R.string.dialog_occupation_msg)
+                .setPositiveButton(R.string.btn_close, null)
+                .show()
+        }
+
         // Toque no logo/título: opção de sair (o painel não tem tela de Perfil com "Sair")
         val logoClick = View.OnClickListener {
             MaterialAlertDialogBuilder(this)
@@ -122,5 +133,13 @@ class DashboardAdmActivity : TelaBase() {
         }
         findViewById<View>(R.id.vHeaderLogoBg).setOnClickListener(logoClick)
         findViewById<TextView>(R.id.tvHeaderTitle).setOnClickListener(logoClick)
+    }
+
+    // RF21: saúda o administrador pelo nome de quem entrou e mostra a data de hoje
+    private fun mostrarSaudacao() {
+        val primeiroNome = nomeUsuario.trim().substringBefore(' ')
+            .takeIf { it.isNotBlank() && nomeUsuario != "Aluno UniFit" } ?: "Coordenador"
+        tvGreeting.text = "Olá, $primeiroNome"
+        tvSubtitle.text = "Resumo de hoje • ${dataPorExtenso(java.time.LocalDate.now())}"
     }
 }
