@@ -279,6 +279,7 @@
         <item quantity="other">%d exercícios</item>
     </plurals>
     <string name="meu_progresso">Meu progresso</string>
+    <string name="progresso_titulo">Meu Progresso</string>
     <string name="historico">Histórico</string>
     <string name="dica">Dica</string>
     <string name="dica_titulo">Dica de Performance</string>
