@@ -35,6 +35,9 @@ class RecuperarSenhaActivity : TelaBase() {
         val tilEmail = findViewById<TextInputLayout>(R.id.tilEmail)
         val btnSendCode = findViewById<MaterialButton>(R.id.btnSendCode)
 
+        // Seta de retorno do cabeçalho (RF05): volta ao Login
+        findViewById<android.view.View>(R.id.btnBack).setOnClickListener { finish() }
+
         intent.getStringExtra(EXTRA_EMAIL)?.takeIf { it.isNotBlank() }?.let { receivedEmail ->
             etEmail.setText(receivedEmail)
         }
