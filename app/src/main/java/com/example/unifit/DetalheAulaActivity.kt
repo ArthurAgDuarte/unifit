@@ -119,6 +119,9 @@ class DetalheAulaActivity : TelaBase() {
             .setPositiveButton("Cancelar reserva") { _, _ ->
                 aula.reservada = false
                 aula.inscritos--
+                // Vai para o Histórico de Minhas Reservas como "Cancelada" (RF14.1)
+                historicoReservas.add(0, ReservaPassada(aula.nome, aula.icone,
+                    java.time.LocalDate.now().plusDays(aula.diaOffset.toLong()), aula.horario, cancelada = true))
                 mostrarAula()
             }
             .show()
