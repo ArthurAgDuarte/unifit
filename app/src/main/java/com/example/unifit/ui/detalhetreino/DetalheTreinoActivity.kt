@@ -100,7 +100,9 @@ class DetalheTreinoActivity : BaseActivity() {
     }
 
     private fun abrirDetalheExercicio(item: ItemExercicio) {
+        val concluido = item.exercicioId in progressoDeHoje?.exerciciosConcluidos.orEmpty()
         val intent = Intent(this, DetalheExercicioActivity::class.java).apply {
+            putExtra("jaConcluido", concluido)
             putExtra(Constantes.EXTRA_FICHA_ID, fichaId)
             putExtra("exercicioId", item.exercicioId)
             putExtra("nomeExercicio", item.nome)
@@ -173,9 +175,8 @@ class DetalheTreinoActivity : BaseActivity() {
         val fichaAtual = ficha ?: return
         val concluidos = progressoDeHoje?.exerciciosConcluidos.orEmpty().toSet()
 
-        // Filtra para remover os exercícios concluídos da exibição na tela
-        val exerciciosPendentes = fichaAtual.exercicios.filter { it.exercicioId !in concluidos }
-        val linhas = exerciciosPendentes.map { ExercicioLinha(it, false) }
+        // Todos os exercícios da ficha (RF09.1), com os concluídos hoje marcados
+        val linhas = fichaAtual.exercicios.map { ExercicioLinha(it, it.exercicioId in concluidos) }
         exercicioAdapter.submitList(linhas)
 
         binding.progressExercicios.visibility = View.GONE
@@ -191,17 +192,32 @@ class DetalheTreinoActivity : BaseActivity() {
         return progresso.fichaId == fichaId && progresso.iniciadoEm != null
     }
 
+    // Primeiro exercício da ficha que ainda não foi concluído hoje (null se todos foram)
+    private fun proximoExercicioPendente(): ItemExercicio? {
+        val concluidos = progressoDeHoje?.exerciciosConcluidos.orEmpty().toSet()
+        return ficha?.exercicios?.firstOrNull { it.exercicioId !in concluidos }
+    }
+
     private fun atualizarBotao() {
-        binding.btnIniciarTreino.isEnabled = true
+        val temPendente = proximoExercicioPendente() != null
+        val fichaTemExercicios = ficha?.exercicios?.isNotEmpty() == true
+        binding.btnIniciarTreino.isEnabled = temPendente
         binding.btnIniciarTreino.setText(
-            if (treinoEmAndamento()) R.string.treino_em_andamento else R.string.iniciar_treino
+            when {
+                fichaTemExercicios && !temPendente -> R.string.treino_concluido_hoje
+                treinoEmAndamento() -> R.string.continuar_treino
+                else -> R.string.iniciar_treino
+            }
         )
     }
 
+    // RF09.4 + RF10: "Iniciar treino" abre o Detalhe do Exercício do primeiro exercício pendente.
+    // Na primeira vez grava o início do treino; depois o botão vira "Continuar treino".
     private fun aoTocarIniciar() {
+        val proximo = proximoExercicioPendente() ?: return
+
         if (treinoEmAndamento()) {
-            // A tela de execução do treino fica fora do escopo
-            mostrarMensagem(R.string.em_breve)
+            abrirDetalheExercicio(proximo)
             return
         }
 
@@ -217,7 +233,7 @@ class DetalheTreinoActivity : BaseActivity() {
                     iniciadoEm = Timestamp.now()
                 )
                 atualizarBotao()
-                mostrarMensagem(R.string.treino_iniciado)
+                abrirDetalheExercicio(proximo)
             },
             onError = { erro ->
                 Log.e(Constantes.TAG_FIREBASE, "Erro ao iniciar o treino", erro)

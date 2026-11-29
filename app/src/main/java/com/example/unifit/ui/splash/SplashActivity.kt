@@ -10,21 +10,26 @@ import android.view.View
 import com.example.unifit.ui.base.BaseActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.unifit.LoginActivity
 import com.example.unifit.R
+import com.example.unifit.abrirTelaInicial
 import com.example.unifit.data.FirebaseHelper
 import com.example.unifit.data.PreferenciasRepository
 import com.example.unifit.data.SeedDebug
+import com.example.unifit.data.SessaoRepository
 import com.example.unifit.databinding.ActivitySplashBinding
-import com.example.unifit.ui.main.MainActivity
 import com.example.unifit.ui.onboarding.OnboardingActivity
 import com.example.unifit.util.Constantes
 import com.example.unifit.util.PreferenciasLocais
 
-// Tela de carregamento: login anônimo -> (debug) seed -> preferências -> próxima tela
+// Tela de carregamento: login anônimo -> (debug) seed -> preferências -> próxima tela.
+// O login anônimo só existe para as regras aceitarem as leituras antes do login de verdade;
+// se já há um usuário com e-mail no aparelho, ele é reaproveitado (RNF15)
 class SplashActivity : BaseActivity() {
 
     private lateinit var binding: ActivitySplashBinding
     private val preferenciasRepository = PreferenciasRepository()
+    private val sessao = SessaoRepository()
 
     private val handler = Handler(Looper.getMainLooper())
     private val abrirProximaTela = Runnable { navegar() }
@@ -94,10 +99,18 @@ class SplashActivity : BaseActivity() {
         handler.postDelayed(abrirProximaTela, (TEMPO_MINIMO_MS - decorrido).coerceAtLeast(0))
     }
 
+    // RF01.1: sessão ativa -> Início (ou Painel Admin); senão Onboarding (só na primeira vez) ou Login
     private fun navegar() {
-        // Onboarding só na primeira execução
+        if (sessao.temSessaoAtiva()) {
+            sessao.carregarPerfil { perfil ->
+                if (isFinishing || isDestroyed) return@carregarPerfil
+                abrirTelaInicial(this, perfil)
+            }
+            return
+        }
+
         val destino = if (PreferenciasLocais.onboardingVisto(this)) {
-            MainActivity::class.java
+            LoginActivity::class.java
         } else {
             OnboardingActivity::class.java
         }

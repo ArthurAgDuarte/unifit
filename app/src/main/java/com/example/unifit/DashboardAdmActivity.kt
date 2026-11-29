@@ -16,6 +16,7 @@ import com.google.android.material.card.MaterialCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
+import com.example.unifit.data.SessaoRepository
 
 class DashboardAdmActivity : TelaBase() {
 
@@ -94,8 +95,16 @@ class DashboardAdmActivity : TelaBase() {
             )
         }
 
+        // Toque no logo/título: opção de sair (o painel não tem tela de Perfil com "Sair")
         val logoClick = View.OnClickListener {
-            Toast.makeText(this, "Painel Admin • Sistema Operacional", Toast.LENGTH_SHORT).show()
+            MaterialAlertDialogBuilder(this)
+                .setTitle("Sair do Painel Admin?")
+                .setNegativeButton("Cancelar", null)
+                .setPositiveButton("Sair") { _, _ ->
+                    SessaoRepository().sair()
+                    abrirTelaLimpandoHistorico(this, LoginActivity::class.java)
+                }
+                .show()
         }
         findViewById<View>(R.id.vHeaderLogoBg).setOnClickListener(logoClick)
         findViewById<TextView>(R.id.tvHeaderTitle).setOnClickListener(logoClick)

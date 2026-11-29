@@ -26,17 +26,13 @@ class NovoExercicioActivity : TelaBase() {
     lateinit var tilAparelho: TextInputLayout
     lateinit var edtAparelho: MaterialAutoCompleteTextView
     lateinit var layoutUploadVideo: LinearLayout
-    lateinit var txtUploadTitle: TextView
     lateinit var txtQtdPassos: TextView
     lateinit var layoutPassos: LinearLayout
     lateinit var btnAdicionarPasso: TextView
     lateinit var btnSalvar: MaterialButton
 
-    val listaPassos = mutableListOf(
-        "Deite no banco com os pés firmes no chão.",
-        "Segure a barra um pouco além da largura dos ombros.",
-        "Desça a barra até o peito e empurre de volta."
-    )
+    // Começa com um passo vazio (o campo mostra a dica "Descreva o passo da execução...")
+    val listaPassos = mutableListOf("")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,13 +52,14 @@ class NovoExercicioActivity : TelaBase() {
         tilAparelho = findViewById(R.id.tilAparelho)
         edtAparelho = findViewById(R.id.edtAparelho)
         layoutUploadVideo = findViewById(R.id.layoutUploadVideo)
-        txtUploadTitle = findViewById(R.id.txtUploadTitle)
         txtQtdPassos = findViewById(R.id.txtQtdPassos)
         layoutPassos = findViewById(R.id.layoutPassos)
         btnAdicionarPasso = findViewById(R.id.btnAdicionarPasso)
         btnSalvar = findViewById(R.id.btnSalvar)
 
         etNome.doAfterTextChanged { tilNome.error = null }
+        edtGrupo.doAfterTextChanged { tilGrupo.error = null }
+        edtAparelho.doAfterTextChanged { tilAparelho.error = null }
         btnVoltar.setOnClickListener { finish() }
 
         // Configura as opções dos menus suspensos
@@ -70,9 +67,8 @@ class NovoExercicioActivity : TelaBase() {
         edtAparelho.setSimpleItems(listaAparelhos.map { it.nome }.toTypedArray())
 
         layoutUploadVideo.setOnClickListener {
-            // Seletor de vídeo demonstrativo
-            txtUploadTitle.text = "Vídeo selecionado ✓"
-            Toast.makeText(this, "Vídeo demonstrativo selecionado", Toast.LENGTH_SHORT).show()
+            // O envio de vídeo ainda não existe (precisaria de armazenamento de arquivos)
+            Toast.makeText(this, "Envio de vídeo: em breve", Toast.LENGTH_SHORT).show()
         }
 
         btnAdicionarPasso.setOnClickListener {
@@ -110,13 +106,15 @@ class NovoExercicioActivity : TelaBase() {
         val aparelho = edtAparelho.text.toString().trim()
 
         tilNome.error = if (nome.isEmpty()) "Informe o nome do exercício" else null
-        if (tilNome.error != null) return
+        tilGrupo.error = if (grupo.isEmpty()) "Selecione o grupo muscular" else null
+        tilAparelho.error = if (aparelho.isEmpty()) "Selecione o aparelho" else null
+        if (tilNome.error != null || tilGrupo.error != null || tilAparelho.error != null) return
 
-        val grupoFinal = if (grupo.isNotEmpty()) grupo else "Peitoral"
-        val equipamentoFinal = if (aparelho.isNotEmpty()) aparelho else "Barra livre"
+        // Passos em branco são ignorados; sem nenhum, o Detalhe do Exercício usa os passos padrão
+        val passos = listaPassos.map { it.trim() }.filter { it.isNotEmpty() }
 
         // Cadastra o exercício no catálogo (RF24.2)
-        listaExerciciosCatalogo.add(0, ExercicioCatalogo(nome, grupoFinal, equipamentoFinal))
+        listaExerciciosCatalogo.add(0, ExercicioCatalogo(nome, grupo, aparelho, passos))
 
         Toast.makeText(this, "Exercício cadastrado com sucesso!", Toast.LENGTH_SHORT).show()
         finish()

@@ -23,6 +23,10 @@ object Constantes {
     const val CAMPO_INICIADO_EM = "iniciadoEm"
     const val CAMPO_LIDA = "lida"
     const val CAMPO_CRIADO_EM = "criadoEm"
+    const val CAMPO_PAPEL = "papel"
+
+    // Valor de users/{uid}.papel que abre o Painel Admin (RNF17). Definido só pelo console
+    const val PAPEL_ADMIN = "admin"
 
     // Categorias de notificação
     const val CATEGORIA_AULA_CONFIRMADA = "aula_confirmada"

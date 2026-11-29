@@ -64,7 +64,7 @@
             android:layout_height="wrap_content"
             android:layout_marginLeft="8dp"
             android:layout_marginTop="20dp"
-            android:text="E-mail ou matrícula"
+            android:text="E-mail institucional"
             android:textSize="14sp"
             android:textStyle="bold" />
 

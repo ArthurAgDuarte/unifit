@@ -1,0 +1,86 @@
+package com.example.unifit.data
+
+import android.util.Log
+import com.example.unifit.util.Constantes
+import com.google.firebase.FirebaseNetworkException
+
+// Login de verdade (Firebase Auth com e-mail e senha) e o perfil guardado em users/{uid}.
+// Fichas, progresso, notificações e preferências continuam no usuário de demonstração "ana".
+class SessaoRepository {
+
+    // Dados de quem entrou. "admin" vem do campo papel = "admin", que só é definido
+    // pelo console do Firebase (as regras não deixam o próprio usuário se dar esse papel)
+    data class Perfil(
+        val nome: String,
+        val email: String,
+        val matricula: String,
+        val admin: Boolean
+    )
+
+    // Sessão de verdade = usuário com e-mail. A sessão anônima da Splash não conta (RNF15)
+    fun temSessaoAtiva(): Boolean = FirebaseHelper.auth.currentUser?.isAnonymous == false
+
+    fun entrar(
+        email: String,
+        senha: String,
+        onSuccess: (Perfil) -> Unit,
+        onError: (Exception) -> Unit
+    ) {
+        FirebaseHelper.auth.signInWithEmailAndPassword(email, senha)
+            .addOnSuccessListener { carregarPerfil(onSuccess) }
+            .addOnFailureListener { erro -> onError(erro) }
+    }
+
+    // Lê users/{uid}. Se a leitura falhar, entra mesmo assim com os dados da conta
+    // (nome e e-mail do Auth, sem papel de admin), para o login não depender do Firestore
+    fun carregarPerfil(onSuccess: (Perfil) -> Unit) {
+        val usuario = FirebaseHelper.auth.currentUser ?: return
+        val perfilDaConta = Perfil(
+            nome = usuario.displayName.orEmpty(),
+            email = usuario.email.orEmpty(),
+            matricula = "",
+            admin = false
+        )
+
+        FirebaseHelper.db.collection(Constantes.COLECAO_USERS)
+            .document(usuario.uid)
+            .get()
+            .addOnSuccessListener { documento ->
+                onSuccess(
+                    Perfil(
+                        nome = documento.getString("nome") ?: perfilDaConta.nome,
+                        email = documento.getString("email") ?: perfilDaConta.email,
+                        matricula = documento.getString("matricula").orEmpty(),
+                        admin = documento.getString(Constantes.CAMPO_PAPEL) == Constantes.PAPEL_ADMIN
+                    )
+                )
+            }
+            .addOnFailureListener { erro ->
+                Log.e(Constantes.TAG_FIREBASE, "Erro ao ler o perfil ${usuario.uid}", erro)
+                onSuccess(perfilDaConta)
+            }
+    }
+
+    // RF05.1: o resultado é o mesmo exista a conta ou não (só falta de internet vira erro),
+    // para não revelar quais e-mails têm conta
+    fun enviarLinkRedefinicao(
+        email: String,
+        onEnviado: () -> Unit,
+        onSemConexao: () -> Unit
+    ) {
+        FirebaseHelper.auth.sendPasswordResetEmail(email)
+            .addOnSuccessListener { onEnviado() }
+            .addOnFailureListener { erro ->
+                if (erro is FirebaseNetworkException) {
+                    onSemConexao()
+                } else {
+                    Log.w(Constantes.TAG_FIREBASE, "Redefinição de senha não enviada", erro)
+                    onEnviado()
+                }
+            }
+    }
+
+    fun sair() {
+        FirebaseHelper.auth.signOut()
+    }
+}

@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.unifit.data.SessaoRepository
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -112,6 +113,7 @@ class PerfilActivity : TelaBase() {
             .setNegativeButton("Cancelar", null)
             .setPositiveButton("Sair") { _, _ ->
                 // Encerra a sessão e volta para o Login (RF19.5)
+                SessaoRepository().sair()
                 abrirTelaLimpandoHistorico(this, LoginActivity::class.java)
             }
             .show()
