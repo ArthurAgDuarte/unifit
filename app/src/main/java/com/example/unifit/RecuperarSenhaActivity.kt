@@ -1,17 +1,16 @@
 package com.example.unifit
 
+import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 
+// Tela "Recuperar Senha" (RF05 do PDF)
 class RecuperarSenhaActivity : TelaBase() {
 
     companion object {
@@ -44,10 +43,11 @@ class RecuperarSenhaActivity : TelaBase() {
                 tilEmail.error = "E-mail inválido"
             } else {
                 tilEmail.error = null
-                Toast.makeText(this, "Código enviado com sucesso para $email!", Toast.LENGTH_LONG).show()
-                // Depois de 5 segundos volta para o Login (que está logo abaixo desta tela)
-                btnSendCode.isEnabled = false
-                Handler(Looper.getMainLooper()).postDelayed({ finish() }, 5000)
+                Toast.makeText(this, "Código enviado para $email!", Toast.LENGTH_SHORT).show()
+                val intent = Intent(this, VerificarCodigoActivity::class.java).apply {
+                    putExtra(EXTRA_EMAIL, email)
+                }
+                startActivity(intent)
             }
         }
     }

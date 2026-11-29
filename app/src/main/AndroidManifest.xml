@@ -111,6 +111,21 @@
         <activity
             android:name=".RecuperarSenhaActivity"
             android:exported="false" />
+        <activity
+            android:name=".VerificarCodigoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".NovaSenhaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SenhaAlteradaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ConfigurarNotificacoesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AjudaActivity"
+            android:exported="false" />
         <!-- GymBot IA -->
         <activity
             android:name=".GymBotActivity"
