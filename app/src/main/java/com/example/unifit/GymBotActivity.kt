@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Patterns
+import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -167,11 +168,13 @@ class GymBotActivity : TelaBase() {
             setPadding(dpToPx(14), dpToPx(14), dpToPx(14), dpToPx(14))
         }
 
+        // RF18: balão com a largura do texto, usuário à direita
         val params = LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
             ViewGroup.LayoutParams.WRAP_CONTENT
         ).apply {
             topMargin = dpToPx(12)
+            gravity = Gravity.END
         }
 
         dynamicMessagesContainer.addView(userTextView, params)
@@ -187,11 +190,13 @@ class GymBotActivity : TelaBase() {
             setPadding(dpToPx(16), dpToPx(16), dpToPx(16), dpToPx(16))
         }
 
+        // RF18: balão com a largura do texto, bot à esquerda
         val params = LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
             ViewGroup.LayoutParams.WRAP_CONTENT
         ).apply {
             topMargin = dpToPx(12)
+            gravity = Gravity.START
         }
 
         dynamicMessagesContainer.addView(botTextView, params)
