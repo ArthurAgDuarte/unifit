@@ -67,11 +67,8 @@ class VerificarCodigoActivity : TelaBase() {
     private fun configurarCaixasCodigo() {
         val boxes = listOf(etCode1, etCode2, etCode3, etCode4, etCode5, etCode6)
 
-        // Mock pré-preenchido como no protótipo (4, 8, 2...) para agilidade visual
-        etCode1.setText("4")
-        etCode2.setText("8")
-        etCode3.setText("2")
-        etCode4.requestFocus()
+        // Caixas vazias; o foco começa na primeira
+        etCode1.requestFocus()
 
         for (i in boxes.indices) {
             val atual = boxes[i]
