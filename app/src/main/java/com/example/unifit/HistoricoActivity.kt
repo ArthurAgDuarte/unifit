@@ -49,6 +49,7 @@ class HistoricoActivity : TelaBase() {
         // Esta tela fica "dentro" da aba Treinos (como no protótipo)
         configurarMenuInferior(this, bottomNavigation, R.id.nav_treinos, false)
         btnNotificacoes.setOnClickListener { abrirTela(this, NotificacoesActivity::class.java) }
+        findViewById<View>(R.id.btnVoltar).setOnClickListener { finish() } // volta para o Perfil (RF19.6)
         btnCalendario.setOnClickListener { escolherData() }
 
         mostrarPeriodos()
