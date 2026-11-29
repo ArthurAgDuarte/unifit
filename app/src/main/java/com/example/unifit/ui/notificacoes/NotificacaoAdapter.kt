@@ -13,6 +13,7 @@ import com.example.unifit.databinding.ItemCabecalhoDataBinding
 import com.example.unifit.databinding.ItemNotificacaoBinding
 import com.example.unifit.model.Notificacao
 import com.example.unifit.util.Constantes
+import com.example.unifit.util.Tema
 
 // Cada linha da lista é um cabeçalho de data OU uma notificação
 sealed interface LinhaNotificacao {
@@ -46,17 +47,20 @@ class NotificacaoAdapter(
             binding.txtDetalheNotificacao.text =
                 contexto.getString(R.string.notificacao_detalhe, notificacao.descricao, linha.tempo)
 
-            binding.root.setBackgroundResource(R.drawable.bg_card_branco)
-
+            // Os dois estados são definidos sempre, porque o ViewHolder é reaproveitado entre itens
             if (notificacao.lida) {
-                binding.imgNotificacao.setBackgroundResource(R.drawable.bg_icone_lido)
+                binding.root.setBackgroundResource(R.drawable.bg_card_lido)
+                binding.imgNotificacao.backgroundTintList =
+                    ColorStateList.valueOf(Tema.cor(contexto, R.attr.corIndicadorInativo))
                 binding.imgNotificacao.imageTintList =
-                    ColorStateList.valueOf(contexto.getColor(R.color.texto_secundario))
+                    ColorStateList.valueOf(Tema.cor(contexto, R.attr.corTextoSecundario))
                 binding.pontoNaoLida.visibility = View.GONE
             } else {
-                binding.imgNotificacao.setBackgroundResource(R.drawable.bg_icone_notificacao)
+                binding.root.setBackgroundResource(R.drawable.bg_card_tema)
+                binding.imgNotificacao.backgroundTintList =
+                    ColorStateList.valueOf(Tema.cor(contexto, R.attr.corDestaqueClaro))
                 binding.imgNotificacao.imageTintList =
-                    ColorStateList.valueOf(contexto.getColor(R.color.azul_unifit))
+                    ColorStateList.valueOf(Tema.cor(contexto, R.attr.corDestaque))
                 binding.pontoNaoLida.visibility = View.VISIBLE
             }
 

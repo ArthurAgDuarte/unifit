@@ -1,27 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Card de uma notificação (estilo "não lida"; o código troca para cinza quando lida) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/layoutNotificacaoItem"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    android:background="@drawable/bg_card_branco"
+    android:background="@drawable/bg_card_tema"
     android:foreground="?attr/selectableItemBackground"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="16dp">
 
-    <!-- Ícone da categoria -->
+    <!-- Ícone da categoria (o código troca o desenho e as cores) -->
     <ImageView
         android:id="@+id/imgNotificacao"
         android:layout_width="44dp"
         android:layout_height="44dp"
         android:background="@drawable/bg_icone_notificacao"
+        android:backgroundTint="?attr/corDestaqueClaro"
         android:contentDescription="@string/icone_notificacao"
         android:padding="11dp"
         app:srcCompat="@drawable/ic_calendario_contorno"
-        app:tint="@color/azul_unifit" />
+        app:tint="?attr/corDestaque" />
 
     <LinearLayout
         android:layout_width="0dp"
@@ -36,8 +37,8 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="@color/texto_principal"
-            android:textSize="15sp"
+            android:textColor="?attr/corTextoPrincipal"
+            android:textSize="16sp"
             android:textStyle="bold"
             tools:text="Aula confirmada" />
 
@@ -49,7 +50,7 @@
             android:layout_marginTop="2dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="@color/texto_secundario"
+            android:textColor="?attr/corTextoSecundario"
             android:textSize="13sp"
             tools:text="Spinning hoje às 18:30 • há 10 min" />
 
@@ -61,6 +62,7 @@
         android:layout_width="10dp"
         android:layout_height="10dp"
         android:layout_marginStart="12dp"
-        android:background="@drawable/bg_ponto_azul" />
+        android:background="@drawable/bg_ponto_azul"
+        android:backgroundTint="?attr/corDestaque" />
 
 </LinearLayout>

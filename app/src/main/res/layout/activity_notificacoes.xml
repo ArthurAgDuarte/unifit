@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Notificações: seta de voltar (no lugar do logo), sem menu inferior.
+     A lista agora é um RecyclerView com cabeçalhos de data; a linha "N não lidas" fica fixa no topo. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="?attr/corFundo"
     tools:context=".ui.notificacoes.NotificacoesActivity">
 
-    <!-- Botão voltar -->
+    <!-- NOVO: botão voltar (mesmo estilo do Detalhe do Treino) -->
     <ImageView
         android:id="@+id/btnVoltar"
         android:layout_width="40dp"
@@ -16,11 +18,12 @@
         android:layout_marginStart="20dp"
         android:layout_marginTop="12dp"
         android:background="@drawable/bg_circulo_cinza"
+        android:backgroundTint="?attr/corSuperficie"
         android:contentDescription="@string/content_back"
         android:foreground="?attr/selectableItemBackgroundBorderless"
         android:padding="10dp"
         app:srcCompat="@drawable/ic_seta_voltar"
-        app:tint="@color/texto_principal"
+        app:tint="?attr/corTextoPrincipal"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
@@ -31,12 +34,26 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
         android:text="@string/notificacoes"
-        android:textColor="@color/texto_principal"
-        android:textSize="18sp"
+        android:textColor="?attr/corTextoPrincipal"
+        android:textSize="20sp"
         android:textStyle="bold"
         app:layout_constraintTop_toTopOf="@id/btnVoltar"
         app:layout_constraintBottom_toBottomOf="@id/btnVoltar"
         app:layout_constraintStart_toEndOf="@id/btnVoltar" />
+
+    <!-- Sino (só decorativo nesta tela) -->
+    <ImageView
+        android:id="@+id/imgSino"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="12dp"
+        android:importantForAccessibility="no"
+        android:padding="8dp"
+        app:srcCompat="@drawable/ic_notificacao"
+        app:tint="?attr/corTextoPrincipal"
+        app:layout_constraintTop_toTopOf="@id/btnVoltar"
+        app:layout_constraintBottom_toBottomOf="@id/btnVoltar"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Linha abaixo do topo -->
     <View
@@ -44,7 +61,7 @@
         android:layout_width="0dp"
         android:layout_height="1dp"
         android:layout_marginTop="12dp"
-        android:background="@color/borda_card"
+        android:background="?attr/corBorda"
         app:layout_constraintTop_toBottomOf="@id/btnVoltar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
@@ -54,7 +71,7 @@
         android:id="@+id/layoutContador"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/fundo_tela"
+        android:background="?attr/corFundoTela"
         android:gravity="center_vertical"
         android:minHeight="48dp"
         android:orientation="horizontal"
@@ -71,7 +88,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:textColor="@color/texto_secundario"
+            android:textColor="?attr/corTextoSecundario"
             android:textSize="14sp"
             android:textStyle="bold"
             tools:text="3 não lidas" />
@@ -83,18 +100,18 @@
             android:background="?attr/selectableItemBackground"
             android:padding="4dp"
             android:text="@string/marcar_todas_lidas"
-            android:textColor="@color/azul_unifit"
+            android:textColor="?attr/corDestaque"
             android:textSize="14sp"
             android:textStyle="bold" />
 
     </LinearLayout>
 
-    <!-- Lista de notificações agrupadas por data (RF06.6) -->
+    <!-- NOVO: lista (cabeçalhos de data + notificações) no lugar de layoutHoje / layoutOntem -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvNotificacoes"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="@color/fundo_tela"
+        android:background="?attr/corFundoTela"
         android:clipToPadding="false"
         android:paddingStart="20dp"
         android:paddingTop="8dp"
@@ -107,20 +124,20 @@
         app:layout_constraintEnd_toEndOf="parent"
         tools:listitem="@layout/item_notificacao" />
 
-    <!-- Carregando -->
+    <!-- NOVO: carregando -->
     <ProgressBar
         android:id="@+id/progressNotificacoes"
         android:layout_width="36dp"
         android:layout_height="36dp"
         android:layout_marginTop="32dp"
         android:indeterminate="true"
-        android:indeterminateTint="@color/azul_unifit"
+        android:indeterminateTint="?attr/corDestaque"
         android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@id/layoutContador"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Lista vazia -->
+    <!-- NOVO: lista vazia -->
     <TextView
         android:id="@+id/txtSemNotificacoes"
         android:layout_width="0dp"
@@ -128,11 +145,11 @@
         android:layout_marginStart="20dp"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="20dp"
-        android:background="@drawable/bg_card_branco"
+        android:background="@drawable/bg_card_tema"
         android:gravity="center"
         android:padding="20dp"
         android:text="@string/sem_notificacoes"
-        android:textColor="@color/texto_secundario"
+        android:textColor="?attr/corTextoSecundario"
         android:textSize="14sp"
         android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@id/layoutContador"
