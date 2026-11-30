@@ -17,8 +17,8 @@ import com.example.unifit.util.Constantes
 import com.google.android.material.button.MaterialButton
 
 // Tela "Exercício" (RF10). Abre de dois jeitos:
-// - pela ficha (Detalhe do Treino): extras "exercicioId", "nomeExercicio", "series", "repeticoes", "carga"
-//   e "jaConcluido"
+// - pela ficha (Detalhe do Treino): extras Constantes.EXTRA_FICHA_ID, "exercicioId", "nomeExercicio",
+//   "series", "repeticoes", "carga" e "jaConcluido"
 // - pelo catálogo do admin (Exercícios e Aparelhos): extras "nomeExercicio", "musculos", "passos"
 //   e "apenasVisualizacao" (sem séries/carga e sem o botão de concluir)
 class DetalheExercicioActivity : TelaBase() {
@@ -35,6 +35,7 @@ class DetalheExercicioActivity : TelaBase() {
     lateinit var divisorRodape: View
 
     var exercicioId: String? = null
+    var fichaId: String? = null // ficha de onde o exercício foi aberto (grava no progresso do dia)
     var nomeExercicio = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,6 +63,7 @@ class DetalheExercicioActivity : TelaBase() {
         frameVideo.clipToOutline = true
 
         exercicioId = intent.getStringExtra("exercicioId")
+        fichaId = intent.getStringExtra(Constantes.EXTRA_FICHA_ID)
         nomeExercicio = intent.getStringExtra("nomeExercicio") ?: "Exercício"
 
         // Séries, repetições e carga só existem quando vem de uma ficha
@@ -72,7 +74,7 @@ class DetalheExercicioActivity : TelaBase() {
         txtCarga.text = intent.getStringExtra("carga") ?: "—"
 
         // Só dá para concluir um exercício de uma ficha (RF10.3); o catálogo do admin é só consulta
-        val podeConcluir = !exercicioId.isNullOrEmpty() &&
+        val podeConcluir = !exercicioId.isNullOrEmpty() && !fichaId.isNullOrEmpty() &&
             !intent.getBooleanExtra("apenasVisualizacao", false)
         if (!podeConcluir) {
             btnConcluirExercicio.visibility = View.GONE
@@ -117,8 +119,10 @@ class DetalheExercicioActivity : TelaBase() {
     // que atualiza a lista e o botão "Continuar treino" sem precisar ler de novo
     fun concluirExercicio() {
         val id = exercicioId ?: return
+        val ficha = fichaId ?: return
 
         ProgressoRepository().concluirExercicio(
+            ficha,
             id,
             onSuccess = {},
             onError = { erro -> Log.e(Constantes.TAG_FIREBASE, "Erro ao concluir o exercício $id", erro) }

@@ -47,7 +47,9 @@ class DetalheTreinoActivity : BaseActivity() {
                 if (!listaConcluidos.contains(idConcluido)) {
                     listaConcluidos.add(idConcluido)
                 }
+                // Mesmo dado que o ProgressoRepository gravou: a ficha + o exercício concluído
                 progressoDeHoje = (progressoDeHoje ?: Progresso()).copy(
+                    fichaId = fichaId,
                     exerciciosConcluidos = listaConcluidos
                 )
                 mostrarExercicios()

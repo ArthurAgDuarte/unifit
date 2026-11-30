@@ -43,21 +43,22 @@ class ProgressoRepository {
             .addOnFailureListener { erro -> onError(erro) }
     }
 
-    // Adiciona o id do exercício concluído à lista exerciciosConcluidos do progresso de hoje
+    // RF10.3: adiciona o exercício à lista exerciciosConcluidos do progresso de hoje e grava a ficha.
+    // Sem o fichaId, concluir pela lista (sem "Iniciar treino") não contava no card da Home.
+    // O merge cria o documento do dia se ainda não existir.
     fun concluirExercicio(
+        fichaId: String,
         exercicioId: String,
         onSuccess: () -> Unit,
         onError: (Exception) -> Unit
     ) {
+        val dados = mapOf(
+            Constantes.CAMPO_FICHA_ID to fichaId,
+            Constantes.CAMPO_EXERCICIOS_CONCLUIDOS to FieldValue.arrayUnion(exercicioId)
+        )
         documentoDeHoje()
-            .update("exerciciosConcluidos", FieldValue.arrayUnion(exercicioId))
+            .set(dados, SetOptions.merge())
             .addOnSuccessListener { onSuccess() }
-            .addOnFailureListener {
-                val dados = mapOf("exerciciosConcluidos" to listOf(exercicioId))
-                documentoDeHoje()
-                    .set(dados, SetOptions.merge())
-                    .addOnSuccessListener { onSuccess() }
-                    .addOnFailureListener { erro -> onError(erro) }
-            }
+            .addOnFailureListener { erro -> onError(erro) }
     }
 }
