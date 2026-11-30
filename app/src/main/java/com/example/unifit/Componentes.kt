@@ -3,6 +3,7 @@ package com.example.unifit
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import java.text.Normalizer
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.util.Locale
@@ -35,6 +36,10 @@ fun montarChips(
         layout.addView(chip)
     }
 }
+
+// Texto para comparar em buscas: "Musculação" -> "musculacao" (Mapa e Gym Bot)
+fun semAcento(texto: String): String =
+    Normalizer.normalize(texto, Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").lowercase()
 
 // 1840.0 -> "1.840" | 64.2 -> "64,2" | 1.6 -> "1,6"
 fun formatarNumero(valor: Double): String {

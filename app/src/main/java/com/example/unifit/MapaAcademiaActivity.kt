@@ -12,7 +12,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
-import java.text.Normalizer
 
 // Tela "Mapa da Academia" (RF11), com o layout do export "Mapa acad att": planta com os locais
 // numerados e a legenda logo abaixo. Busca pelo teclado ou pelo ícone de filtro (RF11.3);
@@ -114,7 +113,4 @@ class MapaAcademiaActivity : TelaBase() {
         }
         Toast.makeText(this, getString(R.string.toast_location_selected, nome), Toast.LENGTH_SHORT).show()
     }
-
-    private fun semAcento(texto: String): String =
-        Normalizer.normalize(texto, Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").lowercase()
 }

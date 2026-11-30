@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Card de aula que o Gym Bot coloca na conversa quando a pergunta é sobre aulas ou reservas (RF18.3).
+     Mesmo visual do card fixo que ficava no topo da tela. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/bg_bot_bubble"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:lineSpacingExtra="3dp"
+        android:text="@string/gymbot_proxima_aula"
+        android:textColor="@color/text_primary_gymbot"
+        android:textSize="15sp" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cardAulaBot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_inner_card"
+        android:foreground="?attr/selectableItemBackground"
+        android:padding="12dp">
+
+        <ImageView
+            android:id="@+id/imgAulaBot"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_spinning_thumb"
+            android:importantForAccessibility="no"
+            android:padding="12dp"
+            app:tint="@color/white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_atividade" />
+
+        <TextView
+            android:id="@+id/txtAulaBotNome"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:textColor="@color/text_primary_gymbot"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/imgAulaBotSeta"
+            app:layout_constraintStart_toEndOf="@id/imgAulaBot"
+            app:layout_constraintTop_toTopOf="@id/imgAulaBot"
+            tools:text="Spinning" />
+
+        <TextView
+            android:id="@+id/txtAulaBotInfo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="8dp"
+            android:textColor="@color/text_secondary_gymbot"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toStartOf="@id/imgAulaBotSeta"
+            app:layout_constraintStart_toEndOf="@id/imgAulaBot"
+            app:layout_constraintTop_toBottomOf="@id/txtAulaBotNome"
+            tools:text="Amanhã, 18:30 • Sala de Ciclismo • 11 vagas" />
+
+        <ImageView
+            android:id="@+id/imgAulaBotSeta"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron_right_gymbot"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnReservarAulaBot"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/btn_reserve_class"
+        android:textColor="@color/primary_blue_gymbot"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:cornerRadius="12dp"
+        app:strokeColor="@color/primary_blue_gymbot"
+        app:strokeWidth="1.5dp" />
+
+</LinearLayout>
