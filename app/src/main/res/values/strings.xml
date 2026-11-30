@@ -230,8 +230,6 @@
     <!-- ===== Integração Firebase: textos gerais ===== -->
     <string name="logo_descricao">Logo UniFit</string>
     <string name="em_breve">Em breve</string>
-    <string name="em_breve_descricao">Esta área ainda está em construção.</string>
-    <string name="abrir">Abrir</string>
     <string name="tentar_novamente">Tentar novamente</string>
 
     <!-- Splash -->

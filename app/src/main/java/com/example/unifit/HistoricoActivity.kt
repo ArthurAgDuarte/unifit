@@ -67,15 +67,8 @@ class HistoricoActivity : TelaBase() {
         }
     }
 
-    // Atividades de exemplo + treinos concluídos no app (Execução do treino)
-    fun todasAtividades(): List<AtividadeHistorico> {
-        val hoje = LocalDate.now()
-        val concluidosNoApp = historicoTreinos.map {
-            AtividadeHistorico(it.nomeFicha, ChronoUnit.DAYS.between(it.data, hoje).toInt(), it.minutos,
-                "concluído no app", R.drawable.ic_haltere)
-        }
-        return concluidosNoApp + historicoAtividades
-    }
+    // Atividades de exemplo (historicoAtividades, em memória)
+    fun todasAtividades(): List<AtividadeHistorico> = historicoAtividades
 
     fun mostrarHistorico() {
         layoutHistorico.removeAllViews()
