@@ -29,7 +29,7 @@ fun montarChips(
         val chip = activity.layoutInflater.inflate(R.layout.item_chip, layout, false) as TextView
         chip.text = opcoes[i]
         if (i == selecionado) {
-            chip.setBackgroundResource(R.drawable.bg_chip_selecionado)
+            chip.setBackgroundResource(R.drawable.bg_chip_selecionado_toque) // mesmo recuo do item_chip (área de toque de 48dp)
             chip.setTextColor(activity.getColor(R.color.white))
         }
         chip.setOnClickListener { aoEscolher(i) }

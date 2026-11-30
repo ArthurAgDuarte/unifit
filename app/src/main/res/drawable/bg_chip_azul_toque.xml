@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- bg_chip_azul com 11dp de folga em cima e embaixo: área de toque de 48dp sem mudar o desenho (RNF05.1).
+     layer-list (e não inset) para não mexer no padding da view quando o código troca o fundo. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:bottom="11dp"
+        android:drawable="@drawable/bg_chip_azul"
+        android:top="11dp" />
+</layer-list>

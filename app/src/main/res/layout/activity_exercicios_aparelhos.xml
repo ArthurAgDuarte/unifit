@@ -141,6 +141,8 @@
                     android:id="@+id/btnFiltrar"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:gravity="center_vertical"
                     android:background="?attr/selectableItemBackground"
                     android:drawablePadding="4dp"
                     android:drawableTint="@color/azul_unifit"

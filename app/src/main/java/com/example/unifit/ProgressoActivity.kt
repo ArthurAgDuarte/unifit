@@ -241,10 +241,10 @@ class ProgressoActivity : TelaBase() {
         val pills = listOf(btnFilterSemana, btnFilterMes, btnFilterTresMeses)
         pills.forEach { pill ->
             if (pill == selectedView) {
-                pill.setBackgroundResource(R.drawable.bg_pill_selected)
+                pill.setBackgroundResource(R.drawable.bg_pill_selected_toque)
                 pill.setTextColor(ContextCompat.getColor(this, R.color.white))
             } else {
-                pill.setBackgroundResource(R.drawable.bg_pill_unselected)
+                pill.setBackgroundResource(R.drawable.bg_pill_unselected_toque)
                 pill.setTextColor(ContextCompat.getColor(this, R.color.text_primary))
             }
         }

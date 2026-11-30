@@ -27,6 +27,8 @@
         android:id="@+id/tvHeaderTitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:gravity="center_vertical"
         android:layout_marginStart="12dp"
         android:text="@string/header_title_adm"
         android:textColor="@color/texto_principal"
