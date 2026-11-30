@@ -13,7 +13,7 @@ import com.example.unifit.util.Tema
 import com.google.android.material.button.MaterialButton
 
 // Tela "Link enviado" (RF05.2): aberta pelo Recuperar Senha depois que o Firebase envia o
-// link de redefinição. A nova senha é criada pelo próprio link (RF05.3), fora do app.
+// link de redefinição. O link abre o próprio app na Nova Senha (RF05.3).
 // Recebe o e-mail em RecuperarSenhaActivity.EXTRA_EMAIL.
 class LinkEnviadoActivity : TelaBase() {
 

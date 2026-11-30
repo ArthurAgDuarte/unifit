@@ -137,7 +137,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:lineSpacingExtra="4dp"
-                android:text="1. Abra o e-mail do UniFit.\n2. Toque no link para criar a nova senha.\n3. Volte ao app e entre com a senha nova."
+                android:text="1. Abra o e-mail do UniFit.\n2. Toque no link: o UniFit abre para você criar a nova senha.\n3. Entre com a senha nova."
                 android:textColor="?attr/corTextoPrincipal"
                 android:textSize="14sp" />
 

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniFit</title>
+  <script>
+    // Link de e-mail do UniFit (RF05.3). Com o app instalado, o Android abre a NovaSenhaActivity
+    // e esta página nem carrega. Sem o app, segue para a página padrão do Firebase com a mesma query
+    // (mode, oobCode, apiKey...), que conclui a redefinição de senha ou a troca de e-mail.
+    window.location.replace('/__/auth/action' + window.location.search);
+  </script>
+</head>
+<body>
+  <p>Abrindo o UniFit… Se nada acontecer, <a id="link" href="/__/auth/action">toque aqui</a>.</p>
+  <script>
+    document.getElementById('link').href = '/__/auth/action' + window.location.search;
+  </script>
+</body>
+</html>

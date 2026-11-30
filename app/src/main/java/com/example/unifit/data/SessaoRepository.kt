@@ -88,6 +88,40 @@ class SessaoRepository {
             }
     }
 
+    // RF05.3: confere o código do link de redefinição (oobCode) e devolve o e-mail da conta
+    fun verificarCodigoRedefinicao(
+        codigo: String,
+        onSuccess: (String) -> Unit,
+        onError: (Exception) -> Unit
+    ) {
+        FirebaseHelper.auth.verifyPasswordResetCode(codigo)
+            .addOnSuccessListener { email -> onSuccess(email) }
+            .addOnFailureListener { erro -> onError(erro) }
+    }
+
+    // RF05.3: grava a nova senha usando o código do link
+    fun redefinirSenha(
+        codigo: String,
+        novaSenha: String,
+        onSuccess: () -> Unit,
+        onError: (Exception) -> Unit
+    ) {
+        FirebaseHelper.auth.confirmPasswordReset(codigo, novaSenha)
+            .addOnSuccessListener { onSuccess() }
+            .addOnFailureListener { erro -> onError(erro) }
+    }
+
+    // Outros links de e-mail do Firebase (confirmar e-mail, confirmar ou desfazer a troca de e-mail)
+    fun aplicarCodigoDoLink(
+        codigo: String,
+        onSuccess: () -> Unit,
+        onError: (Exception) -> Unit
+    ) {
+        FirebaseHelper.auth.applyActionCode(codigo)
+            .addOnSuccessListener { onSuccess() }
+            .addOnFailureListener { erro -> onError(erro) }
+    }
+
     fun sair() {
         FirebaseHelper.auth.signOut()
     }

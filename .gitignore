@@ -48,3 +48,6 @@ Desktop.ini
 # Temporary artifacts and scratch files
 .artifacts/
 *.tmp
+
+# Cache do Firebase CLI (deploy do Hosting)
+.firebase/

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.example.unifit",
+      "sha256_cert_fingerprints": [
+        "9D:52:D2:65:69:C1:4C:A4:59:17:42:AE:E1:4D:33:79:65:CC:66:CB:F4:31:F0:1D:10:8C:FA:8D:12:75:02:61"
+      ]
+    }
+  }
+]
