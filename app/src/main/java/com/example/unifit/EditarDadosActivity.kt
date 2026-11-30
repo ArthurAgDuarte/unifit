@@ -2,6 +2,7 @@ package com.example.unifit
 
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -64,6 +65,11 @@ class EditarDadosActivity : TelaBase() {
         etEmail.setText(emailUsuario)
         etTelefone.setText(telefoneUsuario)
         etMatricula.setText(matriculaUsuario)
+        // Conta sem matrícula (ex.: aluno de fora da Unifor): o campo bloqueado e vazio não aparece
+        if (matriculaUsuario.isBlank()) {
+            findViewById<View>(R.id.txtLabelMatricula).visibility = View.GONE
+            findViewById<View>(R.id.tilMatricula).visibility = View.GONE
+        }
         txtIniciais.text = iniciaisDe(nomeUsuario)
 
         btnVoltar.setOnClickListener { finish() }

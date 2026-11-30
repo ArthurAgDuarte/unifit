@@ -190,8 +190,9 @@
                     android:textSize="16sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Matrícula (bloqueada) -->
+            <!-- Matrícula (bloqueada; some quando a conta não tem matrícula) -->
             <TextView
+                android:id="@+id/txtLabelMatricula"
                 style="@style/TextAppearance.App.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
