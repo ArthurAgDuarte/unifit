@@ -5,7 +5,6 @@ import android.os.CountDownTimer
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.unifit.data.SessaoRepository
@@ -26,9 +25,16 @@ class LinkEnviadoActivity : TelaBase() {
     private var timerReenviar: CountDownTimer? = null
     private var email = ""
 
+    // O XML só usa cores do tema (?attr/...): com alto contraste ligado, a tela usa o tema
+    // escuro completo, e a BaseActivity acerta os ícones da barra de status para o fundo preto
+    override val usaTemaDeAltoContraste: Boolean
+        get() = true
+
+    override val configuraBarrasDoSistema: Boolean
+        get() = true
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_link_enviado)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
