@@ -43,13 +43,16 @@ class SessaoRepository {
     }
 
     // Lê users/{uid}. Se a leitura falhar, entra mesmo assim com os dados da conta
-    // (nome e e-mail do Auth, sem papel de admin), para o login não depender do Firestore
+    // (nome e e-mail do Auth), para o login não depender do Firestore
     fun carregarPerfil(onSuccess: (Perfil) -> Unit) {
         val usuario = FirebaseHelper.auth.currentUser ?: return
+        // Admin cadastrado de fábrica (Constantes.EMAILS_ADMIN) não precisa do campo papel
+        val adminDeFabrica = usuario.email.orEmpty().lowercase() in Constantes.EMAILS_ADMIN
         val perfilDaConta = Perfil(
             nome = usuario.displayName.orEmpty(),
             email = usuario.email.orEmpty(),
-            matricula = ""
+            matricula = "",
+            papelAdmin = adminDeFabrica
         )
 
         FirebaseHelper.db.collection(Constantes.COLECAO_USERS)
@@ -71,7 +74,8 @@ class SessaoRepository {
                         matricula = documento.getString("matricula").orEmpty(),
                         telefone = documento.getString("telefone").orEmpty(),
                         curso = documento.getString("curso").orEmpty(),
-                        papelAdmin = documento.getString(Constantes.CAMPO_PAPEL) == Constantes.PAPEL_ADMIN
+                        papelAdmin = adminDeFabrica ||
+                            documento.getString(Constantes.CAMPO_PAPEL) == Constantes.PAPEL_ADMIN
                     )
                 )
             }

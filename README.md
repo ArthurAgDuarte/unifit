@@ -18,7 +18,7 @@ Detalhes da arquitetura e das decisões em [RESUMO_INTEGRACAO_FIREBASE.md](RESUM
    GEMINI_API_KEY=sua_chave
    ```
    Sem a chave, o Gym Bot usa as respostas prontas.
-3. **Administrador:** crie a conta pelo app com um e-mail da Unifor (`@unifor.br` ou subdomínio) e, no Firestore, acrescente o campo `papel = "admin"` em `users/{uid}`. O usuário não consegue se dar esse papel.
+3. **Administrador:** a conta `admin@unifor.br` já está cadastrada no Firebase Auth e abre o Painel Admin (`Constantes.EMAILS_ADMIN`). Para outros admins, crie a conta pelo app com um e-mail da Unifor (`@unifor.br` ou subdomínio) e, no Firestore, acrescente o campo `papel = "admin"` em `users/{uid}`. O usuário não consegue se dar esse papel. Contas criadas pelo app são sempre de aluno e não pedem matrícula.
 
 Em modo debug, a Splash popula o Firestore com fichas e notificações de exemplo na primeira vez (ver o fim de `firestore.rules`).
 
