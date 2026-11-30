@@ -86,7 +86,7 @@ Algumas decisões que valem saber:
 **Por quê:** ter dados para testar sem digitar nada no console. Os ids são fixos, então rodar de novo sobrescreve em vez de duplicar.
 
 **Como substituir ou remover:**
-- Para mudar os dados de teste, edite as funções do `SeedDebug`, apague `fichas/treino_a` no console e abra o app.
+- Para mudar os dados de teste, edite as funções do `SeedDebug`, apague `fichas/treino_a` no console e abra o app logado como admin.
 - Para remover o seed, apague o arquivo e, na [SplashActivity.kt](app/src/main/java/com/example/unifit/ui/splash/SplashActivity.kt), troque `popularBancoSeDebug()` por `carregarPreferencias()`.
 
 ---
@@ -94,7 +94,7 @@ Algumas decisões que valem saber:
 ## 5. Regras de segurança
 
 [firestore.rules](firestore.rules) funciona assim:
-- `fichas`: leitura para quem está autenticado, escrita bloqueada (as fichas vêm do professor).
+- `fichas`: leitura para quem está autenticado, escrita só para admin (`ehAdmin()`: `papel = "admin"` em `users/{uid}`).
 - `users/{uid}`: só o dono lê e grava, e não pode criar nem alterar o campo `papel`.
 - `users/ana` e as subcoleções: leitura e escrita para quem está autenticado.
 - Todo o resto fica negado.
@@ -111,7 +111,7 @@ match /users/{uid}/{documento=**} {
 
 Nas fichas, use `allow read: if resource.data.alunoId == request.auth.uid;`.
 
-Para o seed gravar as fichas, abra a escrita temporariamente. O passo a passo está no fim do próprio arquivo de regras.
+O seed grava as fichas quando a Splash roda com um admin logado. O passo a passo está no fim do próprio arquivo de regras.
 
 ---
 
@@ -168,7 +168,7 @@ Elas foram mexidas o mínimo possível, só o necessário para compilar e para a
 ## 9. Pendências e alertas
 
 1. **Trocar as regras** antes de qualquer uso real (seção 5).
-2. **Fechar a escrita em `fichas`** depois de rodar o seed.
+2. **Publicar o `firestore.rules`** no console sempre que ele mudar no repositório.
 3. **Deploy do Hosting e URL de ação** para o link de redefinição abrir o app (passo a passo no [README.md](README.md)).
 4. **Para compilar pelo terminal:** veja o [README.md](README.md) (o Gradle precisa de um JDK completo, com `jlink`).
 
