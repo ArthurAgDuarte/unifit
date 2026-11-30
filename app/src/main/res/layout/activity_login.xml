@@ -55,7 +55,7 @@
             android:layout_height="wrap_content"
             android:layout_marginLeft="8dp"
             android:layout_marginTop="6dp"
-            android:text="Entre com sua conta institucional para acessar seus treinos e aulas."
+            android:text="Entre com seu e-mail e senha para acessar seus treinos e aulas."
             android:textSize="15sp" />
 
         <TextView
@@ -64,7 +64,7 @@
             android:layout_height="wrap_content"
             android:layout_marginLeft="8dp"
             android:layout_marginTop="20dp"
-            android:text="E-mail institucional"
+            android:text="E-mail"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -79,7 +79,7 @@
             android:drawableStart="@drawable/ic_email_custom"
             android:drawablePadding="12dp"
             android:ems="10"
-            android:hint="nome@universidade.edu.br"
+            android:hint="nome@exemplo.com"
             android:inputType="text|textEmailAddress"
             android:paddingEnd="16dp"
             android:textSize="15sp" />

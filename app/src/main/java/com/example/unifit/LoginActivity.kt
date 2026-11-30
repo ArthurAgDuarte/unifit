@@ -13,17 +13,17 @@ import android.content.Intent
 import android.widget.TextView
 import android.widget.Button
 import android.util.Log
-import android.util.Patterns
 import android.widget.Toast
 import com.example.unifit.data.SessaoRepository
 import com.example.unifit.util.Constantes
+import com.example.unifit.util.Validacoes
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.FirebaseTooManyRequestsException
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
 
-// Tela de Login (RF03): entra com e-mail institucional e senha pelo Firebase Auth.
-// Quem tem papel "admin" em users/{uid} vai para o Painel Admin (RNF17)
+// Tela de Login (RF03): entra com e-mail e senha pelo Firebase Auth.
+// Quem tem papel "admin" em users/{uid} e e-mail da Unifor vai para o Painel Admin (RNF17, RNF08)
 class LoginActivity : TelaBase() {
 
     private val sessao = SessaoRepository()
@@ -100,8 +100,8 @@ class LoginActivity : TelaBase() {
             val email = campoEmail.text.toString().trim()
             val senhaDigitada = senha.text.toString()
 
-            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-                campoEmail.error = "Digite seu e-mail institucional"
+            if (!Validacoes.emailValido(email)) {
+                campoEmail.error = "Digite um e-mail válido"
                 return@setOnClickListener
             }
             // Erro no próprio campo, como na versão da Celina

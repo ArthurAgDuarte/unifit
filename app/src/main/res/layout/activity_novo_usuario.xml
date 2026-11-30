@@ -99,13 +99,13 @@
                     android:textSize="15sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- E-mail institucional -->
+            <!-- E-mail (professor: da Unifor; aluno: qualquer um) -->
             <TextView
                 style="@style/TextAppearance.App.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="E-mail institucional"
+                android:text="E-mail"
                 android:textColor="@color/texto_principal"
                 android:textStyle="bold" />
 
@@ -123,7 +123,7 @@
                     android:id="@+id/etEmail"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:hint="nome@universidade.edu.br"
+                    android:hint="nome@unifor.br"
                     android:inputType="textEmailAddress"
                     android:textColor="@color/texto_principal"
                     android:textSize="15sp" />

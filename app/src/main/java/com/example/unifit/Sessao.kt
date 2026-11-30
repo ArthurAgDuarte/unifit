@@ -1,6 +1,7 @@
 package com.example.unifit
 
 import android.content.Intent
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.unifit.data.SessaoRepository
 
@@ -10,6 +11,15 @@ fun abrirTelaInicial(activity: AppCompatActivity, perfil: SessaoRepository.Perfi
     if (perfil.nome.isNotBlank()) nomeUsuario = perfil.nome
     if (perfil.email.isNotBlank()) emailUsuario = perfil.email
     if (perfil.matricula.isNotBlank()) matriculaUsuario = perfil.matricula
+
+    // RNF08: papel admin com e-mail de fora da Unifor entra como aluno
+    if (perfil.adminSemEmailUnifor) {
+        Toast.makeText(
+            activity.applicationContext, // a tela atual fecha logo em seguida
+            "O Painel Admin exige e-mail da Unifor (unifor.br). Você entrou como aluno.",
+            Toast.LENGTH_LONG
+        ).show()
+    }
 
     val intent = if (perfil.admin) {
         Intent(activity, DashboardAdmActivity::class.java).putExtra("USER_NAME", perfil.nome)

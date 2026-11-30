@@ -9,7 +9,6 @@ import android.text.TextPaint
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
 import android.util.Log
-import android.util.Patterns
 import android.view.View
 import android.widget.EditText
 import android.widget.TextView
@@ -97,7 +96,7 @@ class SignUpActivity : TelaBase() {
     private fun exibirDialogoPrivacidade() {
         MaterialAlertDialogBuilder(this)
             .setTitle("Política de Privacidade")
-            .setMessage("Em conformidade com a LGPD (RNF03), os seus dados pessoais (nome, e-mail institucional e matrícula) são utilizados exclusivamente para autenticação e gestão do seu acesso aos serviços da academia.")
+            .setMessage("Em conformidade com a LGPD (RNF03), os seus dados pessoais (nome, e-mail e matrícula) são utilizados exclusivamente para autenticação e gestão do seu acesso aos serviços da academia.")
             .setPositiveButton("Entendi", null)
             .show()
     }
@@ -111,11 +110,10 @@ class SignUpActivity : TelaBase() {
 
         tilName.error = if (name.isEmpty()) "Informe seu nome completo" else null
 
-        // RF04.1: Validar e-mail institucional (.edu.br ou unifor.br)
+        // RF04.1 / RNF08: qualquer e-mail válido (a conta criada aqui é sempre de aluno)
         tilEmail.error = when {
-            email.isEmpty() -> "Informe seu e-mail institucional"
-            !Patterns.EMAIL_ADDRESS.matcher(email).matches() -> "E-mail inválido"
-            !Validacoes.emailInstitucional(email) -> "Use seu e-mail institucional (.edu.br ou unifor.br)"
+            email.isEmpty() -> "Informe seu e-mail"
+            !Validacoes.emailValido(email) -> "E-mail inválido"
             else -> null
         }
 
@@ -177,7 +175,7 @@ class SignUpActivity : TelaBase() {
                     // A conta nova já fica logada (RNF15) e é sempre de aluno
                     abrirTelaInicial(
                         this@SignUpActivity,
-                        SessaoRepository.Perfil(name, email, matricula, admin = false)
+                        SessaoRepository.Perfil(name, email, matricula)
                     )
                 }
                 .addOnFailureListener { exception ->

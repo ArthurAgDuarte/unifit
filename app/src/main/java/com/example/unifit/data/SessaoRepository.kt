@@ -2,20 +2,28 @@ package com.example.unifit.data
 
 import android.util.Log
 import com.example.unifit.util.Constantes
+import com.example.unifit.util.Validacoes
 import com.google.firebase.FirebaseNetworkException
 
 // Login de verdade (Firebase Auth com e-mail e senha) e o perfil guardado em users/{uid}.
 // Fichas, progresso, notificações e preferências continuam no usuário de demonstração "ana".
 class SessaoRepository {
 
-    // Dados de quem entrou. "admin" vem do campo papel = "admin", que só é definido
+    // Dados de quem entrou. papelAdmin vem do campo papel = "admin", que só é definido
     // pelo console do Firebase (as regras não deixam o próprio usuário se dar esse papel)
     data class Perfil(
         val nome: String,
         val email: String,
         val matricula: String,
+        val papelAdmin: Boolean = false
+    ) {
+        // RNF08: o Painel Admin exige e-mail da Unifor; com outro e-mail a conta entra como aluno
         val admin: Boolean
-    )
+            get() = papelAdmin && Validacoes.emailUnifor(email)
+
+        val adminSemEmailUnifor: Boolean
+            get() = papelAdmin && !admin
+    }
 
     // Sessão de verdade = usuário com e-mail. A sessão anônima da Splash não conta (RNF15)
     fun temSessaoAtiva(): Boolean = FirebaseHelper.auth.currentUser?.isAnonymous == false
@@ -38,8 +46,7 @@ class SessaoRepository {
         val perfilDaConta = Perfil(
             nome = usuario.displayName.orEmpty(),
             email = usuario.email.orEmpty(),
-            matricula = "",
-            admin = false
+            matricula = ""
         )
 
         FirebaseHelper.db.collection(Constantes.COLECAO_USERS)
@@ -49,9 +56,10 @@ class SessaoRepository {
                 onSuccess(
                     Perfil(
                         nome = documento.getString("nome") ?: perfilDaConta.nome,
-                        email = documento.getString("email") ?: perfilDaConta.email,
+                        // Vale o e-mail da conta (Auth): o do documento pode ser editado pelo próprio usuário
+                        email = perfilDaConta.email.ifEmpty { documento.getString("email").orEmpty() },
                         matricula = documento.getString("matricula").orEmpty(),
-                        admin = documento.getString(Constantes.CAMPO_PAPEL) == Constantes.PAPEL_ADMIN
+                        papelAdmin = documento.getString(Constantes.CAMPO_PAPEL) == Constantes.PAPEL_ADMIN
                     )
                 )
             }
