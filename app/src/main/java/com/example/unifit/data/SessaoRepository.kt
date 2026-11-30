@@ -46,13 +46,10 @@ class SessaoRepository {
     // (nome e e-mail do Auth), para o login não depender do Firestore
     fun carregarPerfil(onSuccess: (Perfil) -> Unit) {
         val usuario = FirebaseHelper.auth.currentUser ?: return
-        // Admin cadastrado de fábrica (Constantes.EMAILS_ADMIN) não precisa do campo papel
-        val adminDeFabrica = usuario.email.orEmpty().lowercase() in Constantes.EMAILS_ADMIN
         val perfilDaConta = Perfil(
             nome = usuario.displayName.orEmpty(),
             email = usuario.email.orEmpty(),
-            matricula = "",
-            papelAdmin = adminDeFabrica
+            matricula = ""
         )
 
         FirebaseHelper.db.collection(Constantes.COLECAO_USERS)
@@ -74,8 +71,7 @@ class SessaoRepository {
                         matricula = documento.getString("matricula").orEmpty(),
                         telefone = documento.getString("telefone").orEmpty(),
                         curso = documento.getString("curso").orEmpty(),
-                        papelAdmin = adminDeFabrica ||
-                            documento.getString(Constantes.CAMPO_PAPEL) == Constantes.PAPEL_ADMIN
+                        papelAdmin = documento.getString(Constantes.CAMPO_PAPEL) == Constantes.PAPEL_ADMIN
                     )
                 )
             }

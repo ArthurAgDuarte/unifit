@@ -29,10 +29,6 @@ object Constantes {
     // Valor de users/{uid}.papel que abre o Painel Admin (RNF17). Definido só pelo console
     const val PAPEL_ADMIN = "admin"
 
-    // Administrador que já vem cadastrado no Firebase Auth. Como a conta existe, ninguém mais
-    // consegue criar outra com este e-mail. Outros admins: papel = "admin" pelo console
-    val EMAILS_ADMIN = listOf("admin@unifor.br")
-
     // Categorias de notificação
     const val CATEGORIA_AULA_CONFIRMADA = "aula_confirmada"
     const val CATEGORIA_AULA_CANCELADA = "aula_cancelada"
