@@ -82,6 +82,12 @@ class GymBotActivity : TelaBase() {
         scrollViewChat = findViewById(R.id.scrollViewChat)
         dynamicMessagesContainer = findViewById(R.id.dynamicMessagesContainer)
 
+        // Saudação com o primeiro nome de quem está logado (o nome fica só na tela, não vai para o Gemini)
+        val primeiroNome = nomeUsuario.trim().substringBefore(' ')
+        findViewById<TextView>(R.id.txtBotMsg1).text =
+            if (primeiroNome.isBlank()) getString(R.string.bot_msg_1_sem_nome)
+            else getString(R.string.bot_msg_1, primeiroNome)
+
         suggestionButtons = listOf(
             findViewById(R.id.btnSuggestion1),
             findViewById(R.id.btnSuggestion2),
@@ -233,7 +239,8 @@ class GymBotActivity : TelaBase() {
         }.start()
     }
 
-    // Dados reais do app para a IA não inventar treino, sala ou horário
+    // Dados reais do app para a IA não inventar treino, sala ou horário.
+    // Só a ficha do dia e a grade de aulas: nada de nome, e-mail, peso ou indicadores de saúde do aluno
     private fun dadosDoApp(): String {
         val ficha = fichaDeHoje
         val treino = when {

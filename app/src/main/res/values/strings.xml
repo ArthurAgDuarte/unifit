@@ -136,7 +136,9 @@
 
     <!-- ===== Vindo de: GymBot IA ===== -->
     <string name="header_title_gymbot">Gym Bot</string>
-    <string name="bot_msg_1">Olá, Ana! 👋 Sou o Gym Bot, seu assistente virtual. Como posso ajudar no seu treino hoje?</string>
+    <!-- %1$s = primeiro nome de quem está logado -->
+    <string name="bot_msg_1">Olá, %1$s! 👋 Sou o Gym Bot, seu assistente virtual. Como posso ajudar no seu treino hoje?</string>
+    <string name="bot_msg_1_sem_nome">Olá! 👋 Sou o Gym Bot, seu assistente virtual. Como posso ajudar no seu treino hoje?</string>
     <string name="gymbot_proxima_aula">Próxima aula com vagas:</string>
     <string name="btn_reserve_class">Reservar aula</string>
     <string name="suggestion_1">Qual meu treino de hoje?</string>

@@ -99,7 +99,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:lineSpacingExtra="3dp"
-                    android:text="@string/bot_msg_1"
+                    android:text="@string/bot_msg_1_sem_nome"
                     android:textColor="@color/text_primary_gymbot"
                     android:textSize="15sp"
                     app:layout_constraintTop_toTopOf="parent" />
