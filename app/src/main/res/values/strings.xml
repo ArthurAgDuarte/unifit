@@ -33,14 +33,11 @@
     <string name="meta_peso_titulo">-2 kg</string>
     <string name="meta_peso_sub">Meta parcial</string>
     <string name="secao_registrar_progresso">Registrar Novo Progresso</string>
-    <string name="email_aluno_label">E-mail do Aluno / Usuário</string>
-    <string name="email_aluno_hint">exemplo@email.com</string>
     <string name="novo_peso_label">Novo Peso (kg)</string>
     <string name="novo_peso_hint">ex: 63.5</string>
     <string name="btn_salvar_progresso">Salvar Progresso</string>
-    <string name="erro_email_vazio">Por favor, informe o e-mail.</string>
-    <string name="erro_email_invalido">Digite um e-mail válido.</string>
     <string name="erro_peso_vazio">Por favor, informe o peso.</string>
+    <string name="erro_peso_invalido">Digite um peso válido.</string>
     <string name="sucesso_salvar">Progresso salvo com sucesso!</string>
     <string name="toast_ver_todas">Exibindo todas as conquistas do aluno</string>
     <string name="toast_filtro_selecionado">Filtro selecionado: %s</string>

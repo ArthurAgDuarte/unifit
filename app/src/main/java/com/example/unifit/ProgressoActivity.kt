@@ -7,7 +7,6 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.os.Bundle
 import android.util.AttributeSet
-import android.util.Patterns
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.LinearLayout
@@ -114,8 +113,6 @@ class ProgressoActivity : TelaBase() {
     private lateinit var cardConquista2: LinearLayout
     private lateinit var cardConquista3: LinearLayout
 
-    private lateinit var tilEmail: TextInputLayout
-    private lateinit var etEmail: TextInputEditText
     private lateinit var tilPeso: TextInputLayout
     private lateinit var etPeso: TextInputEditText
     private lateinit var btnSalvarProgresso: MaterialButton
@@ -133,7 +130,11 @@ class ProgressoActivity : TelaBase() {
 
         initViews()
         setupListeners()
-        handleIntentExtra()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        mostrarPesoAtual() // o peso pode ter mudado nos Indicadores de Saúde
     }
 
     private fun initViews() {
@@ -152,8 +153,6 @@ class ProgressoActivity : TelaBase() {
         cardConquista2 = findViewById(R.id.cardConquista2)
         cardConquista3 = findViewById(R.id.cardConquista3)
 
-        tilEmail = findViewById(R.id.tilEmail)
-        etEmail = findViewById(R.id.etEmail)
         tilPeso = findViewById(R.id.tilPeso)
         etPeso = findViewById(R.id.etPeso)
         btnSalvarProgresso = findViewById(R.id.btnSalvarProgresso)
@@ -257,48 +256,31 @@ class ProgressoActivity : TelaBase() {
         Toast.makeText(this, getString(R.string.toast_filtro_selecionado, nomeFiltro), Toast.LENGTH_SHORT).show()
     }
 
-    private fun handleIntentExtra() {
-        val emailExtra = intent.getStringExtra("USER_EMAIL")
-            ?: intent.getStringExtra("email")
-            ?: intent.getStringExtra("EMAIL")
-
-        if (!emailExtra.isNullOrEmpty()) {
-            etEmail.setText(emailExtra)
-        }
+    // RF15: o peso desta tela é o mesmo do card Peso dos Indicadores de Saúde (listaIndicadores)
+    private fun mostrarPesoAtual() {
+        tvPesoValor.text = "${formatarNumero(indicadorDePeso().valor)} kg"
     }
 
+    // RF15: registra o peso de quem está logado (não pede e-mail)
     private fun validarESalvar() {
-        tilEmail.error = null
         tilPeso.error = null
-
-        val email = etEmail.text.toString().trim()
         val pesoRaw = etPeso.text.toString().trim()
+        val peso = pesoRaw.replace(',', '.').toDoubleOrNull()
 
-        var isValid = true
-
-        if (email.isEmpty()) {
-            tilEmail.error = getString(R.string.erro_email_vazio)
-            isValid = false
-        } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            tilEmail.error = getString(R.string.erro_email_invalido)
-            isValid = false
+        tilPeso.error = when {
+            pesoRaw.isEmpty() -> getString(R.string.erro_peso_vazio)
+            peso == null || peso <= 0 -> getString(R.string.erro_peso_invalido)
+            else -> null
         }
+        if (tilPeso.error != null || peso == null) return
 
-        if (pesoRaw.isEmpty()) {
-            tilPeso.error = getString(R.string.erro_peso_vazio)
-            isValid = false
-        }
+        indicadorDePeso().valor = peso
+        mostrarPesoAtual()
 
-        if (isValid) {
-            val pesoFormatado = pesoRaw.replace('.', ',')
-            val valorPesoTexto = "$pesoFormatado kg"
-            tvPesoValor.text = valorPesoTexto
+        weightGraphView.updatePoints(floatArrayOf(0.20f, 0.28f, 0.55f, 0.92f))
 
-            weightGraphView.updatePoints(floatArrayOf(0.20f, 0.28f, 0.55f, 0.92f))
-
-            Toast.makeText(this, getString(R.string.sucesso_salvar), Toast.LENGTH_SHORT).show()
-            etPeso.text?.clear()
-        }
+        Toast.makeText(this, getString(R.string.sucesso_salvar), Toast.LENGTH_SHORT).show()
+        etPeso.text?.clear()
     }
 
     private fun hideKeyboard() {
