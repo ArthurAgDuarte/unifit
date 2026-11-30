@@ -98,7 +98,6 @@ var emailUsuario = ""
 var telefoneUsuario = ""
 var matriculaUsuario = "" // não editável pelo aluno (RF19.1.3)
 var papelAdminUsuario = false // papel "admin" em users/{uid}, mesmo sem e-mail da Unifor (RNF08)
-var lembretesAtivos = true
 
 // Ao sair da conta: nada do usuário anterior fica na memória
 fun limparDadosDoUsuario() {

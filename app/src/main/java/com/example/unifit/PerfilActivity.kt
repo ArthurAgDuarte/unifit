@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.unifit.util.PreferenciasLocais
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -60,10 +61,11 @@ class PerfilActivity : TelaBase() {
 
         configurarMenuInferior(this, bottomNavigation, R.id.nav_perfil)
 
-        switchLembretes.isChecked = lembretesAtivos
+        // RF19.3: "Lembretes" é o lembrete de treino, salvo no aparelho como os outros switches
+        switchLembretes.isChecked = lembreteDeTreinoAtivo()
         switchLembretes.setOnCheckedChangeListener { _, ligado ->
-            if (ligado == lembretesAtivos) return@setOnCheckedChangeListener // só sincronizou no onResume
-            lembretesAtivos = ligado
+            if (ligado == lembreteDeTreinoAtivo()) return@setOnCheckedChangeListener // só sincronizou no onResume
+            PreferenciasLocais.salvarNotificacao(this, PreferenciasLocais.NOTIF_LEMBRETE_TREINO, ligado)
             val mensagem = if (ligado) "Lembretes ativados" else "Lembretes desativados"
             Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show()
         }
@@ -104,8 +106,11 @@ class PerfilActivity : TelaBase() {
         // Atualiza ao voltar do Editar dados ou de um treino concluído
         mostrarPerfil()
         // O "Lembrete de treino" também pode ter mudado em Configurar Notificações
-        switchLembretes.isChecked = lembretesAtivos
+        switchLembretes.isChecked = lembreteDeTreinoAtivo()
     }
+
+    private fun lembreteDeTreinoAtivo() =
+        PreferenciasLocais.notificacaoAtiva(this, PreferenciasLocais.NOTIF_LEMBRETE_TREINO)
 
     fun mostrarPerfil() {
         txtNomeUsuario.text = nomeUsuario

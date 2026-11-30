@@ -15,7 +15,7 @@ import com.google.android.material.materialswitch.MaterialSwitch
 
 // Tela "Configurar Notificações" (RF19.3 do PDF), aberta pelo item "Notificações" do Perfil.
 // Carrega as escolhas ao abrir e grava ao tocar em Salvar: os switches e o horário ficam no
-// aparelho (PreferenciasLocais); o "Lembrete de treino" é o mesmo switch do Perfil (lembretesAtivos).
+// aparelho (PreferenciasLocais); o "Lembrete de treino" é o mesmo switch do Perfil.
 class ConfigurarNotificacoesActivity : TelaBase() {
 
     lateinit var btnVoltar: View
@@ -67,7 +67,7 @@ class ConfigurarNotificacoesActivity : TelaBase() {
     }
 
     fun carregarConfiguracoes() {
-        switchLembreteTreino.isChecked = lembretesAtivos
+        switchLembreteTreino.isChecked = PreferenciasLocais.notificacaoAtiva(this, PreferenciasLocais.NOTIF_LEMBRETE_TREINO)
         switchLembreteAula.isChecked = PreferenciasLocais.notificacaoAtiva(this, PreferenciasLocais.NOTIF_LEMBRETE_AULA)
         switchLembreteHidratacao.isChecked = PreferenciasLocais.notificacaoAtiva(this, PreferenciasLocais.NOTIF_HIDRATACAO)
         switchAvisoConquistas.isChecked = PreferenciasLocais.notificacaoAtiva(this, PreferenciasLocais.NOTIF_CONQUISTAS)
@@ -80,7 +80,7 @@ class ConfigurarNotificacoesActivity : TelaBase() {
     }
 
     fun salvarConfiguracoes() {
-        lembretesAtivos = switchLembreteTreino.isChecked
+        PreferenciasLocais.salvarNotificacao(this, PreferenciasLocais.NOTIF_LEMBRETE_TREINO, switchLembreteTreino.isChecked)
         PreferenciasLocais.salvarNotificacao(this, PreferenciasLocais.NOTIF_LEMBRETE_AULA, switchLembreteAula.isChecked)
         PreferenciasLocais.salvarNotificacao(this, PreferenciasLocais.NOTIF_HIDRATACAO, switchLembreteHidratacao.isChecked)
         PreferenciasLocais.salvarNotificacao(this, PreferenciasLocais.NOTIF_CONQUISTAS, switchAvisoConquistas.isChecked)

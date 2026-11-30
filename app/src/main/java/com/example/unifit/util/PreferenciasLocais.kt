@@ -33,7 +33,9 @@ object PreferenciasLocais {
         )
     }
 
-    // Tipos de notificação da tela Configurar Notificações (RF19.3); todos ligados por padrão
+    // Tipos de notificação da tela Configurar Notificações (RF19.3); todos ligados por padrão.
+    // O lembrete de treino também é o switch "Lembretes" do Perfil.
+    const val NOTIF_LEMBRETE_TREINO = "notif_lembrete_treino"
     const val NOTIF_LEMBRETE_AULA = "notif_lembrete_aula"
     const val NOTIF_HIDRATACAO = "notif_hidratacao"
     const val NOTIF_CONQUISTAS = "notif_conquistas"
