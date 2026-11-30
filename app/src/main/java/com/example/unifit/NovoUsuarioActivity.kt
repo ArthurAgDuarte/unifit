@@ -1,7 +1,6 @@
 package com.example.unifit
 
 import android.os.Bundle
-import android.util.Patterns
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -112,6 +111,9 @@ class NovoUsuarioActivity : TelaBase() {
 
     fun selecionarPapel(isProfessor: Boolean) {
         eProfessor = isProfessor
+        // O exemplo do campo segue a regra do papel (RNF08)
+        etEmail.hint = if (isProfessor) "nome@unifor.br" else "nome@exemplo.com"
+        tilEmail.error = null
         if (isProfessor) {
             btnPapelProfessor.setBackgroundResource(R.drawable.bg_papel_selecionado)
             btnPapelProfessor.setTextColor(getColor(R.color.white))
@@ -133,11 +135,11 @@ class NovoUsuarioActivity : TelaBase() {
         val matricula = etMatricula.text.toString().trim()
 
         tilNome.error = if (nome.isEmpty()) "Informe o nome completo" else null
-        // RNF08: só e-mails institucionais
+        // RNF08: professor precisa de e-mail da Unifor; aluno pode usar qualquer e-mail válido
         tilEmail.error = when {
-            email.isEmpty() -> "Informe o e-mail institucional"
-            !Patterns.EMAIL_ADDRESS.matcher(email).matches() -> "E-mail inválido"
-            !Validacoes.emailInstitucional(email) -> "Use o e-mail institucional (.edu.br ou unifor.br)"
+            email.isEmpty() -> "Informe o e-mail"
+            !Validacoes.emailValido(email) -> "E-mail inválido"
+            eProfessor && !Validacoes.emailUnifor(email) -> "Professores precisam de e-mail da Unifor (unifor.br)"
             else -> null
         }
         tilMatricula.error = if (matricula.isEmpty()) "Informe a matrícula ou função" else null

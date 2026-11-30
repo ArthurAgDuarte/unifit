@@ -8,6 +8,7 @@ import android.text.TextWatcher
 import android.util.Patterns
 import android.view.Gravity
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -17,6 +18,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.unifit.data.FichaRepository
+import com.example.unifit.model.Ficha
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
@@ -24,17 +27,25 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.time.LocalDate
+import java.time.LocalTime
 
+// Gym Bot (RF18): respostas do Gemini (com GEMINI_API_KEY) ou prontas, por palavra-chave.
+// Perguntas sobre aulas ou reservas ganham um card da próxima aula com vagas (RF18.3).
 class GymBotActivity : TelaBase() {
 
     private lateinit var inputLayoutMsg: TextInputLayout
     private lateinit var edtMsg: TextInputEditText
     private lateinit var btnSend: MaterialButton
-    private lateinit var btnReserveClass: MaterialButton
     private lateinit var scrollViewChat: ScrollView
     private lateinit var dynamicMessagesContainer: LinearLayout
 
     private lateinit var suggestionButtons: List<MaterialButton>
+
+    // Ficha de hoje (a mesma de Meus Treinos), usada na resposta sobre o treino
+    private val fichaRepository = FichaRepository()
+    private var fichaDeHoje: Ficha? = null
+    private var fichaCarregada = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,13 +61,24 @@ class GymBotActivity : TelaBase() {
         initViews()
         handleIntentExtra()
         setupListeners()
+        carregarFichaDeHoje()
+    }
+
+    private fun carregarFichaDeHoje() {
+        fichaRepository.buscarFichasDoDia(
+            LocalDate.now().dayOfWeek.value, // 1 = segunda ... 7 = domingo
+            onSuccess = { fichas ->
+                fichaDeHoje = fichas.firstOrNull()
+                fichaCarregada = true
+            },
+            onError = { erro -> Log.e(TAG_GYMBOT, "Erro ao ler a ficha de hoje", erro) }
+        )
     }
 
     private fun initViews() {
         inputLayoutMsg = findViewById(R.id.inputLayoutMsg)
         edtMsg = findViewById(R.id.edtMsg)
         btnSend = findViewById(R.id.btnSend)
-        btnReserveClass = findViewById(R.id.btnReserveClass)
         scrollViewChat = findViewById(R.id.scrollViewChat)
         dynamicMessagesContainer = findViewById(R.id.dynamicMessagesContainer)
 
@@ -95,11 +117,6 @@ class GymBotActivity : TelaBase() {
             abrirTela(this, NotificacoesActivity::class.java) // RF06.4
         }
 
-        // Card da aula de Spinning -> Aulas (RF18.3)
-        findViewById<android.view.View>(R.id.cardClassItem).setOnClickListener { abrirAulaDeSpinning() }
-
-        btnReserveClass.setOnClickListener { abrirAulaDeSpinning() } // RF18.3
-
         suggestionButtons.forEach { button ->
             button.setOnClickListener {
                 val questionText = button.text.toString()
@@ -117,12 +134,56 @@ class GymBotActivity : TelaBase() {
         })
     }
 
-    // Abre o Detalhe da Aula de Spinning de hoje (onde a reserva é confirmada)
-    private fun abrirAulaDeSpinning() {
-        val indice = listaAulas.indexOfFirst { it.categoria == "Spinning" && it.diaOffset == 0 }.coerceAtLeast(0)
+    // Abre o Detalhe da Aula, onde a reserva é confirmada (RF18.3)
+    private fun abrirAula(indice: Int) {
         val intent = android.content.Intent(this, DetalheAulaActivity::class.java)
         intent.putExtra("indiceAula", indice)
         startActivity(intent)
+    }
+
+    // A aula ainda vai acontecer: dias seguintes ou hoje a partir de agora ("HH:mm" compara como texto)
+    private fun aindaVaiAcontecer(aula: Aula): Boolean {
+        val agora = LocalTime.now()
+        return aula.diaOffset > 0 || aula.horario >= "%02d:%02d".format(agora.hour, agora.minute)
+    }
+
+    // Pergunta sobre aulas ou reservas: cita "aula", "reserva" ou o nome de uma modalidade
+    private fun falaDeAulas(mensagem: String): Boolean {
+        val texto = semAcento(mensagem)
+        return texto.contains("aula") || texto.contains("reserv") ||
+            categoriasAulas.drop(1).any { texto.contains(semAcento(it)) }
+    }
+
+    // Posição em listaAulas da próxima aula com vagas (e ainda não reservada);
+    // se a pergunta cita uma modalidade, só dela. -1 = nenhuma
+    private fun proximaAulaComVagas(mensagem: String): Int {
+        val texto = semAcento(mensagem)
+        val categoria = categoriasAulas.drop(1).firstOrNull { texto.contains(semAcento(it)) }
+        return listaAulas.withIndex()
+            .filter { (_, aula) ->
+                !aula.lotada() && !aula.reservada && aindaVaiAcontecer(aula) &&
+                    (categoria == null || aula.categoria == categoria)
+            }
+            .minWithOrNull(compareBy({ it.value.diaOffset }, { it.value.horario }))
+            ?.index ?: -1
+    }
+
+    // RF18.3: card da aula com o botão "Reservar aula", logo abaixo da resposta do bot
+    private fun adicionarCardDeAula(mensagem: String) {
+        if (!falaDeAulas(mensagem)) return
+        val indice = proximaAulaComVagas(mensagem)
+        if (indice < 0) return
+        val aula = listaAulas[indice]
+
+        val card = layoutInflater.inflate(R.layout.item_aula_gymbot, dynamicMessagesContainer, false)
+        card.findViewById<ImageView>(R.id.imgAulaBot).setImageResource(aula.icone)
+        card.findViewById<TextView>(R.id.txtAulaBotNome).text = aula.nome
+        val vagas = if (aula.vagasRestantes() == 1) "1 vaga" else "${aula.vagasRestantes()} vagas"
+        card.findViewById<TextView>(R.id.txtAulaBotInfo).text =
+            "${nomeDoDia(aula.diaOffset)}, ${aula.horario} • ${aula.local} • $vagas"
+        card.findViewById<android.view.View>(R.id.cardAulaBot).setOnClickListener { abrirAula(indice) }
+        card.findViewById<android.view.View>(R.id.btnReservarAulaBot).setOnClickListener { abrirAula(indice) }
+        dynamicMessagesContainer.addView(card)
     }
 
     private fun validateInput(input: String): Boolean {
@@ -150,30 +211,53 @@ class GymBotActivity : TelaBase() {
         if (apiKey.isEmpty()) {
             // Sem chave do Gemini: respostas prontas por palavra-chave
             addBotBubble(getBotResponse(userMessageText))
+            adicionarCardDeAula(userMessageText)
             scrollToBottom()
             return
         }
 
-        // RF18.4: pergunta à IA (Gemini) numa thread; o balão mostra "Pensando..." enquanto isso
+        // RF18.4: pergunta à IA (Gemini) numa thread; o balão mostra "Pensando..." enquanto isso.
+        // Os dados do app são montados aqui (thread principal) e vão junto com a pergunta.
         val botTextView = addBotBubble("Pensando... 🤖")
         scrollToBottom()
+        val contexto = dadosDoApp()
         Thread {
-            val resposta = perguntarAoGemini(apiKey, userMessageText)
+            val resposta = perguntarAoGemini(apiKey, userMessageText, contexto)
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 // Sem internet ou erro da API: cai na resposta pronta
                 botTextView.text = resposta ?: getBotResponse(userMessageText)
+                adicionarCardDeAula(userMessageText)
                 scrollToBottom()
             }
         }.start()
     }
 
+    // Dados reais do app para a IA não inventar treino, sala ou horário
+    private fun dadosDoApp(): String {
+        val ficha = fichaDeHoje
+        val treino = when {
+            ficha != null -> "${ficha.nome} (${ficha.exercicios.size} exercícios, cerca de ${ficha.duracaoMin} min)"
+            fichaCarregada -> "nenhuma ficha hoje (dia de descanso)"
+            else -> "não carregado (diga para ver na aba Treinos)"
+        }
+        val aulas = listaAulas.filter { aindaVaiAcontecer(it) }.joinToString("; ") { aula ->
+            val vagas = if (aula.lotada()) "lotada" else "${aula.vagasRestantes()} vagas"
+            "${aula.nome}: ${nomeDoDia(aula.diaOffset)} às ${aula.horario}, ${aula.local}, ${aula.professor}, $vagas"
+        }
+        return "Dados do app (use só estes, não invente horários nem salas): treino de hoje do aluno: $treino. " +
+            "Próximas aulas coletivas: $aulas. As reservas são feitas na aba Aulas. " +
+            "Planos e pagamentos só na recepção da academia. O app não tem chat com professores: " +
+            "para falar com um personal, o aluno deve procurar um instrutor na academia."
+    }
+
     // Chamada à API do Gemini (do export "GymBot IA"); devolve null se não houver resposta
-    private fun perguntarAoGemini(apiKey: String, pergunta: String): String? {
+    private fun perguntarAoGemini(apiKey: String, pergunta: String, dadosDoApp: String): String? {
         val instrucoes = "Você é o GymBot, assistente virtual do app UniFit, a academia da universidade. " +
             "Responda em português do Brasil, de forma curta e amigável, exclusivamente sobre treinos, " +
             "exercícios físicos, musculação, postura, hábitos de academia, aulas coletivas e uso do app. " +
-            "Se perguntarem sobre outro tema, recuse educadamente informando que o foco é academia e fitness."
+            "Se perguntarem sobre outro tema, recuse educadamente informando que o foco é academia e fitness. " +
+            dadosDoApp
         val corpo = JSONObject().apply {
             put("systemInstruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", instrucoes))))
             put("contents", JSONArray().put(JSONObject().put("parts", JSONArray().put(JSONObject().put("text", pergunta)))))
@@ -219,13 +303,30 @@ class GymBotActivity : TelaBase() {
     private fun getBotResponse(message: String): String {
         val lowerMsg = message.lowercase()
         return when {
-            lowerMsg.contains("treino") -> getString(R.string.response_treino)
+            lowerMsg.contains("treino") -> respostaTreino()
             lowerMsg.contains("reservar") || lowerMsg.contains("aula") -> getString(R.string.response_reservar)
-            lowerMsg.contains("spinning") || lowerMsg.contains("horário") || lowerMsg.contains("horario") -> getString(R.string.response_spinning)
+            lowerMsg.contains("spinning") || lowerMsg.contains("horário") || lowerMsg.contains("horario") -> respostaSpinning()
             lowerMsg.contains("plano") -> getString(R.string.response_plano)
             lowerMsg.contains("personal") -> getString(R.string.response_personal)
             else -> getString(R.string.response_default)
         }
+    }
+
+    // O treino de hoje é a ficha do dia (FichaRepository), não um texto fixo
+    private fun respostaTreino(): String {
+        if (!fichaCarregada) return getString(R.string.response_treino_indisponivel)
+        val ficha = fichaDeHoje ?: return getString(R.string.response_treino_descanso)
+        return getString(R.string.response_treino, ficha.nome, ficha.exercicios.size, ficha.duracaoMin)
+    }
+
+    // Dias, horários e sala do Spinning vêm da grade de aulas (listaAulas)
+    private fun respostaSpinning(): String {
+        val aulas = listaAulas
+            .filter { it.categoria == "Spinning" && aindaVaiAcontecer(it) }
+            .sortedWith(compareBy({ it.diaOffset }, { it.horario }))
+        if (aulas.isEmpty()) return getString(R.string.response_spinning_vazio)
+        val linhas = aulas.joinToString("\n") { "• ${nomeDoDia(it.diaOffset)}, ${it.horario} • ${it.local}" }
+        return getString(R.string.response_spinning, linhas)
     }
 
     private fun addUserBubble(message: String) {

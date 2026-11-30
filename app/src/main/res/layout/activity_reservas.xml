@@ -36,14 +36,15 @@
             android:textSize="23sp"
             android:textStyle="bold" />
 
-        <TextView
+        <!-- Sino: ícone de 30dp numa área de toque de 48dp (RNF05.1) -->
+        <ImageView
             android:id="@+id/btnNotificacoes"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:gravity="center"
-            android:background="@drawable/ic_notification"
-            android:textColor="#292929"
-            android:textSize="20sp" />
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Notificações"
+            android:padding="9dp"
+            android:src="@drawable/ic_notification" />
 
     </LinearLayout>
 

@@ -11,14 +11,14 @@
     <!-- Botão voltar -->
     <ImageView
         android:id="@+id/btnVoltar"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_marginStart="20dp"
         android:layout_marginTop="12dp"
         android:background="@drawable/bg_circulo_cinza"
         android:contentDescription="Voltar"
         android:foreground="?attr/selectableItemBackgroundBorderless"
-        android:padding="10dp"
+        android:padding="14dp"
         app:srcCompat="@drawable/ic_seta_voltar"
         app:tint="@color/texto_principal"
         app:layout_constraintTop_toTopOf="parent"
@@ -88,12 +88,12 @@
 
                 <ImageView
                     android:id="@+id/btnCamera"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_gravity="bottom|end"
-                    android:background="@drawable/bg_badge_camera"
+                    android:background="@drawable/bg_badge_camera_toque"
                     android:contentDescription="Alterar foto"
-                    android:padding="7dp"
+                    android:padding="15dp"
                     app:srcCompat="@drawable/ic_camera"
                     app:tint="@color/white" />
 
@@ -144,7 +144,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="E-mail institucional" />
+                android:text="E-mail" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilEmail"
@@ -159,7 +159,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/field_height"
                     android:inputType="textEmailAddress"
-                    android:text="ana.souza@universidade.edu.br"
+                    android:text="nome@exemplo.com"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp" />
             </com.google.android.material.textfield.TextInputLayout>

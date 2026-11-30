@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bolinha da câmera com 32dp de desenho dentro de uma área de toque de 48dp (RNF05.1) -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/bg_badge_camera"
+    android:inset="8dp" />

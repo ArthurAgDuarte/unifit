@@ -17,21 +17,21 @@ val listaUsuarios = mutableListOf(
     Usuario("Ana Beatriz Souza", "Mat. 2023104587 • Aluna", false, true,
         "2023104587", "ana.souza@universidade.edu.br", "(85) 98765-4321"),
     Usuario("Carlos Mendes", "Professor • Spinning", true, true,
-        "Instrutor", "carlos.mendes@universidade.edu.br"),
+        "Instrutor", "carlos.mendes@unifor.br"),
     Usuario("Júlia Ramos", "Mat. 2022208811 • Aluna", false, false,
         "2022208811", "julia.ramos@universidade.edu.br"),
     Usuario("Pedro Henrique Lima", "Mat. 2024100342 • Aluno", false, true,
         "2024100342", "pedro.lima@universidade.edu.br"),
     Usuario("Marina Costa", "Professora • Yoga", true, true,
-        "Instrutora", "marina.costa@universidade.edu.br"),
+        "Instrutora", "marina.costa@unifor.br"),
     Usuario("Rafael Tavares", "Mat. 2021307765 • Aluno", false, false,
         "2021307765", "rafael.tavares@universidade.edu.br"),
     Usuario("Rafael Oliveira", "Professor • Funcional", true, true,
-        "Instrutor", "rafael.oliveira@universidade.edu.br"),
+        "Instrutor", "rafael.oliveira@unifor.br"),
     Usuario("Júlia Andrade", "Professora • Pilates", true, true,
-        "Instrutora", "julia.andrade@universidade.edu.br"),
+        "Instrutora", "julia.andrade@unifor.br"),
     Usuario("Lia Ferreira", "Professora • Zumba", true, true,
-        "Instrutora", "lia.ferreira@universidade.edu.br")
+        "Instrutora", "lia.ferreira@unifor.br")
 )
 
 // Um exercício do catálogo da academia (RF24)

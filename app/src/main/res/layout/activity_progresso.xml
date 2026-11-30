@@ -18,11 +18,11 @@
         <!-- Seta de retorno -->
         <ImageView
             android:id="@+id/btnVoltar"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="@drawable/bg_circulo_cinza"
             android:contentDescription="Voltar"
-            android:padding="9dp"
+            android:padding="15dp"
             app:srcCompat="@drawable/ic_seta_voltar"
             app:tint="@color/texto_principal"
             app:layout_constraintStart_toStartOf="parent"
@@ -34,7 +34,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
-            android:accessibilityHeading="true"
             android:text="@string/progresso_titulo"
             android:textColor="@color/text_primary"
             android:textSize="20sp"
@@ -615,30 +614,10 @@
             app:layout_constraintTop_toBottomOf="@id/tvTituloRegistrar">
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilEmail"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/email_aluno_label"
-                app:errorEnabled="true"
-                app:placeholderText="@string/email_aluno_hint">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etEmail"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:autofillHints="emailAddress"
-                    android:importantForAutofill="yes"
-                    android:inputType="textEmailAddress"
-                    android:maxLines="1" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilPeso"
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
                 android:hint="@string/novo_peso_label"
                 app:errorEnabled="true"
                 app:placeholderText="@string/novo_peso_hint">

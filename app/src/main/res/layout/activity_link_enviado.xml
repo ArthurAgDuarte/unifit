@@ -12,15 +12,15 @@
     <!-- Botão voltar (volta para Recuperar Senha, para corrigir o e-mail) -->
     <ImageView
         android:id="@+id/btnVoltar"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_marginStart="20dp"
         android:layout_marginTop="12dp"
         android:background="@drawable/bg_circulo_cinza"
         android:backgroundTint="?attr/corSuperficie"
         android:contentDescription="Voltar"
         android:foreground="?attr/selectableItemBackgroundBorderless"
-        android:padding="10dp"
+        android:padding="14dp"
         app:srcCompat="@drawable/ic_seta_voltar"
         app:tint="?attr/corTextoPrincipal"
         app:layout_constraintTop_toTopOf="parent"
@@ -110,10 +110,10 @@
                 app:tint="?attr/corDestaque" />
 
             <TextView
+                android:id="@+id/txtTituloVerifique"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:accessibilityHeading="true"
                 android:text="Verifique seu e-mail"
                 android:textColor="?attr/corTextoPrincipal"
                 android:textSize="22sp"
@@ -137,7 +137,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:lineSpacingExtra="4dp"
-                android:text="1. Abra o e-mail do UniFit.\n2. Toque no link para criar a nova senha.\n3. Volte ao app e entre com a senha nova."
+                android:text="1. Abra o e-mail do UniFit.\n2. Toque no link: o UniFit abre para você criar a nova senha.\n3. Entre com a senha nova."
                 android:textColor="?attr/corTextoPrincipal"
                 android:textSize="14sp" />
 

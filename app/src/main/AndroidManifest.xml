@@ -117,9 +117,25 @@
         <activity
             android:name=".LinkEnviadoActivity"
             android:exported="false" />
+        <!-- RF05.3: os links de e-mail do Firebase (redefinir senha, confirmar e-mail) abrem aqui.
+             A URL de ação do console aponta para https://unifit-a6be7.web.app/redefinir e o
+             public/.well-known/assetlinks.json (Firebase Hosting) verifica o App Link.
+             exported = true porque o link vem de fora do app (e-mail, navegador). -->
         <activity
             android:name=".NovaSenhaActivity"
-            android:exported="false" />
+            android:exported="true">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="unifit-a6be7.web.app"
+                    android:pathPrefix="/redefinir"
+                    android:scheme="https" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".SenhaAlteradaActivity"
             android:exported="false" />

@@ -17,12 +17,12 @@
         <!-- Cabeçalho (tela da colega): seta de retorno (RF05), título e logo da academia/Unifor -->
         <ImageButton
             android:id="@+id/btnBack"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="@drawable/bg_circulo_cinza"
             android:src="@drawable/ic_seta_voltar"
             android:contentDescription="@string/recsenha_voltar_desc"
-            android:padding="10dp"
+            android:padding="14dp"
             app:tint="#212529"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent" />

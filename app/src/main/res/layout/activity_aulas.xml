@@ -39,12 +39,12 @@
     <!-- Sino: abre Notificações -->
     <ImageView
         android:id="@+id/btnNotificacoes"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_marginEnd="12dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="Notificações"
-        android:padding="8dp"
+        android:padding="12dp"
         app:srcCompat="@drawable/ic_notificacao"
         app:tint="@color/texto_principal"
         app:layout_constraintTop_toTopOf="@id/imgLogoTopo"
@@ -224,7 +224,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -239,7 +238,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_icone_notificacao"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:padding="16dp"
                         app:srcCompat="@drawable/ic_atividade"
@@ -300,7 +298,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -315,7 +312,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_icone_notificacao"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:padding="16dp"
                         app:srcCompat="@drawable/ic_brilho"
@@ -376,7 +372,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -391,7 +386,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_icone_vermelho"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:padding="16dp"
                         app:srcCompat="@drawable/ic_haltere"
@@ -452,7 +446,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -467,7 +460,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_icone_notificacao"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:padding="16dp"
                         app:srcCompat="@drawable/ic_pessoa_em_pe"
@@ -557,7 +549,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -572,7 +563,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_icone_notificacao"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:padding="16dp"
                         app:srcCompat="@drawable/ic_atividade"

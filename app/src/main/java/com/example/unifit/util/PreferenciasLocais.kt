@@ -12,7 +12,6 @@ object PreferenciasLocais {
 
     private const val ARQUIVO = "unifit"
     private const val CHAVE_ONBOARDING_VISTO = "onboarding_visto"
-    private const val CHAVE_VLIBRAS = "vlibras"
     private const val CHAVE_FONTE_MAIOR = "fonte_maior"
     private const val CHAVE_ALTO_CONTRASTE = "alto_contraste"
 
@@ -30,12 +29,13 @@ object PreferenciasLocais {
         val p = prefs(context)
         return Preferencias(
             fonteMaior = p.getBoolean(CHAVE_FONTE_MAIOR, false),
-            altoContraste = p.getBoolean(CHAVE_ALTO_CONTRASTE, false),
-            vlibras = p.getBoolean(CHAVE_VLIBRAS, false)
+            altoContraste = p.getBoolean(CHAVE_ALTO_CONTRASTE, false)
         )
     }
 
-    // Tipos de notificação da tela Configurar Notificações (RF19.3); todos ligados por padrão
+    // Tipos de notificação da tela Configurar Notificações (RF19.3); todos ligados por padrão.
+    // O lembrete de treino também é o switch "Lembretes" do Perfil.
+    const val NOTIF_LEMBRETE_TREINO = "notif_lembrete_treino"
     const val NOTIF_LEMBRETE_AULA = "notif_lembrete_aula"
     const val NOTIF_HIDRATACAO = "notif_hidratacao"
     const val NOTIF_CONQUISTAS = "notif_conquistas"
@@ -68,7 +68,6 @@ object PreferenciasLocais {
         prefs(context).edit {
             putBoolean(CHAVE_FONTE_MAIOR, preferencias.fonteMaior)
             putBoolean(CHAVE_ALTO_CONTRASTE, preferencias.altoContraste)
-            putBoolean(CHAVE_VLIBRAS, preferencias.vlibras)
         }
     }
 }

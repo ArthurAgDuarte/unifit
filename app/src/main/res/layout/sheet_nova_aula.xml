@@ -36,11 +36,11 @@
         <!-- X: fecha sem salvar (RF23.6) -->
         <ImageView
             android:id="@+id/btnFecharSheet"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Fechar"
-            android:padding="6dp"
+            android:padding="12dp"
             app:srcCompat="@drawable/ic_fechar"
             app:tint="@color/texto_secundario" />
 

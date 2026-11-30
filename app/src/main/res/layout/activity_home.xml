@@ -38,11 +38,11 @@
         <!-- Sino: abre Notificações -->
         <ImageView
             android:id="@+id/btnNotificacoes"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Notificações"
-            android:padding="8dp"
+            android:padding="12dp"
             app:srcCompat="@drawable/ic_notificacao"
             app:tint="#171717" />
     </LinearLayout>

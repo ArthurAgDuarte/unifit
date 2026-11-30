@@ -27,6 +27,11 @@ class FichaAdapter(
         private val aoTocar: (Ficha) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
 
+        init {
+            // Cantos arredondados da foto: android:clipToOutline no XML só vale a partir da API 31
+            binding.imgFicha.clipToOutline = true
+        }
+
         fun bind(item: FichaItem) {
             val ficha = item.ficha
             val recursos = binding.root.resources

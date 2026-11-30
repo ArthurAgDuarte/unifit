@@ -17,7 +17,6 @@
         android:layout_width="56dp"
         android:layout_height="56dp"
         android:background="@drawable/bg_icone_notificacao"
-        android:clipToOutline="true"
         android:contentDescription="Ícone"
         android:padding="16dp"
         app:srcCompat="@drawable/ic_atividade"

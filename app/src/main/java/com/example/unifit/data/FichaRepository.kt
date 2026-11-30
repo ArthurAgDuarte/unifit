@@ -26,6 +26,18 @@ class FichaRepository {
             .addOnFailureListener { erro -> onError(erro) }
     }
 
+    // Todas as fichas do aluno de demonstração (contador "Fichas" do Perfil, RF19)
+    fun buscarFichasDoAluno(
+        onSuccess: (List<Ficha>) -> Unit,
+        onError: (Exception) -> Unit
+    ) {
+        fichas
+            .whereEqualTo(Constantes.CAMPO_ALUNO_ID, Constantes.USUARIO_DEMO_ID)
+            .get()
+            .addOnSuccessListener { resultado -> onSuccess(resultado.toObjects(Ficha::class.java)) }
+            .addOnFailureListener { erro -> onError(erro) }
+    }
+
     // Uma ficha pelo id, com os exercícios já ordenados por "ordem". Devolve null se não existir.
     fun buscarFicha(
         fichaId: String,

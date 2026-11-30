@@ -12,7 +12,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
-import java.text.Normalizer
 
 // Tela "Mapa da Academia" (RF11), com o layout do export "Mapa acad att": planta com os locais
 // numerados e a legenda logo abaixo. Busca pelo teclado ou pelo ícone de filtro (RF11.3);
@@ -84,7 +83,8 @@ class MapaAcademiaActivity : TelaBase() {
         }
     }
 
-    // Procura pelo número do local ou por parte do nome/subtítulo (sem diferenciar acentos)
+    // Procura pelo número do local, por parte do nome/subtítulo ou pelo nome de um aparelho
+    // (sem diferenciar acentos)
     private fun buscar() {
         val termo = semAcento(etSearch.text?.toString()?.trim().orEmpty())
         if (termo.isEmpty()) {
@@ -92,20 +92,30 @@ class MapaAcademiaActivity : TelaBase() {
             return
         }
 
-        val indice = termo.toIntOrNull()?.let { it - 1 }?.takeIf { it in locais.indices }
+        var indice = termo.toIntOrNull()?.let { it - 1 }?.takeIf { it in locais.indices }
             ?: locais.indexOfFirst { (_, textos) ->
                 textos.any { semAcento(getString(it)).contains(termo) }
             }
 
+        // RF11.3: "leg press", "supino"... acham o aparelho (listaAparelhos) e levam à área dele
+        val aparelho = if (indice == -1) listaAparelhos.firstOrNull { semAcento(it.nome).contains(termo) } else null
+        if (aparelho != null) indice = localDaArea(aparelho.area)
+
+        // Área digitada pelo admin que não é um dos locais do mapa
+        if (aparelho != null && indice == -1) {
+            tilSearch.error = "${aparelho.nome} fica em: ${aparelho.area}"
+            return
+        }
         if (indice == -1) {
-            tilSearch.error = "Nenhum local encontrado"
+            tilSearch.error = "Nenhum local ou aparelho encontrado"
             return
         }
         tilSearch.error = null
 
         val (idItem, textos) = locais[indice]
         val item = findViewById<View>(idItem)
-        val nome = getString(textos[0])
+        val local = getString(textos[0])
+        val nome = if (aparelho != null) "${aparelho.nome} ($local)" else local
         // Rola até o local na legenda e destaca o item por um instante
         scrollContent.post {
             scrollContent.smoothScrollTo(0, findViewById<View>(R.id.cardLegendaList).top + item.top)
@@ -115,6 +125,13 @@ class MapaAcademiaActivity : TelaBase() {
         Toast.makeText(this, getString(R.string.toast_location_selected, nome), Toast.LENGTH_SHORT).show()
     }
 
-    private fun semAcento(texto: String): String =
-        Normalizer.normalize(texto, Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").lowercase()
+    // Local da legenda de uma área de aparelho: "Área de Musculação" contém o nome "Musculação";
+    // "Sala de Ciclismo" aparece no subtítulo do Spinning. -1 = nenhum
+    private fun localDaArea(area: String): Int {
+        val areaSemAcento = semAcento(area)
+        return locais.indexOfFirst { (_, textos) ->
+            areaSemAcento.contains(semAcento(getString(textos[0]))) ||
+                semAcento(getString(textos[1])).contains(areaSemAcento)
+        }
+    }
 }

@@ -11,14 +11,14 @@
     <!-- Botão voltar -->
     <ImageView
         android:id="@+id/btnVoltar"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_marginStart="20dp"
         android:layout_marginTop="12dp"
         android:background="@drawable/bg_circulo_cinza"
         android:contentDescription="Voltar"
         android:foreground="?attr/selectableItemBackgroundBorderless"
-        android:padding="10dp"
+        android:padding="14dp"
         app:srcCompat="@drawable/ic_seta_voltar"
         app:tint="@color/texto_principal"
         app:layout_constraintTop_toTopOf="parent"
@@ -99,13 +99,13 @@
                     android:textSize="15sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- E-mail institucional -->
+            <!-- E-mail (professor: da Unifor; aluno: qualquer um) -->
             <TextView
                 style="@style/TextAppearance.App.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="E-mail institucional"
+                android:text="E-mail"
                 android:textColor="@color/texto_principal"
                 android:textStyle="bold" />
 
@@ -123,7 +123,7 @@
                     android:id="@+id/etEmail"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:hint="nome@universidade.edu.br"
+                    android:hint="nome@unifor.br"
                     android:inputType="textEmailAddress"
                     android:textColor="@color/texto_principal"
                     android:textSize="15sp" />

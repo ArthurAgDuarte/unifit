@@ -5,7 +5,7 @@ Este documento tem duas partes:
 - **Parte 1:** o que foi feito no projeto, por quê, e como substituir cada peça.
 - **Parte 2:** cada componente do Android usado (Fragment, RecyclerView, layouts, etc.), com motivação e como trocar.
 
-**Escopo da integração:** Splash, Onboarding, Meus Treinos, Detalhe do Treino, Notificações e Acessibilidade, usando Firestore e login anônimo. As outras telas (dos colegas, no pacote raiz) receberam só os ajustes necessários para compilar.
+**Escopo da integração:** Splash, Onboarding, Meus Treinos, Detalhe do Treino, Notificações e Acessibilidade, usando Firestore. Depois entraram o login de verdade (Firebase Auth com e-mail e senha), o perfil em `users/{uid}`, a redefinição de senha pelo link do e-mail e os ajustes de requisitos descritos abaixo. As outras telas (dos colegas, no pacote raiz) continuam com dados em memória onde não há repositório.
 
 **Bibliotecas que não podiam ser usadas:** Compose, Navigation, Hilt, Coroutines, Room, Retrofit, ViewModel e Glide.
 
@@ -18,7 +18,7 @@ Este documento tem duas partes:
 **O que mudou**
 - [gradle/libs.versions.toml](gradle/libs.versions.toml): entraram Firebase BoM `35.2.0`, `firebase-firestore`, `firebase-auth`, o plugin `google-services 4.6.0`, RecyclerView, ViewPager2 e Fragment KTX.
 - [build.gradle.kts](build.gradle.kts) (raiz): declara o plugin `org.jetbrains.kotlin.android 2.4.21` com `apply false`.
-- [app/build.gradle.kts](app/build.gradle.kts): aplica o `google-services` e liga `buildConfig = true`.
+- [app/build.gradle.kts](app/build.gradle.kts): aplica o `google-services`, liga `buildConfig = true` e usa `minSdk = 26` (RNF01, Android 8.0). O `lintDebug` não aponta `NewApi`; o `clipToOutline` das fotos e o `accessibilityHeading` dos títulos são ligados pelo código, porque os atributos no XML só valem a partir das APIs 31 e 28.
 
 **Por quê**
 - O BoM controla as versões do Firebase, então as bibliotecas não têm versão própria.
@@ -51,24 +51,24 @@ As 6 telas do escopo saíram do pacote raiz e foram para pacotes próprios:
 
 ## 3. Acesso ao Firebase
 
-### Login anônimo e usuário de demonstração
-- [FirebaseHelper.kt](app/src/main/java/com/example/unifit/data/FirebaseHelper.kt) faz `signInAnonymously()` e reaproveita a sessão se ela já existir.
-- Todos os dados ficam em `users/ana` (`Constantes.USUARIO_DEMO_ID`).
+### Login, perfil e usuário de demonstração
+- **Login de verdade:** [SessaoRepository.kt](app/src/main/java/com/example/unifit/data/SessaoRepository.kt) entra com e-mail e senha (Firebase Auth) e lê o perfil em `users/{uid}` (nome, e-mail, matrícula, telefone, curso e `papel`). O [Sessao.kt](app/src/main/java/com/example/unifit/Sessao.kt) guarda o perfil nas variáveis usadas pelas telas antigas e abre o Início (aluno) ou o Painel Admin. Sair da conta limpa essas variáveis.
+- **Admin (RNF17 e RNF08):** `papel = "admin"` em `users/{uid}`, definido só pelo console, **e** e-mail da Unifor (`unifor.br` ou subdomínio). Com papel admin e e-mail de fora, a conta entra como aluno e aparece um aviso. Alunos podem usar qualquer e-mail válido ([Validacoes.kt](app/src/main/java/com/example/unifit/util/Validacoes.kt)).
+- **Login anônimo:** a Splash ainda faz `signInAnonymously()` ([FirebaseHelper.kt](app/src/main/java/com/example/unifit/data/FirebaseHelper.kt)) só para as regras aceitarem as leituras antes do login. Sessão "ativa" = usuário não anônimo.
+- **Usuário de demonstração:** fichas, progresso, notificações e preferências continuam em `users/ana` (`Constantes.USUARIO_DEMO_ID`) **para todo mundo**. É uma limitação conhecida.
 
-**Por quê:** o login ainda não existe. A autenticação anônima serve só para as regras de segurança aceitarem as leituras e escritas.
-
-**Como substituir, quando o login real existir:**
-1. Em [Constantes.kt](app/src/main/java/com/example/unifit/util/Constantes.kt) e no `FirebaseHelper.usuarioDemo`, troque `"ana"` por `FirebaseAuth.getInstance().currentUser!!.uid`.
+**Como tirar o usuário "ana":**
+1. Em [Constantes.kt](app/src/main/java/com/example/unifit/util/Constantes.kt) e no `FirebaseHelper.usuarioDemo`, troque `"ana"` pelo uid de quem está logado.
 2. No `FichaRepository`, o filtro `whereEqualTo("alunoId", ...)` passa a usar o uid.
 3. Troque as regras (veja a seção 5).
-4. Na Splash, troque `entrarAnonimo` por uma checagem de "já está logado?" que, se não estiver, manda para a `LoginActivity`.
 
 ### Estrutura no Firestore
 
 | Caminho | Repositório | Uso |
 |---|---|---|
-| `fichas/{id}` | `FichaRepository` | fichas do dia (`whereArrayContains("diasSemana", 1..7)`) e o detalhe |
-| `users/ana/progresso/{yyyy-MM-dd}` | `ProgressoRepository` | "Iniciar treino" (`set` com merge e `serverTimestamp`) |
+| `users/{uid}` | `SessaoRepository` | perfil de quem tem conta; Editar dados grava nome e telefone (`set` com merge) |
+| `fichas/{id}` | `FichaRepository` | fichas do dia (`whereArrayContains("diasSemana", 1..7)`), o detalhe e o total do Perfil |
+| `users/ana/progresso/{yyyy-MM-dd}` | `ProgressoRepository` | "Iniciar treino" e "Concluir exercício" (os dois gravam `fichaId`; `set` com merge, `arrayUnion` e `serverTimestamp`); o Perfil soma os dias para treinos e minutos |
 | `users/ana/notificacoes/{id}` | `NotificacaoRepository` | lista e badge em tempo real (`addSnapshotListener`), "marcar todas" com `WriteBatch` |
 | `users/ana/preferencias/acessibilidade` | `PreferenciasRepository` | as opções de acessibilidade |
 
@@ -86,7 +86,7 @@ Algumas decisões que valem saber:
 **Por quê:** ter dados para testar sem digitar nada no console. Os ids são fixos, então rodar de novo sobrescreve em vez de duplicar.
 
 **Como substituir ou remover:**
-- Para mudar os dados de teste, edite as funções do `SeedDebug`, apague `fichas/treino_a` no console e abra o app.
+- Para mudar os dados de teste, edite as funções do `SeedDebug`, apague `fichas/treino_a` no console e abra o app logado como admin.
 - Para remover o seed, apague o arquivo e, na [SplashActivity.kt](app/src/main/java/com/example/unifit/ui/splash/SplashActivity.kt), troque `popularBancoSeDebug()` por `carregarPreferencias()`.
 
 ---
@@ -94,13 +94,14 @@ Algumas decisões que valem saber:
 ## 5. Regras de segurança
 
 [firestore.rules](firestore.rules) funciona assim:
-- `fichas`: leitura para quem está autenticado, escrita bloqueada (as fichas vêm do professor).
+- `fichas`: leitura para quem está autenticado, escrita só para admin (`ehAdmin()`: `papel = "admin"` em `users/{uid}`).
+- `users/{uid}`: só o dono lê e grava, e não pode criar nem alterar o campo `papel`.
 - `users/ana` e as subcoleções: leitura e escrita para quem está autenticado.
 - Todo o resto fica negado.
 
 > ⚠️ **Hoje qualquer usuário anônimo lê e altera os dados da "ana".** Isso serve para a demonstração, mas não para produção.
 
-Quando o login existir, troque os blocos de `users/ana` por:
+Quando cada aluno tiver os próprios dados, troque os blocos de `users/ana` por:
 
 ```
 match /users/{uid}/{documento=**} {
@@ -110,7 +111,7 @@ match /users/{uid}/{documento=**} {
 
 Nas fichas, use `allow read: if resource.data.alunoId == request.auth.uid;`.
 
-Para o seed gravar as fichas, abra a escrita temporariamente. O passo a passo está no fim do próprio arquivo de regras.
+O seed grava as fichas quando a Splash roda com um admin logado. O passo a passo está no fim do próprio arquivo de regras.
 
 ---
 
@@ -118,17 +119,19 @@ Para o seed gravar as fichas, abra a escrita temporariamente. O passo a passo es
 
 | Tela | O que faz | Observação |
 |---|---|---|
-| **Splash** (`ui/splash`) | login anônimo → seed (em debug) → preferências → Onboarding ou Main | Mostra o logo por no mínimo 1,2 s. Se falhar, mostra "Tentar novamente". O antigo `activity_main.xml` virou `activity_splash.xml`. |
+| **Splash** (`ui/splash`) | login anônimo → seed (em debug) → preferências → Início/Painel Admin (com sessão), Onboarding (primeira vez) ou Login | Mostra o logo por no mínimo 1,2 s. Se falhar, mostra "Tentar novamente". O antigo `activity_main.xml` virou `activity_splash.xml`. |
 | **Onboarding** (`ui/onboarding`) | ViewPager2 com 3 slides | Aparece só na primeira vez (flag `onboarding_visto` no SharedPreferences). |
-| **Main** (`ui/main`) | cabeçalho com o sino e badge de não lidas em tempo real, menu inferior com Fragments | Só "Treinos" e "Perfil" têm Fragment. As outras abas mostram `EmBreveFragment`. |
+| **Main** (`ui/main`) | cabeçalho com o sino e badge de não lidas em tempo real, menu inferior | Mostra só "Meus Treinos" (`TreinosFragment`). As outras abas abrem as Activities próprias (Início, Aulas, Mapa, Perfil). |
 | **Meus Treinos** (`ui/treinos/TreinosFragment`) | semana atual de segunda a domingo (Grid de 7 colunas) e as fichas do dia | A semana é calculada a partir de hoje, sem datas fixas. |
 | **Detalhe do Treino** (`ui/detalhetreino`) | resumo, exercícios ordenados, os concluídos hoje e "Iniciar treino" | Quando há treino em andamento, o botão vira "Treino em andamento". |
 | **Notificações** (`ui/notificacoes`) | lista em tempo real agrupada em Hoje / Ontem / dd/MM | O RecyclerView substituiu o NestedScrollView. O listener é removido no `onStop`. |
-| **Acessibilidade** (`ui/acessibilidade`) | switches salvos no aparelho e no Firestore, com uma prévia ao vivo | O switch do VLibras só salva a opção. A integração do VLibras não foi feita. |
+| **Acessibilidade** (`ui/acessibilidade`) | switches (fonte maior e alto contraste) salvos no aparelho e no Firestore, com uma prévia ao vivo | — |
+| **Login / Criar conta** (pacote raiz) | Firebase Auth com e-mail e senha; o cadastro grava `users/{uid}` sem `papel` | Qualquer e-mail válido (RNF08). |
+| **Recuperar senha → Link enviado → Nova senha** | `sendPasswordResetEmail`; o link do e-mail abre a `NovaSenhaActivity` (App Link `https://unifit-a6be7.web.app/redefinir`) | A Nova Senha lê `mode` e `oobCode`: troca a senha (`confirmPasswordReset`) ou confirma o e-mail (`applyActionCode`). Deploy do Hosting no README. |
 
 **As fotos** ([Fotos.kt](app/src/main/java/com/example/unifit/util/Fotos.kt)) são fixas por posição (A, B, C) e não há campo `imagemUrl`. Isso evitou depender do Storage e do Glide, que estavam fora da lista de libs permitidas. **Para substituir:** adicione `imagemUrl` em `Ficha` e carregue a imagem no `FichaAdapter`, usando o drawable atual como placeholder.
 
-Os botões fora do escopo (Nova ficha, Dica, Progresso, Histórico, Play do exercício, Mais opções) mostram um Snackbar "Em breve". Para ligar um deles, troque o `mostrarMensagem(R.string.em_breve)` correspondente por um `startActivity(...)`.
+Os botões ainda sem tela (Nova ficha, Dica e Mais opções) mostram um Snackbar "Em breve". Para ligar um deles, troque o `mostrarMensagem(R.string.em_breve)` correspondente por um `startActivity(...)`.
 
 ---
 
@@ -165,8 +168,9 @@ Elas foram mexidas o mínimo possível, só o necessário para compilar e para a
 ## 9. Pendências e alertas
 
 1. **Trocar as regras** antes de qualquer uso real (seção 5).
-2. **Fechar a escrita em `fichas`** depois de rodar o seed.
-3. **Para compilar pelo terminal:** use `JAVA_HOME="C:/Program Files/Java/jdk-25.0.2"` e, se o `google-services.json` estiver faltando, `-x processDebugGoogleServices`.
+2. **Publicar o `firestore.rules`** no console sempre que ele mudar no repositório.
+3. **Deploy do Hosting e URL de ação** para o link de redefinição abrir o app (passo a passo no [README.md](README.md)).
+4. **Para compilar pelo terminal:** veja o [README.md](README.md) (o Gradle precisa de um JDK completo, com `jlink`).
 
 ---
 
@@ -236,7 +240,7 @@ ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
 
 **O que é:** um Fragment é um pedaço de tela com ciclo de vida próprio, que vive dentro de uma Activity. O `FragmentContainerView` em [activity_main.xml](app/src/main/res/layout/activity_main.xml) é a área onde ele aparece.
 
-**Onde:** `TreinosFragment`, `PerfilFragment` e `EmBreveFragment`, trocados pela `MainActivity`:
+**Onde:** o `TreinosFragment`, colocado pela `MainActivity`:
 
 ```kotlin
 supportFragmentManager.beginTransaction()
@@ -259,7 +263,7 @@ supportFragmentManager.beginTransaction()
 - **Fragment falando com a Activity:** `(activity as? MainActivity)?.mostrarMensagem(...)` mostra o Snackbar acima do menu.
 
 **Como trocar:**
-- Para ligar uma aba "Em breve", crie um Fragment, por exemplo `AulasFragment`, e mude o `when` em `mostrarAba()`: `R.id.nav_aulas -> AulasFragment()`.
+- Para trazer outra aba para dentro da Main, crie um Fragment, por exemplo `AulasFragment`, e escolha-o em `mostrarAba()` conforme o `itemId`.
 - Se o Navigation Component for liberado um dia, ele substitui esse `replace` manual. Hoje está fora da lista permitida.
 
 ---
@@ -382,14 +386,14 @@ override fun getItemViewType(position: Int) = when (getItem(position)) { ... }
 | `activity_notificacoes.xml` | `ConstraintLayout` + RecyclerView | o RecyclerView já rola sozinho. Ele substituiu o `NestedScrollView` |
 | `activity_splash.xml` | antigo `activity_main.xml` renomeado | o nome `activity_main` ficou para a tela principal |
 | `item_*.xml` | uma linha de cada lista | o ViewHolder infla com `inflate(inflater, parent, false)` |
-| `fragment_em_breve.xml`, `fragment_perfil.xml` | placeholders simples | — |
 
 **Convenções seguidas:**
 - Os elementos novos estão marcados com `<!-- NOVO: ... -->` no XML, para mostrar o que mudou em relação ao protótipo.
 - Cada lista vem com um `ProgressBar` (carregando) e um `TextView` de vazio ("Nenhuma ficha neste dia"). A tela alterna a `visibility` entre lista, carregando e vazio.
 - `?attr/selectableItemBackground` no `foreground` dá o efeito de toque.
 - `contentDescription` nos ícones clicáveis e `importantForAccessibility="no"` nos decorativos.
-- `accessibilityHeading="true"` nos cabeçalhos de data, para o leitor de tela pular por seção.
+- Cabeçalhos de data marcados como título (`ViewCompat.setAccessibilityHeading`), para o leitor de tela pular por seção. É feito no código porque o atributo `accessibilityHeading` do XML só vale a partir da API 28.
+- Botões de ícone com área de toque de 48x48dp (RNF05.1): a view tem 48dp e o padding deixa o ícone no tamanho original.
 
 ---
 

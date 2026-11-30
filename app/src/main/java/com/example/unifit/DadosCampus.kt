@@ -18,16 +18,6 @@ data class Aula(
     fun lotada() = vagasRestantes() <= 0
 }
 
-// Uma notificação da tela Notificações
-data class Notificacao(
-    val titulo: String,
-    val mensagem: String,
-    val quando: String,
-    val dia: String, // "HOJE" ou "ONTEM"
-    val icone: Int,
-    var lida: Boolean = false
-)
-
 val categoriasAulas = listOf("Todas", "Spinning", "Yoga", "Funcional", "Pilates", "Zumba")
 
 // Aulas como no protótipo (pág. 31). A de Spinning já está reservada (aparece no Início e em Minhas Reservas)
@@ -83,21 +73,23 @@ fun descricaoDaCategoria(categoria: String): String {
     }
 }
 
-val listaNotificacoes = listOf(
-    Notificacao("Aula confirmada", "Spinning hoje às 18:30", "há 10 min", "HOJE", R.drawable.ic_calendario_contorno),
-    Notificacao("Hora de se hidratar", "1,6 L de 2,5 L hoje", "há 1 h", "HOJE", R.drawable.ic_gota),
-    Notificacao("Nova ficha disponível", "Prof. Rafael atualizou seu treino", "há 3 h", "HOJE", R.drawable.ic_haltere),
-    Notificacao("Conquista desbloqueada", "5 treinos na semana", "15 set", "ONTEM", R.drawable.ic_trofeu, true),
-    Notificacao("Aula cancelada", "Pilates das 20:30 foi cancelada", "15 set", "ONTEM", R.drawable.ic_fechar, true)
-)
+// Dados de quem entrou: preenchidos no login (abrirTelaInicial) e limpos ao sair da conta
+var nomeUsuario = ""
+var cursoUsuario = "" // campo "curso" de users/{uid}, se existir
+var emailUsuario = ""
+var telefoneUsuario = ""
+var matriculaUsuario = "" // não editável pelo aluno (RF19.1.3)
+var papelAdminUsuario = false // papel "admin" em users/{uid}, mesmo sem e-mail da Unifor (RNF08)
 
-// Dados do perfil (editáveis na tela Perfil)
-var nomeUsuario = "Aluno UniFit"
-var cursoUsuario = "Educação Física"
-var emailUsuario = "aluno@unifor.br"
-var telefoneUsuario = "(85) 98765-4321"
-var matriculaUsuario = "2023104587" // não editável pelo aluno (RF19.1.3); vem do perfil no login
-var lembretesAtivos = true
+// Ao sair da conta: nada do usuário anterior fica na memória
+fun limparDadosDoUsuario() {
+    nomeUsuario = ""
+    cursoUsuario = ""
+    emailUsuario = ""
+    telefoneUsuario = ""
+    matriculaUsuario = ""
+    papelAdminUsuario = false
+}
 
 // Iniciais do nome para o avatar: primeira letra do primeiro e do último nome
 fun iniciaisDe(nome: String): String {

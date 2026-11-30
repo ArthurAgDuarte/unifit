@@ -29,3 +29,6 @@ val listaIndicadores = listOf(
     Indicador("Hidratação", "L", 1.6, 2.5, 0.0, R.drawable.ic_gota, R.color.azul_unifit, R.color.azul_claro, true,
         "Beba água a cada 2 horas para bater sua meta de hidratação.")
 )
+
+// O peso é um só: o card Peso dos Indicadores de Saúde e o Meu Progresso (RF15) leem e gravam aqui
+fun indicadorDePeso(): Indicador = listaIndicadores.first { it.nome == "Peso" }

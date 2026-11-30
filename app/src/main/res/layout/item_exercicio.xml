@@ -18,7 +18,6 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:background="@drawable/bg_miniatura"
-        android:clipToOutline="true"
         android:contentDescription="@string/foto_exercicio"
         android:scaleType="centerCrop"
         app:srcCompat="@drawable/foto_exercicio" />
@@ -70,14 +69,14 @@
     <!-- Botão de play (vídeo do exercício) -->
     <ImageView
         android:id="@+id/btnPlay"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_marginStart="8dp"
         android:background="@drawable/bg_circulo_azul_claro"
         android:backgroundTint="?attr/corDestaqueClaro"
         android:contentDescription="@string/ver_video_exercicio"
         android:foreground="?attr/selectableItemBackgroundBorderless"
-        android:padding="10dp"
+        android:padding="14dp"
         app:srcCompat="@drawable/ic_play"
         app:tint="?attr/corDestaque" />
 

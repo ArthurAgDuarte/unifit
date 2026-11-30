@@ -4,13 +4,18 @@ import com.example.unifit.ui.acessibilidade.AcessibilidadeActivity
 import com.example.unifit.ui.notificacoes.NotificacoesActivity
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
+import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.unifit.data.SessaoRepository
+import com.example.unifit.data.FichaRepository
+import com.example.unifit.data.ProgressoRepository
+import com.example.unifit.util.Constantes
+import com.example.unifit.util.PreferenciasLocais
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -31,6 +36,9 @@ class PerfilActivity : TelaBase() {
     lateinit var opcaoSobre: LinearLayout
     lateinit var opcaoSair: LinearLayout
     lateinit var bottomNavigation: BottomNavigationView
+
+    private val fichaRepository = FichaRepository()
+    private val progressoRepository = ProgressoRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,10 +68,16 @@ class PerfilActivity : TelaBase() {
 
         configurarMenuInferior(this, bottomNavigation, R.id.nav_perfil)
 
-        switchLembretes.isChecked = lembretesAtivos
+        // Números do card: "—" até o Firestore responder (carregarNumeros, no onResume)
+        txtTotalTreinos.text = "—"
+        txtTotalMinutos.text = "—"
+        txtTotalFichas.text = "—"
+
+        // RF19.3: "Lembretes" é o lembrete de treino, salvo no aparelho como os outros switches
+        switchLembretes.isChecked = lembreteDeTreinoAtivo()
         switchLembretes.setOnCheckedChangeListener { _, ligado ->
-            if (ligado == lembretesAtivos) return@setOnCheckedChangeListener // só sincronizou no onResume
-            lembretesAtivos = ligado
+            if (ligado == lembreteDeTreinoAtivo()) return@setOnCheckedChangeListener // só sincronizou no onResume
+            PreferenciasLocais.salvarNotificacao(this, PreferenciasLocais.NOTIF_LEMBRETE_TREINO, ligado)
             val mensagem = if (ligado) "Lembretes ativados" else "Lembretes desativados"
             Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show()
         }
@@ -103,20 +117,52 @@ class PerfilActivity : TelaBase() {
         super.onResume()
         // Atualiza ao voltar do Editar dados ou de um treino concluído
         mostrarPerfil()
+        carregarNumeros()
         // O "Lembrete de treino" também pode ter mudado em Configurar Notificações
-        switchLembretes.isChecked = lembretesAtivos
+        switchLembretes.isChecked = lembreteDeTreinoAtivo()
     }
+
+    private fun lembreteDeTreinoAtivo() =
+        PreferenciasLocais.notificacaoAtiva(this, PreferenciasLocais.NOTIF_LEMBRETE_TREINO)
 
     fun mostrarPerfil() {
         txtNomeUsuario.text = nomeUsuario
-        // RF19: matrícula e curso, como no card da versão da Celina
-        txtCurso.text = "Matrícula $matriculaUsuario • $cursoUsuario"
+        // RF19: "Matrícula X • Curso" (curso só se existir em users/{uid}).
+        // Aluno de fora da Unifor pode não ter matrícula: aí a linha some
+        if (matriculaUsuario.isBlank()) {
+            txtCurso.visibility = View.GONE
+        } else {
+            txtCurso.visibility = View.VISIBLE
+            txtCurso.text = if (cursoUsuario.isBlank()) {
+                "Matrícula $matriculaUsuario"
+            } else {
+                "Matrícula $matriculaUsuario • $cursoUsuario"
+            }
+        }
 
         txtIniciais.text = iniciaisDe(nomeUsuario)
+    }
 
-        txtTotalTreinos.text = historicoTreinos.size.toString()
-        txtTotalMinutos.text = historicoTreinos.sumOf { it.minutos }.toString()
-        txtTotalFichas.text = listaFichas.size.toString()
+    // RF19: números do card com os dados do Firestore. Fichas = fichas do aluno; treino = um dia de
+    // users/ana/progresso com ficha e pelo menos um exercício concluído; minutos = duração da ficha
+    private fun carregarNumeros() {
+        fichaRepository.buscarFichasDoAluno(
+            onSuccess = { fichas ->
+                if (isFinishing || isDestroyed) return@buscarFichasDoAluno
+                txtTotalFichas.text = fichas.size.toString()
+                progressoRepository.buscarTodosOsDias(
+                    onSuccess = { dias ->
+                        if (isFinishing || isDestroyed) return@buscarTodosOsDias
+                        val treinos = dias.filter { it.fichaId.isNotEmpty() && it.exerciciosConcluidos.isNotEmpty() }
+                        val minutos = treinos.sumOf { dia -> fichas.firstOrNull { it.id == dia.fichaId }?.duracaoMin ?: 0 }
+                        txtTotalTreinos.text = treinos.size.toString()
+                        txtTotalMinutos.text = minutos.toString()
+                    },
+                    onError = { erro -> Log.e(Constantes.TAG_FIREBASE, "Erro ao ler o progresso para o Perfil", erro) }
+                )
+            },
+            onError = { erro -> Log.e(Constantes.TAG_FIREBASE, "Erro ao ler as fichas para o Perfil", erro) }
+        )
     }
 
     fun mostrarSobre() {
@@ -132,11 +178,7 @@ class PerfilActivity : TelaBase() {
             .setTitle("Sair do UniFit?")
             .setMessage("Você precisará entrar novamente para acessar o UniFit.")
             .setNegativeButton("Cancelar", null)
-            .setPositiveButton("Sair") { _, _ ->
-                // Encerra a sessão e volta para o Login (RF19.5)
-                SessaoRepository().sair()
-                abrirTelaLimpandoHistorico(this, LoginActivity::class.java)
-            }
+            .setPositiveButton("Sair") { _, _ -> sairDaConta(this) } // RF19.5
             .show()
     }
 }

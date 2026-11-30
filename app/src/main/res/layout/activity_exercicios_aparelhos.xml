@@ -11,14 +11,14 @@
     <!-- Botão voltar -->
     <ImageView
         android:id="@+id/btnVoltar"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_marginStart="20dp"
         android:layout_marginTop="12dp"
         android:background="@drawable/bg_circulo_cinza"
         android:contentDescription="Voltar"
         android:foreground="?attr/selectableItemBackgroundBorderless"
-        android:padding="10dp"
+        android:padding="14dp"
         app:srcCompat="@drawable/ic_seta_voltar"
         app:tint="@color/texto_principal"
         app:layout_constraintTop_toTopOf="parent"
@@ -160,7 +160,6 @@
                 android:orientation="vertical">
 
                 <!-- Mock: aparece no preview; no app o código troca pelos dados reais -->
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -175,7 +174,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_miniatura"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:scaleType="centerCrop"
                         app:srcCompat="@drawable/foto_exercicio" />
@@ -235,7 +233,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -250,7 +247,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_miniatura"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:scaleType="centerCrop"
                         app:srcCompat="@drawable/foto_exercicio" />
@@ -310,7 +306,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -325,7 +320,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_miniatura"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:scaleType="centerCrop"
                         app:srcCompat="@drawable/foto_exercicio" />
@@ -385,7 +379,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -400,7 +393,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_miniatura"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:scaleType="centerCrop"
                         app:srcCompat="@drawable/foto_exercicio" />
@@ -460,7 +452,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -475,7 +466,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_miniatura"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:scaleType="centerCrop"
                         app:srcCompat="@drawable/foto_exercicio" />

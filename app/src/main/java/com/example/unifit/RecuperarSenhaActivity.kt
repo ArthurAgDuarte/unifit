@@ -46,8 +46,7 @@ class RecuperarSenhaActivity : TelaBase() {
             val email = etEmail.text.toString().trim()
             tilEmail.error = when {
                 email.isEmpty() -> "Por favor, digite seu e-mail"
-                !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches() -> "E-mail inválido"
-                !Validacoes.emailInstitucional(email) -> "Use seu e-mail institucional (.edu.br ou unifor.br)"
+                !Validacoes.emailValido(email) -> "E-mail inválido" // RNF08: qualquer e-mail válido
                 else -> null
             }
             if (tilEmail.error == null) enviarLink(email, btnSendCode)

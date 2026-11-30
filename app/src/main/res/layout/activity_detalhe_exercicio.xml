@@ -11,14 +11,14 @@
     <!-- Botão voltar -->
     <ImageView
         android:id="@+id/btnVoltar"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_marginStart="20dp"
         android:layout_marginTop="12dp"
         android:background="@drawable/bg_circulo_cinza"
         android:contentDescription="Voltar"
         android:foreground="?attr/selectableItemBackgroundBorderless"
-        android:padding="10dp"
+        android:padding="14dp"
         app:srcCompat="@drawable/ic_seta_voltar"
         app:tint="@color/texto_principal"
         app:layout_constraintTop_toTopOf="parent"
@@ -75,7 +75,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="200dp"
                 android:background="@drawable/bg_miniatura"
-                android:clipToOutline="true"
                 android:foreground="?attr/selectableItemBackground">
 
                 <ImageView
@@ -344,21 +343,6 @@
                 </LinearLayout>
 
             </LinearLayout>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnVerEmLibras"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="16dp"
-                android:text="Ver em Libras"
-                android:textAllCaps="false"
-                android:textColor="@color/azul_unifit"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:cornerRadius="12dp"
-                app:strokeColor="@color/azul_unifit"
-                app:strokeWidth="2dp" />
 
         </LinearLayout>
 

@@ -9,7 +9,6 @@ import android.text.TextPaint
 import android.text.method.LinkMovementMethod
 import android.text.style.ClickableSpan
 import android.util.Log
-import android.util.Patterns
 import android.view.View
 import android.widget.EditText
 import android.widget.TextView
@@ -63,7 +62,6 @@ class SignUpActivity : TelaBase() {
 
         binding.tilName.clearErrorOnType(binding.etName)
         binding.tilEmail.clearErrorOnType(binding.etEmail)
-        binding.tilMatricula.clearErrorOnType(binding.etMatricula)
         binding.tilPassword.clearErrorOnType(binding.etPassword)
         binding.tilConfirm.clearErrorOnType(binding.etConfirm)
     }
@@ -97,7 +95,7 @@ class SignUpActivity : TelaBase() {
     private fun exibirDialogoPrivacidade() {
         MaterialAlertDialogBuilder(this)
             .setTitle("Política de Privacidade")
-            .setMessage("Em conformidade com a LGPD (RNF03), os seus dados pessoais (nome, e-mail institucional e matrícula) são utilizados exclusivamente para autenticação e gestão do seu acesso aos serviços da academia.")
+            .setMessage("Em conformidade com a LGPD (RNF03), os seus dados pessoais (nome e e-mail) são utilizados exclusivamente para autenticação e gestão do seu acesso aos serviços da academia.")
             .setPositiveButton("Entendi", null)
             .show()
     }
@@ -105,27 +103,23 @@ class SignUpActivity : TelaBase() {
     private fun validateAndSubmit() = with(binding) {
         val name = etName.text.toString().trim()
         val email = etEmail.text.toString().trim()
-        val matricula = etMatricula.text.toString().trim()
         val pass = etPassword.text.toString()
         val confirm = etConfirm.text.toString()
 
         tilName.error = if (name.isEmpty()) "Informe seu nome completo" else null
 
-        // RF04.1: Validar e-mail institucional (.edu.br ou unifor.br)
+        // RF04.1 / RNF08: qualquer e-mail válido (a conta criada aqui é sempre de aluno)
         tilEmail.error = when {
-            email.isEmpty() -> "Informe seu e-mail institucional"
-            !Patterns.EMAIL_ADDRESS.matcher(email).matches() -> "E-mail inválido"
-            !Validacoes.emailInstitucional(email) -> "Use seu e-mail institucional (.edu.br ou unifor.br)"
+            email.isEmpty() -> "Informe seu e-mail"
+            !Validacoes.emailValido(email) -> "E-mail inválido"
             else -> null
         }
-
-        tilMatricula.error = if (matricula.isEmpty()) "Informe sua matrícula" else null
 
         // RF04.2: Validar senha com no mínimo 8 caracteres e coincidência
         tilPassword.error = if (pass.length < 8) "A senha deve ter no mínimo 8 caracteres" else null
         tilConfirm.error = if (confirm != pass) "As senhas não coincidem" else null
 
-        val fieldsValid = listOf(tilName, tilEmail, tilMatricula, tilPassword, tilConfirm).all { it.error == null }
+        val fieldsValid = listOf(tilName, tilEmail, tilPassword, tilConfirm).all { it.error == null }
 
         // RF04.3: Exigir marcação do checkbox de Termos de Uso
         if (!cbTerms.isChecked) {
@@ -151,10 +145,10 @@ class SignUpActivity : TelaBase() {
 
                     user?.updateProfile(profileUpdates)
 
+                    // Sem matrícula: a academia também atende quem não é aluno da Unifor
                     val dadosUsuario = hashMapOf(
                         "nome" to name,
                         "email" to email,
-                        "matricula" to matricula,
                         "criadoEm" to FieldValue.serverTimestamp()
                     )
 
@@ -177,7 +171,7 @@ class SignUpActivity : TelaBase() {
                     // A conta nova já fica logada (RNF15) e é sempre de aluno
                     abrirTelaInicial(
                         this@SignUpActivity,
-                        SessaoRepository.Perfil(name, email, matricula, admin = false)
+                        SessaoRepository.Perfil(name, email, matricula = "")
                     )
                 }
                 .addOnFailureListener { exception ->

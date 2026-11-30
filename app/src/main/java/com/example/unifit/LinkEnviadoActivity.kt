@@ -5,7 +5,6 @@ import android.os.CountDownTimer
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.unifit.data.SessaoRepository
@@ -13,7 +12,7 @@ import com.example.unifit.util.Tema
 import com.google.android.material.button.MaterialButton
 
 // Tela "Link enviado" (RF05.2): aberta pelo Recuperar Senha depois que o Firebase envia o
-// link de redefinição. A nova senha é criada pelo próprio link (RF05.3), fora do app.
+// link de redefinição. O link abre o próprio app na Nova Senha (RF05.3).
 // Recebe o e-mail em RecuperarSenhaActivity.EXTRA_EMAIL.
 class LinkEnviadoActivity : TelaBase() {
 
@@ -26,9 +25,16 @@ class LinkEnviadoActivity : TelaBase() {
     private var timerReenviar: CountDownTimer? = null
     private var email = ""
 
+    // O XML só usa cores do tema (?attr/...): com alto contraste ligado, a tela usa o tema
+    // escuro completo, e a BaseActivity acerta os ícones da barra de status para o fundo preto
+    override val usaTemaDeAltoContraste: Boolean
+        get() = true
+
+    override val configuraBarrasDoSistema: Boolean
+        get() = true
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_link_enviado)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -38,6 +44,8 @@ class LinkEnviadoActivity : TelaBase() {
 
         btnVoltar = findViewById(R.id.btnVoltar)
         txtDescricaoEmail = findViewById(R.id.txtDescricaoEmail)
+        // Leitor de tela anuncia como título (o atributo do XML só vale a partir da API 28)
+        ViewCompat.setAccessibilityHeading(findViewById(R.id.txtTituloVerifique), true)
         txtTimerReenviar = findViewById(R.id.txtTimerReenviar)
         btnVoltarLogin = findViewById(R.id.btnVoltarLogin)
 

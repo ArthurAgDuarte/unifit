@@ -21,6 +21,7 @@ object Constantes {
     const val CAMPO_DIAS_SEMANA = "diasSemana"
     const val CAMPO_FICHA_ID = "fichaId"
     const val CAMPO_INICIADO_EM = "iniciadoEm"
+    const val CAMPO_EXERCICIOS_CONCLUIDOS = "exerciciosConcluidos"
     const val CAMPO_LIDA = "lida"
     const val CAMPO_CRIADO_EM = "criadoEm"
     const val CAMPO_PAPEL = "papel"

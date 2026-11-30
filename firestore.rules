@@ -1,8 +1,10 @@
 rules_version = '2';
 
-// Regras do Cloud Firestore do UniFit (escopo atual: fichas, progresso, notificações e preferências).
-// O app entra com login ANÔNIMO só para estas regras funcionarem; os dados ficam no usuário
-// de demonstração "ana" (Constantes.USUARIO_DEMO_ID).
+// Regras do Cloud Firestore do UniFit.
+// - Login de verdade (Firebase Auth com e-mail e senha): perfil em users/{uid}.
+// - A Splash também faz login ANÔNIMO, só para as leituras funcionarem antes do login.
+// - Fichas, progresso, notificações e preferências ainda ficam no usuário de demonstração
+//   "ana" (Constantes.USUARIO_DEMO_ID), o mesmo para todo mundo.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -11,23 +13,30 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // ---------- Fichas de treino ----------
-    // Leitura: só autenticados. Escrita: bloqueada no app (as fichas vêm do professor/admin).
-    // O seed de debug (SeedDebug.kt) grava aqui: abra a escrita só enquanto ele roda
-    // (ver instruções no fim deste arquivo) e volte para "if false" depois.
-    match /fichas/{fichaId} {
-      allow read: if autenticado();
-      allow write: if false;
-    }
-
-    // ---------- Perfil de quem tem conta (login com e-mail e senha) ----------
-    // users/{uid}: nome, e-mail e matrícula, gravados pelo "Criar conta".
-    // Só o dono lê e escreve. O campo "papel" (ex.: "admin", que abre o Painel Admin) só pode
-    // ser definido pelo console do Firebase: o usuário não cria o perfil com ele nem o altera.
+    // O próprio usuário (uid da sessão = id do documento)
     function dono(uid) {
       return request.auth != null && request.auth.uid == uid;
     }
 
+    // Administrador = papel "admin" no próprio users/{uid}. Esse campo só é definido pelo
+    // console do Firebase: as regras de users/{uid} abaixo não deixam o usuário criá-lo nem mudá-lo.
+    function ehAdmin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('papel', '') == 'admin';
+    }
+
+    // ---------- Fichas de treino ----------
+    // Leitura: qualquer autenticado. Escrita: só administrador (as fichas vêm do professor/admin).
+    // O app ainda não tem tela que grave fichas; quem escreve hoje é o seed de debug
+    // (SeedDebug.kt), que só funciona com o admin logado (ver instruções no fim do arquivo).
+    match /fichas/{fichaId} {
+      allow read: if autenticado();
+      allow write: if ehAdmin();
+    }
+
+    // ---------- Perfil de quem tem conta ----------
+    // users/{uid}: nome, e-mail, telefone, curso (gravados pelo Criar conta e pelo Editar dados).
+    // Só o dono lê e escreve. O campo "papel" não pode ser criado nem alterado pelo usuário.
     match /users/{uid} {
       allow read: if dono(uid);
       allow create: if dono(uid) && !('papel' in request.resource.data);
@@ -37,11 +46,11 @@ service cloud.firestore {
     }
 
     // ---------- Usuário de demonstração ----------
-    // Fichas, progresso, notificações e preferências ainda são da "ana" para todo mundo.
-    // Quando cada aluno tiver os próprios dados, troque estes dois blocos por
+    // Progresso, notificações e preferências ainda são da "ana" para todo mundo, então QUALQUER
+    // usuário autenticado (até anônimo) lê e altera esses dados. Quando cada aluno tiver os
+    // próprios dados, troque estes dois blocos por
     //   match /users/{uid}/{documento=**} { allow read, write: if dono(uid); }
     // e, nas fichas, limite a leitura ao dono: resource.data.alunoId == request.auth.uid.
-    // Hoje QUALQUER usuário autenticado (até anônimo) lê e altera os dados da "ana".
 
     // users/ana (nome, matrícula, curso)
     match /users/ana {
@@ -53,18 +62,14 @@ service cloud.firestore {
       allow read, write: if autenticado();
     }
 
-    // Todo o resto (outros usuários, outras coleções) é negado por padrão:
+    // Todo o resto (outras coleções, subcoleções de outros usuários) é negado por padrão:
     // no Firestore, o que nenhuma regra libera fica bloqueado.
   }
 }
 
-// ---------- Como rodar o seed com estas regras ----------
-// 1. Console do Firebase > Firestore Database > Regras.
-// 2. No bloco /fichas/{fichaId}, troque temporariamente
-//      allow write: if false;
-//    por
-//      allow write: if autenticado();
-//    e clique em Publicar.
-// 3. Apague o documento fichas/treino_a (se existir) e abra o app em modo debug:
-//    a Splash roda o seed (Logcat, tag "UniFitFirebase": "Seed concluído").
-// 4. Volte a linha para "allow write: if false;" e publique de novo.
+// ---------- Como recriar os dados de exemplo (seed de debug) ----------
+// 1. Se existir, apague o documento fichas/treino_a no console (o seed só roda sem ele).
+// 2. No app em modo debug, entre com uma conta de administrador (papel "admin", ex.: admin@unifor.br).
+// 3. Feche e abra o app: a Splash roda o seed com o admin logado
+//    (Logcat, tag "UniFitFirebase": "Seed concluído").
+// Não é preciso abrir a escrita das fichas: a regra ehAdmin() já permite.

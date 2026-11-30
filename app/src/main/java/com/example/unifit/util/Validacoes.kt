@@ -1,11 +1,17 @@
 package com.example.unifit.util
 
+import android.util.Patterns
+
 // Regras de validação usadas em mais de uma tela
 object Validacoes {
 
-    // E-mail institucional (RF04.1, RNF08): domínio .edu.br ou da Unifor (unifor.br, edu.unifor.br...)
-    fun emailInstitucional(email: String): Boolean {
+    // RNF08: alunos podem usar qualquer e-mail válido (a academia atende gente de fora da Unifor)
+    fun emailValido(email: String): Boolean = Patterns.EMAIL_ADDRESS.matcher(email).matches()
+
+    // RNF08: administradores e professores precisam de e-mail da Unifor
+    // (domínio unifor.br ou um subdomínio, como edu.unifor.br)
+    fun emailUnifor(email: String): Boolean {
         val dominio = email.substringAfterLast('@', "").lowercase()
-        return dominio.endsWith(".edu.br") || dominio == "unifor.br" || dominio.endsWith(".unifor.br")
+        return emailValido(email) && (dominio == "unifor.br" || dominio.endsWith(".unifor.br"))
     }
 }

@@ -33,14 +33,11 @@
     <string name="meta_peso_titulo">-2 kg</string>
     <string name="meta_peso_sub">Meta parcial</string>
     <string name="secao_registrar_progresso">Registrar Novo Progresso</string>
-    <string name="email_aluno_label">E-mail do Aluno / Usuário</string>
-    <string name="email_aluno_hint">exemplo@email.com</string>
     <string name="novo_peso_label">Novo Peso (kg)</string>
     <string name="novo_peso_hint">ex: 63.5</string>
     <string name="btn_salvar_progresso">Salvar Progresso</string>
-    <string name="erro_email_vazio">Por favor, informe o e-mail.</string>
-    <string name="erro_email_invalido">Digite um e-mail válido.</string>
     <string name="erro_peso_vazio">Por favor, informe o peso.</string>
+    <string name="erro_peso_invalido">Digite um peso válido.</string>
     <string name="sucesso_salvar">Progresso salvo com sucesso!</string>
     <string name="toast_ver_todas">Exibindo todas as conquistas do aluno</string>
     <string name="toast_filtro_selecionado">Filtro selecionado: %s</string>
@@ -140,22 +137,23 @@
     <!-- ===== Vindo de: GymBot IA ===== -->
     <string name="header_title_gymbot">Gym Bot</string>
     <string name="bot_msg_1">Olá, Ana! 👋 Sou o Gym Bot, seu assistente virtual. Como posso ajudar no seu treino hoje?</string>
-    <string name="user_msg_1">Como faço para reservar uma aula de spinning?</string>
-    <string name="bot_msg_2">Você pode reservar direto na aba Aulas! Quer que eu te mostre os horários disponíveis desta semana?</string>
-    <string name="bot_msg_3_intro">Claro! Aqui estão as próximas aulas de Spinning disponíveis para hoje.</string>
-    <string name="class_title">Spinning</string>
-    <string name="class_info">18:30 • Sala C</string>
-    <string name="btn_reserve_class">Reservar Aula</string>
+    <string name="gymbot_proxima_aula">Próxima aula com vagas:</string>
+    <string name="btn_reserve_class">Reservar aula</string>
     <string name="suggestion_1">Qual meu treino de hoje?</string>
     <string name="suggestion_2">Como reservar uma aula?</string>
     <string name="suggestion_3">Quais os horários de Spinning?</string>
     <string name="suggestion_4">Como alterar meu plano?</string>
     <string name="suggestion_5">Falar com um personal</string>
-    <string name="response_treino">Hoje seu treino é de Musculação: Peito e Tríceps! Mantenha a postura e foco no tempo de descanso.</string>
+    <!-- %1$s = nome da ficha do dia, %2$d = exercícios, %3$d = minutos -->
+    <string name="response_treino">Hoje seu treino é o %1$s: %2$d exercícios, cerca de %3$d min. Mantenha a postura e foco no tempo de descanso!</string>
+    <string name="response_treino_descanso">Hoje você não tem ficha de treino. Aproveite para descansar ou fazer um alongamento!</string>
+    <string name="response_treino_indisponivel">Não consegui carregar sua ficha agora. Confira o treino de hoje na aba Treinos.</string>
     <string name="response_reservar">Para reservar uma aula, navegue até a aba Aulas, selecione a modalidade desejada e clique em Reservar.</string>
-    <string name="response_spinning">As aulas de Spinning acontecem de segunda a sexta nos horários das 07:00, 12:30 e 18:30 na Sala C.</string>
-    <string name="response_plano">Você pode alterar ou renovar seu plano na recepção da academia ou acessando Perfil > Meu Plano no app.</string>
-    <string name="response_personal">Conectando você a um instrutor disponível. Em instantes um personal responderá por aqui!</string>
+    <!-- %1$s = uma linha por aula, montada com a grade (listaAulas) -->
+    <string name="response_spinning">As próximas aulas de Spinning são:\n%1$s\nReserve pela aba Aulas.</string>
+    <string name="response_spinning_vazio">No momento não há próximas aulas de Spinning na grade. Confira as outras modalidades na aba Aulas.</string>
+    <string name="response_plano">Para alterar ou renovar seu plano, procure a recepção da academia.</string>
+    <string name="response_personal">O app não tem chat com os professores. Para falar com um personal, procure um dos instrutores na academia.</string>
     <string name="response_default">Recebi sua dúvida! Estou analisando as melhores opções para te ajudar no seu treino.</string>
     <string name="input_hint">Digite sua dúvida&#8230;</string>
     <string name="error_empty_input">Por favor, preencha o campo de texto.</string>
@@ -165,8 +163,6 @@
     <string name="desc_bot_avatar">Ícone do Gym Bot</string>
     <string name="desc_notification">Notificações</string>
     <string name="desc_send">Enviar mensagem</string>
-    <string name="desc_spinning">Aula de Spinning</string>
-    <string name="desc_chevron">Ver detalhes</string>
 
     <!-- ===== Vindo de: Mapa acad ===== -->
     <string name="header_app_title">Mapa da Academia</string>
@@ -209,9 +205,9 @@
     <string name="recsenha_logo_desc">Logo da academia</string>
     <string name="recsenha_voltar_desc">Voltar</string>
     <string name="forgot_password_title">Esqueceu sua senha?</string>
-    <string name="forgot_password_subtitle">Sem problemas! Informe o e-mail institucional cadastrado e enviaremos um link para você criar uma nova senha.</string>
-    <string name="email_label">E-mail institucional</string>
-    <string name="email_hint">nome@universidade.edu.br</string>
+    <string name="forgot_password_subtitle">Sem problemas! Informe o e-mail cadastrado e enviaremos um link para você criar uma nova senha.</string>
+    <string name="email_label">E-mail</string>
+    <string name="email_hint">nome@exemplo.com</string>
     <string name="send_code_button">Enviar link</string>
     <string name="info_icon_desc">Ícone de informação</string>
     <string name="info_expiration_text">O link expira em 1 hora. Verifique também sua caixa de spam.</string>
@@ -220,7 +216,7 @@
     <string name="sign_up_title">Criar conta</string>
     <string name="sign_up_subtitle">Preencha seus dados para começar a usar o UniFit.</string>
     <string name="label_name">Nome completo</string>
-    <string name="label_email">E-mail institucional</string>
+    <string name="label_email">E-mail</string>
     <string name="label_password">Senha</string>
     <string name="label_confirm">Confirmar senha</string>
     <string name="hint_password">Mínimo 8 caracteres</string>
@@ -234,8 +230,6 @@
     <!-- ===== Integração Firebase: textos gerais ===== -->
     <string name="logo_descricao">Logo UniFit</string>
     <string name="em_breve">Em breve</string>
-    <string name="em_breve_descricao">Esta área ainda está em construção.</string>
-    <string name="abrir">Abrir</string>
     <string name="tentar_novamente">Tentar novamente</string>
 
     <!-- Splash -->
@@ -314,8 +308,6 @@
 
     <!-- Acessibilidade -->
     <string name="acessibilidade_intro">Personalize o UniFit para que ele funcione melhor para você.</string>
-    <string name="vlibras">VLibras</string>
-    <string name="vlibras_descricao">Tradução automática dos conteúdos para Libras</string>
     <string name="fonte_maior">Fonte maior</string>
     <string name="fonte_maior_descricao">Aumenta o tamanho dos textos em 20%</string>
     <string name="alto_contraste">Alto contraste</string>

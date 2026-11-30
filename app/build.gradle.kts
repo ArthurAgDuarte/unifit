@@ -22,7 +22,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.unifit"
-        minSdk = 36
+        minSdk = 26 // RNF01: Android 8.0 ou superior
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
