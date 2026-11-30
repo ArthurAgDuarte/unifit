@@ -11,15 +11,15 @@
     <!-- Botão voltar -->
     <ImageView
         android:id="@+id/btnVoltar"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_marginStart="20dp"
         android:layout_marginTop="12dp"
         android:background="@drawable/bg_circulo_cinza"
         android:backgroundTint="?attr/corSuperficie"
         android:contentDescription="@string/content_back"
         android:foreground="?attr/selectableItemBackgroundBorderless"
-        android:padding="10dp"
+        android:padding="14dp"
         app:srcCompat="@drawable/ic_seta_voltar"
         app:tint="?attr/corTextoPrincipal"
         app:layout_constraintTop_toTopOf="parent"

@@ -18,11 +18,11 @@
         <!-- Seta de retorno -->
         <ImageView
             android:id="@+id/btnVoltar"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="@drawable/bg_circulo_cinza"
             android:contentDescription="Voltar"
-            android:padding="9dp"
+            android:padding="15dp"
             app:srcCompat="@drawable/ic_seta_voltar"
             app:tint="@color/texto_principal"
             app:layout_constraintStart_toStartOf="parent"

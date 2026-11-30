@@ -20,11 +20,11 @@
         <!-- Seta de retorno -->
         <ImageView
             android:id="@+id/btnVoltar"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="@drawable/bg_circulo_cinza"
             android:contentDescription="Voltar"
-            android:padding="9dp"
+            android:padding="15dp"
             app:srcCompat="@drawable/ic_seta_voltar"
             app:tint="@color/texto_principal"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -59,8 +59,9 @@
 
         <ImageView
             android:id="@+id/btnNotification"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="12dp"
             android:contentDescription="@string/desc_notification"
             android:src="@drawable/ic_bell"
             app:layout_constraintBottom_toBottomOf="parent"

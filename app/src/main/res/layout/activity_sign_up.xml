@@ -18,8 +18,9 @@
 
         <ImageButton
             android:id="@+id/btnBack"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:padding="6dp"
             android:background="@drawable/bg_circle"
             android:contentDescription="@string/content_back"
             android:src="@drawable/ic_back" />
