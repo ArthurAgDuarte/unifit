@@ -160,7 +160,6 @@
                 android:orientation="vertical">
 
                 <!-- Mock: aparece no preview; no app o código troca pelos dados reais -->
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -175,7 +174,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_miniatura"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:scaleType="centerCrop"
                         app:srcCompat="@drawable/foto_exercicio" />
@@ -235,7 +233,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -250,7 +247,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_miniatura"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:scaleType="centerCrop"
                         app:srcCompat="@drawable/foto_exercicio" />
@@ -310,7 +306,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -325,7 +320,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_miniatura"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:scaleType="centerCrop"
                         app:srcCompat="@drawable/foto_exercicio" />
@@ -385,7 +379,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -400,7 +393,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_miniatura"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:scaleType="centerCrop"
                         app:srcCompat="@drawable/foto_exercicio" />
@@ -460,7 +452,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -475,7 +466,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_miniatura"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:scaleType="centerCrop"
                         app:srcCompat="@drawable/foto_exercicio" />

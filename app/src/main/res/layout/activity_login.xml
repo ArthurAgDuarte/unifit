@@ -36,7 +36,7 @@
             android:layout_marginTop="16dp"
             android:background="#3F51B5"
             android:scrollbarSize="100sp"
-            android:tint="#FFFFFF"
+            app:tint="#FFFFFF"
             app:srcCompat="@drawable/baseline_fitness_center_24" />
 
         <TextView

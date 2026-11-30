@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.DrawableRes
+import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -28,6 +29,11 @@ class NotificacaoAdapter(
 
     class CabecalhoViewHolder(private val binding: ItemCabecalhoDataBinding) :
         RecyclerView.ViewHolder(binding.root) {
+        init {
+            // Leitor de tela anuncia como título (o atributo do XML só vale a partir da API 28)
+            ViewCompat.setAccessibilityHeading(binding.txtCabecalhoData, true)
+        }
+
         fun bind(linha: LinhaNotificacao.Cabecalho) {
             binding.txtCabecalhoData.text = linha.rotulo
         }

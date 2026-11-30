@@ -38,6 +38,8 @@ class LinkEnviadoActivity : TelaBase() {
 
         btnVoltar = findViewById(R.id.btnVoltar)
         txtDescricaoEmail = findViewById(R.id.txtDescricaoEmail)
+        // Leitor de tela anuncia como título (o atributo do XML só vale a partir da API 28)
+        ViewCompat.setAccessibilityHeading(findViewById(R.id.txtTituloVerifique), true)
         txtTimerReenviar = findViewById(R.id.txtTimerReenviar)
         btnVoltarLogin = findViewById(R.id.btnVoltarLogin)
 

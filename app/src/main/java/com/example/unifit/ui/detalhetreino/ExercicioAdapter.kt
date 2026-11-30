@@ -26,6 +26,11 @@ class ExercicioAdapter(
     inner class ExercicioViewHolder(private val binding: ItemExercicioBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
+        init {
+            // Cantos arredondados da foto: android:clipToOutline no XML só vale a partir da API 31
+            binding.imgExercicio.clipToOutline = true
+        }
+
         fun bind(linha: ExercicioLinha) {
             val exercicio = linha.exercicio
             val contexto = binding.root.context

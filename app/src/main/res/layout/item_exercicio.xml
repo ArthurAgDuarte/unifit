@@ -18,7 +18,6 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:background="@drawable/bg_miniatura"
-        android:clipToOutline="true"
         android:contentDescription="@string/foto_exercicio"
         android:scaleType="centerCrop"
         app:srcCompat="@drawable/foto_exercicio" />

@@ -448,7 +448,6 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:background="@drawable/bg_icone_notificacao"
-                    android:clipToOutline="true"
                     android:contentDescription="Ficha de treino"
                     android:padding="12dp"
                     app:srcCompat="@drawable/ic_prancheta"

@@ -155,7 +155,6 @@
                 android:orientation="vertical">
 
                 <!-- Mock: aparece no preview; no app o código troca pelos dados reais -->
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -170,7 +169,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_circulo_azul_claro"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:padding="16dp"
                         app:srcCompat="@drawable/ic_perfil"
@@ -231,7 +229,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -246,7 +243,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_circulo_azul_claro"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:padding="16dp"
                         app:srcCompat="@drawable/ic_perfil"
@@ -307,7 +303,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -322,7 +317,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_circulo_cinza"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:padding="16dp"
                         app:srcCompat="@drawable/ic_perfil"
@@ -383,7 +377,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -398,7 +391,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_circulo_azul_claro"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:padding="16dp"
                         app:srcCompat="@drawable/ic_perfil"
@@ -459,7 +451,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -474,7 +465,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_circulo_azul_claro"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:padding="16dp"
                         app:srcCompat="@drawable/ic_perfil"
@@ -535,7 +525,6 @@
 
                 </LinearLayout>
 
-                     (usado em Aulas, Histórico, Gerenciar Usuários, Gerenciar Aulas e Exercícios e Aparelhos) -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -550,7 +539,6 @@
                         android:layout_width="56dp"
                         android:layout_height="56dp"
                         android:background="@drawable/bg_circulo_cinza"
-                        android:clipToOutline="true"
                         android:contentDescription="Ícone"
                         android:padding="16dp"
                         app:srcCompat="@drawable/ic_perfil"

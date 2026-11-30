@@ -48,8 +48,10 @@ class DetalheAulaActivity : TelaBase() {
         txtVagasAula = findViewById(R.id.txtVagasAula)
         txtDescricaoAula = findViewById(R.id.txtDescricaoAula)
         btnReservarVaga = findViewById(R.id.btnReservarVaga)
+        // Cantos arredondados da imagem: android:clipToOutline no XML só vale a partir da API 31
+        findViewById<View>(R.id.frameDestaqueAula).clipToOutline = true
 
-        aula = listaAulas[intent.getIntExtra("indiceAula", 0)]
+        aula =listaAulas[intent.getIntExtra("indiceAula", 0)]
 
         btnVoltar.setOnClickListener { finish() }
         btnReservarVaga.setOnClickListener {

@@ -145,6 +145,8 @@ class ProgressoActivity : TelaBase() {
         tvPesoVariacao = findViewById(R.id.tvPesoVariacao)
         tvFrequenciaDias = findViewById(R.id.tvFrequenciaDias)
         weightGraphView = findViewById(R.id.weightGraphView)
+        // Leitor de tela anuncia como título (o atributo do XML só vale a partir da API 28)
+        ViewCompat.setAccessibilityHeading(findViewById(R.id.tvTituloHeader), true)
 
         cardConquista1 = findViewById(R.id.cardConquista1)
         cardConquista2 = findViewById(R.id.cardConquista2)

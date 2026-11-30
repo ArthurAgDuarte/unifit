@@ -60,6 +60,8 @@ class DetalheExercicioActivity : TelaBase() {
         btnVerEmLibras = findViewById(R.id.btnVerEmLibras)
         btnConcluirExercicio = findViewById(R.id.btnConcluirExercicio)
         divisorRodape = findViewById(R.id.divisorRodape)
+        // Cantos arredondados do vídeo: android:clipToOutline no XML só vale a partir da API 31
+        frameVideo.clipToOutline = true
 
         exercicioId = intent.getStringExtra("exercicioId")
         nomeExercicio = intent.getStringExtra("nomeExercicio") ?: "Exercício"
