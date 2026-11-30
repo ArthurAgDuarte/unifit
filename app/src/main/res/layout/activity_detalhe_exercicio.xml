@@ -344,21 +344,6 @@
 
             </LinearLayout>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnVerEmLibras"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="16dp"
-                android:text="Ver em Libras"
-                android:textAllCaps="false"
-                android:textColor="@color/azul_unifit"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:cornerRadius="12dp"
-                app:strokeColor="@color/azul_unifit"
-                app:strokeWidth="2dp" />
-
         </LinearLayout>
 
     </androidx.core.widget.NestedScrollView>

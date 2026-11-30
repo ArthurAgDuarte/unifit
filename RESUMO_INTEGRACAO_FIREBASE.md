@@ -124,7 +124,7 @@ Para o seed gravar as fichas, abra a escrita temporariamente. O passo a passo es
 | **Meus Treinos** (`ui/treinos/TreinosFragment`) | semana atual de segunda a domingo (Grid de 7 colunas) e as fichas do dia | A semana é calculada a partir de hoje, sem datas fixas. |
 | **Detalhe do Treino** (`ui/detalhetreino`) | resumo, exercícios ordenados, os concluídos hoje e "Iniciar treino" | Quando há treino em andamento, o botão vira "Treino em andamento". |
 | **Notificações** (`ui/notificacoes`) | lista em tempo real agrupada em Hoje / Ontem / dd/MM | O RecyclerView substituiu o NestedScrollView. O listener é removido no `onStop`. |
-| **Acessibilidade** (`ui/acessibilidade`) | switches salvos no aparelho e no Firestore, com uma prévia ao vivo | O switch do VLibras só salva a opção. A integração do VLibras não foi feita. |
+| **Acessibilidade** (`ui/acessibilidade`) | switches (fonte maior e alto contraste) salvos no aparelho e no Firestore, com uma prévia ao vivo | — |
 
 **As fotos** ([Fotos.kt](app/src/main/java/com/example/unifit/util/Fotos.kt)) são fixas por posição (A, B, C) e não há campo `imagemUrl`. Isso evitou depender do Storage e do Glide, que estavam fora da lista de libs permitidas. **Para substituir:** adicione `imagemUrl` em `Ficha` e carregue a imagem no `FichaAdapter`, usando o drawable atual como placeholder.
 

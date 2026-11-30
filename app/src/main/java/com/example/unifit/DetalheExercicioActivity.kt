@@ -31,7 +31,6 @@ class DetalheExercicioActivity : TelaBase() {
     lateinit var txtRepeticoes: TextView
     lateinit var txtCarga: TextView
     lateinit var layoutPassos: LinearLayout
-    lateinit var btnVerEmLibras: MaterialButton
     lateinit var btnConcluirExercicio: MaterialButton
     lateinit var divisorRodape: View
 
@@ -57,7 +56,6 @@ class DetalheExercicioActivity : TelaBase() {
         txtRepeticoes = findViewById(R.id.txtRepeticoes)
         txtCarga = findViewById(R.id.txtCarga)
         layoutPassos = findViewById(R.id.layoutPassos)
-        btnVerEmLibras = findViewById(R.id.btnVerEmLibras)
         btnConcluirExercicio = findViewById(R.id.btnConcluirExercicio)
         divisorRodape = findViewById(R.id.divisorRodape)
         // Cantos arredondados do vídeo: android:clipToOutline no XML só vale a partir da API 31
@@ -89,10 +87,6 @@ class DetalheExercicioActivity : TelaBase() {
 
         btnVoltar.setOnClickListener { finish() }
         frameVideo.setOnClickListener { abrirVideo() }
-        btnVerEmLibras.setOnClickListener {
-            // RF10.4: a integração com o VLibras ainda não foi feita
-            Toast.makeText(this, "Tradução em Libras (VLibras): em breve", Toast.LENGTH_SHORT).show()
-        }
         btnConcluirExercicio.setOnClickListener { concluirExercicio() }
     }
 

@@ -270,7 +270,7 @@
                     android:layout_marginEnd="16dp"
                     android:background="@color/borda_card" />
 
-                <!-- FAQ Item 4: Como ativar o VLibras? -->
+                <!-- FAQ Item 4: Fonte maior e alto contraste -->
                 <LinearLayout
                     android:id="@+id/layoutFaq4"
                     android:layout_width="match_parent"
@@ -290,7 +290,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Como ativar o VLibras?"
+                            android:text="Como aumentar a fonte ou ativar o alto contraste?"
                             android:textColor="@color/texto_principal"
                             android:textSize="15sp"
                             android:textStyle="bold" />
@@ -310,7 +310,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:lineSpacingExtra="2dp"
-                        android:text="Vá em Perfil &gt; Acessibilidade e ative a chave do VLibras."
+                        android:text="Vá em Perfil &gt; Acessibilidade e ative as opções desejadas."
                         android:textColor="@color/texto_secundario"
                         android:textSize="14sp"
                         android:visibility="gone" />

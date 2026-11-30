@@ -12,7 +12,6 @@ object PreferenciasLocais {
 
     private const val ARQUIVO = "unifit"
     private const val CHAVE_ONBOARDING_VISTO = "onboarding_visto"
-    private const val CHAVE_VLIBRAS = "vlibras"
     private const val CHAVE_FONTE_MAIOR = "fonte_maior"
     private const val CHAVE_ALTO_CONTRASTE = "alto_contraste"
 
@@ -30,8 +29,7 @@ object PreferenciasLocais {
         val p = prefs(context)
         return Preferencias(
             fonteMaior = p.getBoolean(CHAVE_FONTE_MAIOR, false),
-            altoContraste = p.getBoolean(CHAVE_ALTO_CONTRASTE, false),
-            vlibras = p.getBoolean(CHAVE_VLIBRAS, false)
+            altoContraste = p.getBoolean(CHAVE_ALTO_CONTRASTE, false)
         )
     }
 
@@ -68,7 +66,6 @@ object PreferenciasLocais {
         prefs(context).edit {
             putBoolean(CHAVE_FONTE_MAIOR, preferencias.fonteMaior)
             putBoolean(CHAVE_ALTO_CONTRASTE, preferencias.altoContraste)
-            putBoolean(CHAVE_VLIBRAS, preferencias.vlibras)
         }
     }
 }

@@ -422,7 +422,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="VLibras, fonte e contraste"
+                            android:text="Fonte e contraste"
                             android:textColor="@color/texto_secundario"
                             android:textSize="12sp" />
                     </LinearLayout>

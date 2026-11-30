@@ -314,8 +314,6 @@
 
     <!-- Acessibilidade -->
     <string name="acessibilidade_intro">Personalize o UniFit para que ele funcione melhor para você.</string>
-    <string name="vlibras">VLibras</string>
-    <string name="vlibras_descricao">Tradução automática dos conteúdos para Libras</string>
     <string name="fonte_maior">Fonte maior</string>
     <string name="fonte_maior_descricao">Aumenta o tamanho dos textos em 20%</string>
     <string name="alto_contraste">Alto contraste</string>

@@ -36,16 +36,13 @@ class AcessibilidadeActivity : BaseActivity() {
 
         // Marca os switches com o que está salvo ANTES de ligar os listeners (senão salvaria de novo)
         val salvas = PreferenciasLocais.lerAcessibilidade(this)
-        binding.switchVlibras.isChecked = salvas.vlibras
         binding.switchFonteMaior.isChecked = salvas.fonteMaior
         binding.switchAltoContraste.isChecked = salvas.altoContraste
 
-        binding.switchVlibras.setOnCheckedChangeListener { _, _ -> salvar() } // integração do VLibras: depois
         binding.switchFonteMaior.setOnCheckedChangeListener { _, _ -> salvar() }
         binding.switchAltoContraste.setOnCheckedChangeListener { _, _ -> salvar() }
 
         // Tocar na linha toda também liga/desliga
-        binding.opcaoVlibras.setOnClickListener { binding.switchVlibras.toggle() }
         binding.opcaoFonteMaior.setOnClickListener { binding.switchFonteMaior.toggle() }
         binding.opcaoAltoContraste.setOnClickListener { binding.switchAltoContraste.toggle() }
 
@@ -54,8 +51,7 @@ class AcessibilidadeActivity : BaseActivity() {
 
     private fun preferenciasDosSwitches() = Preferencias(
         fonteMaior = binding.switchFonteMaior.isChecked,
-        altoContraste = binding.switchAltoContraste.isChecked,
-        vlibras = binding.switchVlibras.isChecked
+        altoContraste = binding.switchAltoContraste.isChecked
     )
 
     private fun salvar() {
