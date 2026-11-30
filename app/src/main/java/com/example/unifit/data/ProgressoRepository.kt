@@ -26,6 +26,18 @@ class ProgressoRepository {
             .addOnFailureListener { erro -> onError(erro) }
     }
 
+    // Todos os dias com progresso (users/ana/progresso), para os números do Perfil (RF19)
+    fun buscarTodosOsDias(
+        onSuccess: (List<Progresso>) -> Unit,
+        onError: (Exception) -> Unit
+    ) {
+        FirebaseHelper.usuarioDemo
+            .collection(Constantes.COLECAO_PROGRESSO)
+            .get()
+            .addOnSuccessListener { resultado -> onSuccess(resultado.toObjects(Progresso::class.java)) }
+            .addOnFailureListener { erro -> onError(erro) }
+    }
+
     // Cria ou atualiza o progresso de hoje com a ficha e o horário de início.
     // O merge mantém a lista exerciciosConcluidos que já existir.
     fun iniciarTreino(
