@@ -4,6 +4,7 @@ import com.example.unifit.ui.acessibilidade.AcessibilidadeActivity
 import com.example.unifit.ui.notificacoes.NotificacoesActivity
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -108,8 +109,18 @@ class PerfilActivity : TelaBase() {
 
     fun mostrarPerfil() {
         txtNomeUsuario.text = nomeUsuario
-        // RF19: matrícula e curso, como no card da versão da Celina
-        txtCurso.text = "Matrícula $matriculaUsuario • $cursoUsuario"
+        // RF19: "Matrícula X • Curso" (curso só se existir em users/{uid}).
+        // Aluno de fora da Unifor pode não ter matrícula: aí a linha some
+        if (matriculaUsuario.isBlank()) {
+            txtCurso.visibility = View.GONE
+        } else {
+            txtCurso.visibility = View.VISIBLE
+            txtCurso.text = if (cursoUsuario.isBlank()) {
+                "Matrícula $matriculaUsuario"
+            } else {
+                "Matrícula $matriculaUsuario • $cursoUsuario"
+            }
+        }
 
         txtIniciais.text = iniciaisDe(nomeUsuario)
 

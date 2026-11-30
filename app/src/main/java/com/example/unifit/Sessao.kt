@@ -12,6 +12,7 @@ fun abrirTelaInicial(activity: AppCompatActivity, perfil: SessaoRepository.Perfi
     emailUsuario = perfil.email
     matriculaUsuario = perfil.matricula
     telefoneUsuario = perfil.telefone
+    cursoUsuario = perfil.curso
     papelAdminUsuario = perfil.papelAdmin
 
     // RNF08: papel admin com e-mail de fora da Unifor entra como aluno

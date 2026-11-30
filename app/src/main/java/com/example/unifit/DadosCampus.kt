@@ -93,7 +93,7 @@ val listaNotificacoes = listOf(
 
 // Dados de quem entrou: preenchidos no login (abrirTelaInicial) e limpos ao sair da conta
 var nomeUsuario = ""
-var cursoUsuario = "Educação Física"
+var cursoUsuario = "" // campo "curso" de users/{uid}, se existir
 var emailUsuario = ""
 var telefoneUsuario = ""
 var matriculaUsuario = "" // não editável pelo aluno (RF19.1.3)
@@ -103,6 +103,7 @@ var lembretesAtivos = true
 // Ao sair da conta: nada do usuário anterior fica na memória
 fun limparDadosDoUsuario() {
     nomeUsuario = ""
+    cursoUsuario = ""
     emailUsuario = ""
     telefoneUsuario = ""
     matriculaUsuario = ""

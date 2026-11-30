@@ -17,6 +17,7 @@ class SessaoRepository {
         val email: String,
         val matricula: String,
         val telefone: String = "",
+        val curso: String = "", // vazio = sem curso cadastrado (ex.: aluno de fora da Unifor)
         val papelAdmin: Boolean = false
     ) {
         // RNF08: o Painel Admin exige e-mail da Unifor; com outro e-mail a conta entra como aluno
@@ -69,6 +70,7 @@ class SessaoRepository {
                         email = perfilDaConta.email.ifEmpty { emailDoDocumento.orEmpty() },
                         matricula = documento.getString("matricula").orEmpty(),
                         telefone = documento.getString("telefone").orEmpty(),
+                        curso = documento.getString("curso").orEmpty(),
                         papelAdmin = documento.getString(Constantes.CAMPO_PAPEL) == Constantes.PAPEL_ADMIN
                     )
                 )
