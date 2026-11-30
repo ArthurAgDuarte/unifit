@@ -91,13 +91,23 @@ val listaNotificacoes = listOf(
     Notificacao("Aula cancelada", "Pilates das 20:30 foi cancelada", "15 set", "ONTEM", R.drawable.ic_fechar, true)
 )
 
-// Dados do perfil (editáveis na tela Perfil)
-var nomeUsuario = "Aluno UniFit"
+// Dados de quem entrou: preenchidos no login (abrirTelaInicial) e limpos ao sair da conta
+var nomeUsuario = ""
 var cursoUsuario = "Educação Física"
-var emailUsuario = "aluno@unifor.br"
-var telefoneUsuario = "(85) 98765-4321"
-var matriculaUsuario = "2023104587" // não editável pelo aluno (RF19.1.3); vem do perfil no login
+var emailUsuario = ""
+var telefoneUsuario = ""
+var matriculaUsuario = "" // não editável pelo aluno (RF19.1.3)
+var papelAdminUsuario = false // papel "admin" em users/{uid}, mesmo sem e-mail da Unifor (RNF08)
 var lembretesAtivos = true
+
+// Ao sair da conta: nada do usuário anterior fica na memória
+fun limparDadosDoUsuario() {
+    nomeUsuario = ""
+    emailUsuario = ""
+    telefoneUsuario = ""
+    matriculaUsuario = ""
+    papelAdminUsuario = false
+}
 
 // Iniciais do nome para o avatar: primeira letra do primeiro e do último nome
 fun iniciaisDe(nome: String): String {

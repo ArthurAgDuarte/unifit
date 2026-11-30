@@ -4,6 +4,7 @@ import android.util.Log
 import com.example.unifit.util.Constantes
 import com.example.unifit.util.Validacoes
 import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.firestore.SetOptions
 
 // Login de verdade (Firebase Auth com e-mail e senha) e o perfil guardado em users/{uid}.
 // Fichas, progresso, notificações e preferências continuam no usuário de demonstração "ana".
@@ -15,6 +16,7 @@ class SessaoRepository {
         val nome: String,
         val email: String,
         val matricula: String,
+        val telefone: String = "",
         val papelAdmin: Boolean = false
     ) {
         // RNF08: o Painel Admin exige e-mail da Unifor; com outro e-mail a conta entra como aluno
@@ -53,12 +55,20 @@ class SessaoRepository {
             .document(usuario.uid)
             .get()
             .addOnSuccessListener { documento ->
+                // E-mail trocado pelo link de confirmação (RF19.1): atualiza a cópia do documento
+                val emailDoDocumento = documento.getString("email")
+                if (documento.exists() && perfilDaConta.email.isNotEmpty() &&
+                    !perfilDaConta.email.equals(emailDoDocumento, ignoreCase = true)
+                ) {
+                    documento.reference.update("email", perfilDaConta.email)
+                }
                 onSuccess(
                     Perfil(
                         nome = documento.getString("nome") ?: perfilDaConta.nome,
                         // Vale o e-mail da conta (Auth): o do documento pode ser editado pelo próprio usuário
-                        email = perfilDaConta.email.ifEmpty { documento.getString("email").orEmpty() },
+                        email = perfilDaConta.email.ifEmpty { emailDoDocumento.orEmpty() },
                         matricula = documento.getString("matricula").orEmpty(),
+                        telefone = documento.getString("telefone").orEmpty(),
                         papelAdmin = documento.getString(Constantes.CAMPO_PAPEL) == Constantes.PAPEL_ADMIN
                     )
                 )
@@ -86,6 +96,42 @@ class SessaoRepository {
                     onEnviado()
                 }
             }
+    }
+
+    // RF19.1: nome e telefone em users/{uid}. O merge mantém o "papel" (as regras não deixam mudá-lo)
+    fun salvarDadosPessoais(
+        nome: String,
+        telefone: String,
+        onSuccess: () -> Unit,
+        onError: (Exception) -> Unit
+    ) {
+        val usuario = FirebaseHelper.auth.currentUser
+        if (usuario == null) {
+            onError(IllegalStateException("Nenhuma sessão ativa"))
+            return
+        }
+        FirebaseHelper.db.collection(Constantes.COLECAO_USERS)
+            .document(usuario.uid)
+            .set(mapOf("nome" to nome, "telefone" to telefone), SetOptions.merge())
+            .addOnSuccessListener { onSuccess() }
+            .addOnFailureListener { erro -> onError(erro) }
+    }
+
+    // RF19.1: o Firebase manda um link de confirmação para o e-mail novo. O e-mail da conta só muda
+    // quando o usuário toca no link (NovaSenhaActivity, mode=verifyAndChangeEmail)
+    fun trocarEmail(
+        novoEmail: String,
+        onSuccess: () -> Unit,
+        onError: (Exception) -> Unit
+    ) {
+        val usuario = FirebaseHelper.auth.currentUser
+        if (usuario == null) {
+            onError(IllegalStateException("Nenhuma sessão ativa"))
+            return
+        }
+        usuario.verifyBeforeUpdateEmail(novoEmail)
+            .addOnSuccessListener { onSuccess() }
+            .addOnFailureListener { erro -> onError(erro) }
     }
 
     // RF05.3: confere o código do link de redefinição (oobCode) e devolve o e-mail da conta

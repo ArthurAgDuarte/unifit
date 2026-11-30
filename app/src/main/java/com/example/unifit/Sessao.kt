@@ -8,9 +8,11 @@ import com.example.unifit.data.SessaoRepository
 // Depois do login (ou na Splash, com sessão ativa): guarda o perfil nas variáveis usadas
 // pelas telas antigas (Perfil, Editar dados) e abre a tela inicial do papel (RNF17)
 fun abrirTelaInicial(activity: AppCompatActivity, perfil: SessaoRepository.Perfil) {
-    if (perfil.nome.isNotBlank()) nomeUsuario = perfil.nome
-    if (perfil.email.isNotBlank()) emailUsuario = perfil.email
-    if (perfil.matricula.isNotBlank()) matriculaUsuario = perfil.matricula
+    nomeUsuario = perfil.nome
+    emailUsuario = perfil.email
+    matriculaUsuario = perfil.matricula
+    telefoneUsuario = perfil.telefone
+    papelAdminUsuario = perfil.papelAdmin
 
     // RNF08: papel admin com e-mail de fora da Unifor entra como aluno
     if (perfil.adminSemEmailUnifor) {
@@ -29,4 +31,11 @@ fun abrirTelaInicial(activity: AppCompatActivity, perfil: SessaoRepository.Perfi
     // Mesmo padrão de abrirTelaLimpandoHistorico: voltar não retorna ao login
     activity.startActivity(intent)
     activity.finishAffinity()
+}
+
+// Sair da conta (Perfil e Painel Admin, RF19.5): encerra a sessão, limpa os dados e volta ao Login
+fun sairDaConta(activity: AppCompatActivity) {
+    SessaoRepository().sair()
+    limparDadosDoUsuario()
+    abrirTelaLimpandoHistorico(activity, LoginActivity::class.java)
 }

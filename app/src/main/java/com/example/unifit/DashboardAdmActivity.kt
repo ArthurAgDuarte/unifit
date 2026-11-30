@@ -18,7 +18,6 @@ import com.google.android.material.card.MaterialCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
-import com.example.unifit.data.SessaoRepository
 
 // Painel Admin (Dashboard) do administrador / coordenador (RF21, pág. 41 do PDF)
 class DashboardAdmActivity : TelaBase() {
@@ -125,10 +124,7 @@ class DashboardAdmActivity : TelaBase() {
             MaterialAlertDialogBuilder(this)
                 .setTitle("Sair do Painel Admin?")
                 .setNegativeButton("Cancelar", null)
-                .setPositiveButton("Sair") { _, _ ->
-                    SessaoRepository().sair()
-                    abrirTelaLimpandoHistorico(this, LoginActivity::class.java)
-                }
+                .setPositiveButton("Sair") { _, _ -> sairDaConta(this) }
                 .show()
         }
         findViewById<View>(R.id.vHeaderLogoBg).setOnClickListener(logoClick)
@@ -167,8 +163,7 @@ class DashboardAdmActivity : TelaBase() {
 
     // RF21: saúda o administrador pelo nome de quem entrou e mostra a data de hoje
     private fun mostrarSaudacao() {
-        val primeiroNome = nomeUsuario.trim().substringBefore(' ')
-            .takeIf { it.isNotBlank() && nomeUsuario != "Aluno UniFit" } ?: "Coordenador"
+        val primeiroNome = nomeUsuario.trim().substringBefore(' ').ifBlank { "Coordenador" }
         tvGreeting.text = "Olá, $primeiroNome"
         tvSubtitle.text = "Resumo de hoje • ${dataPorExtenso(java.time.LocalDate.now())}"
     }

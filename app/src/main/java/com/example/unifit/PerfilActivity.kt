@@ -10,7 +10,6 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.unifit.data.SessaoRepository
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -132,11 +131,7 @@ class PerfilActivity : TelaBase() {
             .setTitle("Sair do UniFit?")
             .setMessage("Você precisará entrar novamente para acessar o UniFit.")
             .setNegativeButton("Cancelar", null)
-            .setPositiveButton("Sair") { _, _ ->
-                // Encerra a sessão e volta para o Login (RF19.5)
-                SessaoRepository().sair()
-                abrirTelaLimpandoHistorico(this, LoginActivity::class.java)
-            }
+            .setPositiveButton("Sair") { _, _ -> sairDaConta(this) } // RF19.5
             .show()
     }
 }
