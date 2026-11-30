@@ -122,7 +122,10 @@ class DetalheUsuarioActivity : TelaBase() {
         txtIniciais.text = iniciaisDe(u.nome)
 
         val partes = u.detalhe.split("•").map { it.trim() }
-        if (partes.isNotEmpty()) {
+        // Aluno sem matrícula ("Aluno", sem "Mat."): a linha da matrícula some
+        val semMatricula = !u.professor && !partes[0].startsWith("Mat.")
+        txtMatriculaUsuario.visibility = if (semMatricula) View.GONE else View.VISIBLE
+        if (!semMatricula) {
             txtMatriculaUsuario.text = partes[0]
         }
         if (partes.size > 1) {

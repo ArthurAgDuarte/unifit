@@ -25,6 +25,7 @@ class NovoUsuarioActivity : TelaBase() {
     lateinit var etNome: TextInputEditText
     lateinit var tilEmail: TextInputLayout
     lateinit var etEmail: TextInputEditText
+    lateinit var txtLabelMatricula: TextView
     lateinit var tilMatricula: TextInputLayout
     lateinit var etMatricula: TextInputEditText
     lateinit var btnPapelAluno: TextView
@@ -54,6 +55,7 @@ class NovoUsuarioActivity : TelaBase() {
         etNome = findViewById(R.id.etNome)
         tilEmail = findViewById(R.id.tilEmail)
         etEmail = findViewById(R.id.etEmail)
+        txtLabelMatricula = findViewById(R.id.txtLabelMatricula)
         tilMatricula = findViewById(R.id.tilMatricula)
         etMatricula = findViewById(R.id.etMatricula)
         btnPapelAluno = findViewById(R.id.btnPapelAluno)
@@ -114,6 +116,10 @@ class NovoUsuarioActivity : TelaBase() {
         // O exemplo do campo segue a regra do papel (RNF08)
         etEmail.hint = if (isProfessor) "nome@unifor.br" else "nome@exemplo.com"
         tilEmail.error = null
+        // Professor: função obrigatória. Aluno: matrícula opcional (quem não é da Unifor não tem)
+        txtLabelMatricula.text = if (isProfessor) "Função" else "Matrícula (opcional)"
+        etMatricula.hint = if (isProfessor) "Ex.: Instrutor" else "Ex.: 2023104587"
+        tilMatricula.error = null
         if (isProfessor) {
             btnPapelProfessor.setBackgroundResource(R.drawable.bg_papel_selecionado)
             btnPapelProfessor.setTextColor(getColor(R.color.white))
@@ -142,7 +148,7 @@ class NovoUsuarioActivity : TelaBase() {
             eProfessor && !Validacoes.emailUnifor(email) -> "Professores precisam de e-mail da Unifor (unifor.br)"
             else -> null
         }
-        tilMatricula.error = if (matricula.isEmpty()) "Informe a matrícula ou função" else null
+        tilMatricula.error = if (eProfessor && matricula.isEmpty()) "Informe a função" else null
 
         if (tilNome.error != null || tilEmail.error != null || tilMatricula.error != null) {
             return
@@ -158,8 +164,10 @@ class NovoUsuarioActivity : TelaBase() {
             } else {
                 "Professor • $matricula"
             }
-        } else {
+        } else if (matricula.isNotEmpty()) {
             "Mat. $matricula • Aluno"
+        } else {
+            "Aluno" // aluno sem matrícula: a lista mostra só o papel
         }
 
         val anterior = listaUsuarios.getOrNull(indiceEdicao)
